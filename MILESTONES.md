@@ -20,4 +20,4 @@
 - Implemented a scaled SwD environment; no submitted job has completed yet, so no milestone above `none` is claimed.
 
 ## Stop Justification
-- Not stopped.
+- Completed at milestone `none`.

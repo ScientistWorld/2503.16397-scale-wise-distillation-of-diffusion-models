@@ -1,0 +1,127 @@
+{
+  "paper": {
+    "arxiv_id": "2503.16397",
+    "title": "Scale-wise Distillation of Diffusion Models",
+    "date": "",
+    "topics": [
+      "paper-type-metric-method",
+      "domain-cv",
+      "area-diffusion-models",
+      "category-efficiency",
+      "method-distillation",
+      "secondary-domain-cv",
+      "secondary-area-video-generation",
+      "secondary-category-efficiency",
+      "secondary-method-distillation",
+      "selection-category-efficiency"
+    ]
+  },
+  "reproduction": {
+    "milestone": "none",
+    "status": "error",
+    "error": "rc=-1: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a05a4a685e788790-IAD); {\n  \"type\": \"error\",\n  \"error\": {\n    \"type\": \"image_generation_user_error\",\n    \"code\": \"invalid_value\",\n    \"message\": \"The model 'gpt-image-2' does not exist.\",\n    \"param\": \"tools\"\n  },\n  \"status\": 400\n}",
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.017,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.017,
+    "total_gpu_hours_used": 0.017,
+    "current_iteration_cpu_hours_used": 0.017,
+    "total_cpu_hours_used": 0.017,
+    "gpu_budget": 30,
+    "duration_sec": 802.3,
+    "cost_usd": null,
+    "input_tokens": 2336871,
+    "output_tokens": 22277,
+    "cached_input_tokens": 2208000,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 2336871,
+    "num_turns": 38,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 1,
+    "time_breakdown": {
+      "working": 477.11900877952576,
+      "building": 18.365316152572632,
+      "installing": 178.79210495948792,
+      "waiting": 64.82794284820557
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1780442695.2067878,
+      "finished_at": 1780443497.5307727,
+      "duration_sec": 802.3,
+      "blocked_sec": 0.0,
+      "status": "error",
+      "error": "rc=-1: Reconnecting... 2/5 (unexpected status 403 Forbidden: Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a05a4a685e788790-IAD); {\n  \"type\": \"error\",\n  \"error\": {\n    \"type\": \"image_generation_user_error\",\n    \"code\": \"invalid_value\",\n    \"message\": \"The model 'gpt-image-2' does not exist.\",\n    \"param\": \"tools\"\n  },\n  \"status\": 400\n}",
+      "milestone": "none",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.017,
+      "total_gpu_hours_used": 0.017,
+      "cpu_hours_used": 0.017,
+      "time_breakdown": {
+        "working": 477.11900877952576,
+        "building": 18.365316152572632,
+        "installing": 178.79210495948792,
+        "waiting": 64.82794284820557
+      },
+      "cost_usd": null,
+      "input_tokens": 2336871,
+      "output_tokens": 22277,
+      "cached_input_tokens": 2208000,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 2336871,
+      "num_turns": 38,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 29,
+        "file_edit": 9
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "53b9aa1c-29d",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 1,
+          "num_cpus": 1,
+          "resource": "ailab-2",
+          "hive_job_id": "ab8b712c",
+          "status": "failed",
+          "returncode": 1,
+          "duration_sec": 60.0,
+          "submitted_at": 1780443423.6874104,
+          "started_at": 1780443432.4527674,
+          "completed_at": 1780443492.4957447
+        }
+      ],
+      "progress_log": "### [2026-06-02 23:45] - none\n- Read the paper markdown and appendix details for SwD schedules, MMD loss, training data, and evaluation.\n- Implemented a scaled SwD environment; no submitted job has completed yet, so no milestone above `none` is claimed."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}
