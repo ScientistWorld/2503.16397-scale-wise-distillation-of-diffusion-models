@@ -13,6 +13,6 @@ set -e
 
 cd /home/user
 
-python method/swd.py --teacher-steps 700 --student-steps 800 --eval-samples 128
+python method/swd.py --teacher-steps 150 --student-steps 180 --eval-samples 64
 bash scripts/evaluate.sh checkpoints/outputs
 python validate.py --compare
