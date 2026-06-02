@@ -2,36 +2,20 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+Implemented a scaled SwD reproduction environment. The method code includes a tiny teacher diffusion model, teacher-generated synthetic data, scale-wise student distillation with clean-prediction upsampling and re-noising, and the paper's linear patch-MMD feature loss.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has finished yet. The next submitted job will train teacher, SwD student, and full-scale baseline, then write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Run the submitted smoke reproduction job, inspect scores, and iterate if SwD does not beat the full-scale baseline on compute while staying close on distribution and high-frequency metrics.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+The paper's original SDXL/SD3.5/FLUX/Wan experiments require large public diffusion models and many GPU-hours. This workspace uses a scaled tiny diffusion model to preserve the algorithmic procedure within budget.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+The paper distills large latent text-to-image/video diffusion models using VAE latents, LoRA adapters, and teacher-generated prompt data. This reproduction substitutes a tiny convolutional diffusion teacher/student and procedural synthetic images so the SwD training and sampling algorithm can run under the available budget. The core procedure is preserved: teacher synthetic data, adjacent scale-pair training, clean `x0` upsampling before re-noising, progressive low-to-high sampling, and teacher-feature MMD.

@@ -17,4 +17,7 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+if [ ! -f checkpoints/outputs/full_scale.npz ]; then
+  python method/swd.py --teacher-steps 400 --student-steps 400 --eval-samples 64
+fi
+bash scripts/evaluate.sh checkpoints/outputs

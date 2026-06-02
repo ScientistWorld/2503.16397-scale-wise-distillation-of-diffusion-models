@@ -6,12 +6,12 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a few-step generative model reduce the computation spent at intermediate denoising stages while preserving the quality and high-frequency detail of the final generated samples?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+High-resolution image and video generation is dominated by repeated denoising at large spatial or temporal resolutions. A good solution would make sampling cheaper without simply lowering output resolution or visibly degrading sample quality.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should match a teacher or full-resolution few-step baseline on distributional quality, retain high-frequency detail, and use fewer machine-independent denoising compute units per sample.

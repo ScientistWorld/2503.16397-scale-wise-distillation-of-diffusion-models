@@ -15,7 +15,9 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-02 23:45] - none
+- Read the paper markdown and appendix details for SwD schedules, MMD loss, training data, and evaluation.
+- Implemented a scaled SwD environment; no submitted job has completed yet, so no milestone above `none` is claimed.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.
