@@ -3,11 +3,11 @@
     "scaled_t2i_distribution": {
       "results": {
         "swd": {
-          "feature_fid": 321539.23428462713,
+          "feature_fid": 0.007268185663033105,
           "sample_count": 96
         },
         "full_scale": {
-          "feature_fid": 361314.24630263844,
+          "feature_fid": 0.006350321907264529,
           "sample_count": 96
         }
       }
@@ -27,11 +27,11 @@
     "high_frequency_retention": {
       "results": {
         "swd": {
-          "high_band_relative_error": 0.564524740253888,
+          "high_band_relative_error": 0.5300873971272767,
           "sample_count": 96
         },
         "full_scale": {
-          "high_band_relative_error": 0.5446855668471627,
+          "high_band_relative_error": 0.511458460178299,
           "sample_count": 96
         }
       }
