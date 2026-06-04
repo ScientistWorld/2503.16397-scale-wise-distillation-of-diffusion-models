@@ -6,7 +6,7 @@ Implemented a scaled SwD reproduction environment. The method code includes a ti
 
 ## Results
 
-No compute job has finished yet. The next submitted job will train teacher, SwD student, and full-scale baseline, then write `scoring/scores.json`.
+Job `2d3a152a-50a` failed before training with `ModuleNotFoundError: No module named 'data'` because direct script execution set Python's import path to `method/`. No reproduction metrics were produced. The import path has been fixed in method, baseline, and shell entrypoints; the next job will train teacher, SwD student, and full-scale baseline, then write `scoring/scores.json`.
 
 ## Remaining
 
@@ -15,6 +15,8 @@ Run the submitted smoke reproduction job, inspect scores, and iterate if SwD doe
 ## Issues
 
 The paper's original SDXL/SD3.5/FLUX/Wan experiments require large public diffusion models and many GPU-hours. This workspace uses a scaled tiny diffusion model to preserve the algorithmic procedure within budget.
+
+The first submitted smoke job failed at startup due to Python path handling in the container. This was an entrypoint packaging bug, not an algorithm failure.
 
 ## Deviations from Paper
 

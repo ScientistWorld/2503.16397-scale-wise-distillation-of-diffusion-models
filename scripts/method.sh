@@ -9,6 +9,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
 
 python method/swd.py "$@"
 bash scripts/evaluate.sh checkpoints/outputs

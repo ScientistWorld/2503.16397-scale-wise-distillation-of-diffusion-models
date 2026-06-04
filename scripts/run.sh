@@ -12,6 +12,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
 
 python method/swd.py --teacher-steps 250 --student-steps 300 --eval-samples 96 --force
 bash scripts/evaluate.sh checkpoints/outputs

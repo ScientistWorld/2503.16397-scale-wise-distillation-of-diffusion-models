@@ -23,5 +23,9 @@
 - Audited the implementation against the paper's SwD procedure.
 - Fixed few-step sampling to re-noise after every transition, restricted student training to adjacent scale pairs, and removed a non-paper pixel auxiliary loss before job submission.
 
+### [2026-06-04 02:25] - none
+- Job `2d3a152a-50a` failed before training due to `ModuleNotFoundError: No module named 'data'`.
+- Fixed import path handling in direct Python entrypoints and shell scripts; no milestone above `none` is claimed yet.
+
 ## Stop Justification
 - Not stopping; a smoke reproduction job is being submitted.

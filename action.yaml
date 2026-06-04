@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke job: build environment, run scaled SwD teacher/student training end-to-end, write artifacts, evaluate, and validate scores."
+notes: "Retry GPU smoke job after fixing Python import paths; run scaled SwD teacher/student training end-to-end, write artifacts, evaluate, and validate scores."

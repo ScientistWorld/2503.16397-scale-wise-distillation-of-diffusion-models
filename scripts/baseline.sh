@@ -16,6 +16,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
 
 python baseline/full_scale.py "$@"
 bash scripts/evaluate.sh checkpoints/outputs
