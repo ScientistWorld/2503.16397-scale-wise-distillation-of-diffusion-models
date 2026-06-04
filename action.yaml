@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: core_claim_plus
-notes: "CPU smoke test for patched evaluator: recompute scores from existing artifacts, validate schedule-derived compute accounting, and check shell entrypoint syntax."
+milestone: core_claim
+notes: "CPU smoke test after continuation audit fix: recompute scores from existing artifacts and run post-reproducer validation against the scaled benchmark reference."
