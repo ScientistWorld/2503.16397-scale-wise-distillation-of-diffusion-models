@@ -46,5 +46,9 @@
 - The aggressive setting used 1.328 relative compute units with normalized distribution distance close to the full-scale baseline.
 - Fixed scoring separation so paper-aligned methods remain in `scores.json` and additional operating points are written to `variant_scores.json`.
 
+### [2026-06-04 03:15] - core_claim_plus
+- Job `fd547a02-765` passed the fixed in-container evaluation and `validate.py --compare`.
+- Final deliverables include paper-aligned scores plus a sidecar aggressive operating-point report.
+
 ## Stop Justification
-- Not stopping; a CPU validation retry is being submitted for the fixed score separation.
+- Stopping at `core_claim_plus`: the scaled SwD method, baseline, evaluation, environment scripts, and scoring files are working and validated. Reaching higher milestones would require reproducing more of the paper's large-model benchmark suite.

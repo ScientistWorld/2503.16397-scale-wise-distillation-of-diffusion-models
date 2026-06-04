@@ -14,9 +14,11 @@ Job `ce5a7ac2-9b4` completed normalized evaluation successfully and passed `pyth
 
 Job `ec79602e-1f5` trained the additional aggressive SwD schedule and produced usable artifacts, but failed because `validate.py` correctly rejected `swd_aggressive` as a method absent from paper-derived `reference.json`. The aggressive schedule produced 1.328 relative compute units, `feature_fid` 0.00704, and high-band relative error 0.538 on 128 samples. The evaluator now writes non-reference operating points to `scoring/variant_scores.json` while keeping `scoring/scores.json` limited to paper-aligned method names.
 
+Job `fd547a02-765` completed the CPU validation retry successfully. The container-side evaluator now writes reference-aligned `scores.json`, sidecar `variant_scores.json`, and passes `python validate.py --compare`.
+
 ## Remaining
 
-Run the submitted CPU validation retry to exercise the fixed evaluator in the compute container. If it passes, the environment can be wrapped up at `core_claim_plus`.
+No required work remains for the minimum reproduction. Higher milestones would require scaling toward the paper's original large latent diffusion models and broader benchmark suite.
 
 ## Issues
 
