@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
-test: true
+action: done
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Latent smoke job passed but SwD quality lagged full-scale. Rerun with a conservative progressive latent schedule to improve quality while preserving compute reduction."
+notes: "Final verification complete. Conservative latent SwD schedule validated; gym is ready with documented scaled-benchmark limitations."

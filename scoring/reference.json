@@ -28,8 +28,8 @@
         }
       },
       "results": {
-        "full_scale": {"type": "baseline", "feature_fid": 0.007171445043089598, "sample_count": 128},
-        "swd": {"type": "proposed", "feature_fid": 0.006826968624068588, "sample_count": 128}
+        "full_scale": {"type": "baseline", "feature_fid": 0.00529979939127998, "patch_feature_fid": 0.005573531071814733, "high_frequency_error": 0.6164458218928484, "sample_count": 128},
+        "swd": {"type": "proposed", "feature_fid": 0.008706622250655039, "patch_feature_fid": 0.009227690057973645, "high_frequency_error": 0.7368601881824446, "sample_count": 128}
       }
     },
     "scale_compute_constraint": {
@@ -51,7 +51,7 @@
       },
       "results": {
         "full_scale": {"type": "baseline", "relative_compute_units": 4.0, "sample_count": 128},
-        "swd": {"type": "proposed", "relative_compute_units": 1.875, "sample_count": 128}
+        "swd": {"type": "proposed", "relative_compute_units": 2.203125, "sample_count": 128}
       }
     }
   }

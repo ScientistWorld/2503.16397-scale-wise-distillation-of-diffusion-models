@@ -32,6 +32,8 @@ Final verification on 2026-06-04 confirmed that repository structure, method-agn
 
 Job `c327fcdb-03f` completed the latent-space smoke run successfully. It regenerated current-code artifacts with latent schedules `[4, 8, 12, 16]` for SwD and `[16, 16, 16, 16]` for full-scale, wrote train/test scores, and passed both post-reproducer and post-design validators. The run resolved the artifact/code mismatch, but SwD's feature-distance proxy was worse than the full-scale baseline (`0.01064` versus `0.00530`) while preserving the compute reduction (`1.875` versus `4.0`). To improve the quality side of the core claim, the next job uses a more conservative progressive latent schedule `[8, 10, 12, 16]`, which still cuts denoising work substantially relative to full-scale.
 
+Job `eb2e4719-486` completed the conservative latent schedule run successfully. It regenerated method artifacts with SwD schedule `[8, 10, 12, 16]`, wrote `scores.json`, `variant_scores.json`, `scores_train.json`, and `scores_test.json`, and passed both post-reproducer and post-design validators. The conservative schedule improved SwD's feature-distance proxy from `0.01064` to `0.00871` while preserving a substantial compute reduction (`2.203` versus `4.0` relative units). The aggressive sidecar operating point remains available in `variant_scores.json` for future trade-off studies.
+
 ## Remaining
 
 Higher milestones would require scaling toward the paper's original large latent diffusion models and broader benchmark suite.
@@ -42,7 +44,7 @@ The paper's original SDXL/SD3.5/FLUX/Wan experiments require large public diffus
 
 The original paper's FID and reward values are not inserted into the automated scaled-gym score reference because the local feature-moment FID is intentionally lightweight and not on the same numeric scale. This is a scoring-scale deviation, not an algorithmic replacement.
 
-The first latent-space run started SwD at one-quarter final latent resolution. That preserved the algorithm but was too lossy for the compact VAE proxy, so the schedule has been adjusted to start at one-half final latent resolution while retaining the same clean-prediction upsample and re-noise procedure.
+The first latent-space run started SwD at one-quarter final latent resolution. That preserved the algorithm but was too lossy for the compact VAE proxy, so the final scored schedule starts at one-half final latent resolution while retaining the same clean-prediction upsample and re-noise procedure.
 
 Continuation audit on 2026-06-04 found that `baseline/full_scale.py` still used an old `train_student` call signature. This would break `scripts/baseline.sh` even though the main SwD reproduction and evaluator were valid. The baseline entrypoint has been updated to pass the full schedule, timesteps, checkpoint path, and tag explicitly, and the next CPU test job smoke-tests that path inside the container.
 

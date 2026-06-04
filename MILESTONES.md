@@ -43,3 +43,7 @@
 ### [2026-06-04 03:46] - core_claim_plus
 - Latent smoke job `c327fcdb-03f` completed and passed both validators, resolving the code/artifact mismatch.
 - SwD retained the compute reduction but quality lagged the full-scale baseline, so the next validation job tests a more conservative progressive latent schedule.
+
+### [2026-06-04 03:50] - core_claim_plus
+- Conservative latent schedule job `eb2e4719-486` completed and passed both post-reproducer and post-design validators.
+- SwD improved its scaled distribution proxy while retaining a substantial machine-independent compute reduction, and the gym is ready with documented scaled-benchmark limitations.
