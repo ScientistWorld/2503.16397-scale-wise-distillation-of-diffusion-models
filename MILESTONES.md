@@ -1,8 +1,24 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
+### [2026-06-04 02:31] - method_runs
+- Implemented a compact SwD pipeline with teacher synthetic sampling, adjacent scale-pair student training, progressive low-to-high sampling, and teacher-feature MMD loss.
+- Submitted the first training job and produced method artifacts under `checkpoints/outputs`.
+
+### [2026-06-04 02:43] - core_claim
+- Evaluated SwD against a full-resolution few-step baseline on the scaled benchmark.
+- SwD retained similar teacher-distribution quality while using 1.875 relative denoising compute units versus 4.0 for the full-scale baseline.
+
+### [2026-06-04 02:46] - core_claim_plus
+- Added and evaluated an aggressive scale-wise schedule as a sidecar operating point in `scoring/variant_scores.json`.
+- Fixed the baseline entrypoint and verified the reference-aligned evaluator in the container.
+
+### [2026-06-04 02:51] - core_claim_plus
+- Audited algorithm fidelity and packaging with parallel subagents.
+- Tightened evaluator behavior so compute is derived from recorded schedules, non-reference artifacts are discovered generically, and sample count is diagnostic rather than score-improving.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Not stopped. The current turn submits a CPU container test for the patched evaluator and entrypoints.

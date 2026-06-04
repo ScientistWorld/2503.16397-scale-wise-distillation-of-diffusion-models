@@ -6,7 +6,7 @@
       "primary_metric": "feature_fid",
       "metrics": {
         "feature_fid": {"higher_is_better": false, "coefficient": -1.0},
-        "sample_count": {"higher_is_better": true, "coefficient": 0.05}
+        "sample_count": {"higher_is_better": true, "coefficient": 0.0}
       },
       "results": {
         "full_scale": {"type": "baseline", "feature_fid": 21.2, "sample_count": 30000},
@@ -19,7 +19,7 @@
       "primary_metric": "relative_compute_units",
       "metrics": {
         "relative_compute_units": {"higher_is_better": false, "coefficient": -1.0},
-        "sample_count": {"higher_is_better": true, "coefficient": 0.05}
+        "sample_count": {"higher_is_better": true, "coefficient": 0.0}
       },
       "results": {
         "full_scale": {"type": "baseline", "relative_compute_units": 4.0, "sample_count": 30000},

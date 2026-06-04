@@ -14,8 +14,7 @@ set -e
 cd /home/user
 export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
 
-if [ ! -f checkpoints/outputs/swd_aggressive.npz ]; then
-  python method/swd.py --teacher-steps 250 --student-steps 300 --eval-samples 128 --train-aggressive --force
-fi
 bash scripts/evaluate.sh checkpoints/outputs
+python validate.py --compare
+bash -n scripts/method.sh scripts/baseline.sh scripts/evaluate.sh scripts/reproduce.sh
 python validate.py --compare

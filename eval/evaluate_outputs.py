@@ -9,10 +9,9 @@ from pathlib import Path
 import numpy as np
 
 
-def load_images(path: Path) -> tuple[np.ndarray, float]:
-    data = np.load(path)
-    units = float(data["compute_units"][0]) if "compute_units" in data.files else np.nan
-    return data["images"].astype(np.float64), units
+def load_images(path: Path) -> np.ndarray:
+    with np.load(path) as data:
+        return data["images"].astype(np.float64)
 
 
 def moments_features(images: np.ndarray) -> np.ndarray:
@@ -48,9 +47,6 @@ def spectral_high_error(a: np.ndarray, b: np.ndarray) -> float:
     return float(abs(fa[:, -1].mean() - fb[:, -1].mean()) / (abs(fb[:, -1].mean()) + 1e-8))
 
 
-REFERENCE_METHODS = {"swd", "full_scale"}
-
-
 def empty_experiments() -> dict:
     return {
         "scaled_t2i_distribution": {
@@ -62,27 +58,73 @@ def empty_experiments() -> dict:
     }
 
 
+def load_reference_methods(path: Path) -> set[str]:
+    if not path.exists():
+        return set()
+    reference = json.loads(path.read_text())
+    methods: set[str] = set()
+    for experiment in reference.get("experiments", {}).values():
+        methods.update(experiment.get("results", {}).keys())
+    return methods
+
+
+def load_metadata(output_dir: Path) -> dict:
+    path = output_dir / "metadata.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text())
+
+
+def schedule_key(name: str) -> str:
+    if name == "full_scale":
+        return "schedule_full"
+    return f"schedule_{name}"
+
+
+def scale_area(scale: int | list[int]) -> int:
+    if isinstance(scale, list):
+        area = 1
+        for value in scale:
+            area *= int(value)
+        return area
+    return int(scale) * int(scale)
+
+
+def relative_compute_from_schedule(metadata: dict, name: str) -> float | None:
+    schedule = metadata.get(schedule_key(name))
+    if not schedule:
+        return None
+    final_area = scale_area(schedule[-1])
+    return float(sum(scale_area(scale) for scale in schedule) / final_area)
+
+
+def discover_result_files(output_dir: Path) -> list[tuple[str, Path]]:
+    return [
+        (path.stem, path)
+        for path in sorted(output_dir.glob("*.npz"))
+        if path.stem != "teacher_reference"
+    ]
+
+
 def evaluate(output_dir: Path) -> tuple[dict, dict]:
-    ref, _ = load_images(output_dir / "teacher_reference.npz")
+    ref = load_images(output_dir / "teacher_reference.npz")
+    metadata = load_metadata(output_dir)
+    reference_methods = load_reference_methods(Path("scoring/reference.json"))
     experiments = empty_experiments()
     variants = empty_experiments()
-    result_files = [("swd", output_dir / "swd.npz"), ("full_scale", output_dir / "full_scale.npz")]
-    result_files.extend((path.stem, path) for path in sorted(output_dir.glob("swd_*.npz")))
-    seen = set()
-    for name, path in result_files:
-        if name in seen or not path.exists():
-            continue
-        seen.add(name)
-        imgs, units = load_images(path)
-        target = experiments if name in REFERENCE_METHODS else variants
+    for name, path in discover_result_files(output_dir):
+        imgs = load_images(path)
+        target = experiments if name in reference_methods else variants
         target["scaled_t2i_distribution"]["results"][name] = {
             "feature_fid": frechet_like(imgs, ref),
             "sample_count": int(imgs.shape[0]),
         }
-        target["scale_compute_constraint"]["results"][name] = {
-            "relative_compute_units": units / (32 * 32),
-            "sample_count": int(imgs.shape[0]),
-        }
+        relative_compute = relative_compute_from_schedule(metadata, name)
+        if relative_compute is not None:
+            target["scale_compute_constraint"]["results"][name] = {
+                "relative_compute_units": relative_compute,
+                "sample_count": int(imgs.shape[0]),
+            }
     return {"experiments": experiments}, {"experiments": variants}
 
 

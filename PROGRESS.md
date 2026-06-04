@@ -20,9 +20,11 @@ Final validation then rejected the high-frequency diagnostic because `reference.
 
 Continuation job `104f667f-760` completed successfully after the baseline entrypoint fix. It smoke-tested `baseline/full_scale.py` inside the container, re-ran `scripts/evaluate.sh checkpoints/outputs`, wrote the same reference-aligned `scores.json` plus `variant_scores.json`, and passed `python validate.py --compare`. This restores the workspace to `core_claim_plus`: the core SwD result is validated, and an additional aggressive scale-wise schedule is available as a sidecar operating point.
 
+Packaging audit on 2026-06-04 found three evaluator hardening issues after `core_claim_plus`: method artifact discovery was too name-specific, compute units were read directly from `.npz` artifacts, and `sample_count` had a positive scoring coefficient. The evaluator now discovers every `.npz` method artifact except `teacher_reference.npz`, keeps paper-reference method names in `scores.json`, writes other operating points to `variant_scores.json`, and computes relative denoising cost from schedules in `metadata.json`. `sample_count` remains visible but has zero score weight.
+
 ## Remaining
 
-No required work remains for the scaled `core_claim_plus` reproduction. Higher milestones would require scaling toward the paper's original large latent diffusion models and broader benchmark suite.
+The patched evaluator and entrypoints still need a container-side CPU smoke test. Higher milestones would require scaling toward the paper's original large latent diffusion models and broader benchmark suite.
 
 ## Issues
 
@@ -35,6 +37,8 @@ The first submitted smoke job failed at startup due to Python path handling in t
 The second submitted smoke job completed method training but failed in the evaluator. The evaluator shape bug has been fixed. The first successful evaluation exposed an overly large unnormalized FFT feature scale, which has also been fixed.
 
 The aggressive-schedule job failed only at the validation step because the sidecar operating point was included directly in `scores.json`. This is now fixed without inventing paper reference values.
+
+The login-node Python environment does not have NumPy, so evaluator execution is verified through submitted container jobs rather than local Python. Local syntax compilation of `eval/`, `method/`, and `baseline/` succeeds.
 
 ## Deviations from Paper
 

@@ -12,4 +12,4 @@ The reusable baseline is a constant full-resolution few-step student. The target
 
 ## Evaluation Protocol
 
-Methods write generated artifacts under `checkpoints/outputs`: `teacher_reference.npz`, `swd.npz`, and `full_scale.npz`, each containing NCHW images in `[-1, 1]`; method files also include a `compute_units` scalar. Run `bash scripts/evaluate.sh checkpoints/outputs` to compute `scoring/scores.json`. Evaluation code must not import from `method/`.
+Methods write generated artifacts under `checkpoints/outputs`: `teacher_reference.npz` plus one `.npz` per method, each containing NCHW images in `[-1, 1]`. `metadata.json` records each method's scale schedule as `schedule_<artifact_name>`; for example, `swd.npz` uses `schedule_swd`. Run `bash scripts/evaluate.sh checkpoints/outputs` to compute `scoring/scores.json`. Evaluation code must not import from `method/`.
