@@ -1,0 +1,42 @@
+{
+  "experiments": {
+    "scaled_t2i_distribution": {
+      "results": {
+        "full_scale": {
+          "feature_fid": 0.007152032773691228,
+          "patch_feature_fid": 0.0075891410265979155,
+          "high_frequency_error": 0.505195684031861,
+          "sample_count": 64
+        },
+        "swd": {
+          "feature_fid": 0.006531247069933291,
+          "patch_feature_fid": 0.006885021984189063,
+          "high_frequency_error": 0.5218713598738711,
+          "sample_count": 64
+        },
+        "swd_aggressive": {
+          "feature_fid": 0.007042708186445836,
+          "patch_feature_fid": 0.007287471583709516,
+          "high_frequency_error": 0.5480805162757282,
+          "sample_count": 64
+        }
+      }
+    },
+    "scale_compute_constraint": {
+      "results": {
+        "full_scale": {
+          "relative_compute_units": 4.0,
+          "sample_count": 64
+        },
+        "swd": {
+          "relative_compute_units": 1.875,
+          "sample_count": 64
+        },
+        "swd_aggressive": {
+          "relative_compute_units": 1.328125,
+          "sample_count": 64
+        }
+      }
+    }
+  }
+}
