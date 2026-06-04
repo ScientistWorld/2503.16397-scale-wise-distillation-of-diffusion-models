@@ -1,7 +1,7 @@
 # Evaluation Targets
 
 ## Primary: scaled_t2i_distribution
-Tests whether generated samples match the teacher-generated target distribution.
+Tests whether generated samples match the benchmark reference distribution.
 - **Metric**: `feature_fid` (lower is better)
 - **Diagnostic**: `sample_count` is reported but has zero score weight.
 - **How to run**: `bash scripts/evaluate.sh checkpoints/outputs`

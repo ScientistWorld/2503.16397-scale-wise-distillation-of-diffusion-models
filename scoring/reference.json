@@ -1,7 +1,8 @@
 {
   "experiments": {
     "scaled_t2i_distribution": {
-      "description": "Scaled text-to-image-style distillation benchmark: generated sample distribution should stay close to teacher-generated synthetic data. Reference values are from the validated scaled reproduction artifacts, not the paper's large-model COCO FID scale.",
+      "description": "Scaled text-to-image-style distillation benchmark: generated sample distribution should stay close to the benchmark reference distribution. Reference values are from the validated scaled reproduction artifacts, not the paper's large-model COCO FID scale.",
+      "notes": "The paper reports large-model COCO/MJHQ/video metrics that are not numerically comparable to this lightweight feature-moment proxy. These reference values are validated scaled-gym artifacts used only for automated comparison in the reduced benchmark.",
       "weight": 0.65,
       "primary_metric": "feature_fid",
       "metrics": {
@@ -33,6 +34,7 @@
     },
     "scale_compute_constraint": {
       "description": "Machine-independent compute constraint derived from the number of denoising pixels processed by the few-step schedule in the scaled benchmark.",
+      "notes": "The paper reports wall-clock latency on specific hardware. This gym uses normalized denoising pixel-work instead, because wall-clock speed is not portable across compute nodes.",
       "weight": 0.35,
       "primary_metric": "relative_compute_units",
       "metrics": {

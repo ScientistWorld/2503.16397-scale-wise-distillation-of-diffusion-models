@@ -35,3 +35,7 @@
 ### [2026-06-04 03:34] - core_claim_plus
 - Refactored the scaled reproduction from direct RGB denoising to a compact VAE-latent SwD pipeline closer to the paper's stated procedure.
 - Prepared a fresh GPU smoke job to retrain latent-space teacher/student artifacts and rerun the reusable evaluator.
+
+### [2026-06-04 03:38] - core_claim_plus
+- Final verification found that existing scored artifacts still reflect the previous image-space schedule after the latent-space refactor.
+- Kept the milestone at `core_claim_plus` based on prior validated artifacts and submitted a fresh GPU smoke job to validate the current code path.

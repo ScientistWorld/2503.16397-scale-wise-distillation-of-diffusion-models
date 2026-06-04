@@ -28,6 +28,8 @@ Job `103af184-da3` completed the patched score-contract smoke test successfully.
 
 Fidelity audit on 2026-06-04 found that the compact implementation preserved SwD's sampling and adjacent-scale MMD training skeleton but still denoised directly in RGB space. The method has now been refactored to a compact VAE-latent pipeline: procedural teacher images are decoded from teacher latents, SwD training downsamples in pixel space before encoding target/source latents, and sampling decodes the final latent outputs for method-agnostic evaluation. The next GPU smoke job retrains these fresh latent-space artifacts and reruns the full evaluator.
 
+Final verification on 2026-06-04 confirmed that repository structure, method-agnostic evaluation separation, score weights, and train/test split artifacts are sound. It also found that the currently stored scored artifacts still use the older image-space schedule after the latent-space refactor. A one-GPU test job is being submitted to regenerate artifacts and scores from the current code before final closure.
+
 ## Remaining
 
 Higher milestones would require scaling toward the paper's original large latent diffusion models and broader benchmark suite.
@@ -46,7 +48,7 @@ The second submitted smoke job completed method training but failed in the evalu
 
 The aggressive-schedule job failed only at the validation step because the sidecar operating point was included directly in `scores.json`. This is now fixed without inventing paper reference values.
 
-The login-node Python environment does not have NumPy, so evaluator execution is verified through submitted container jobs rather than local Python. Local syntax compilation of `eval/`, `method/`, and `baseline/` succeeds.
+The login-node Python environment has enough packages for validators and syntax compilation, but actual method execution remains restricted to submitted container jobs to avoid login-node compute. Local syntax compilation of `eval/`, `method/`, and `baseline/` succeeds.
 
 Audit on 2026-06-04 found that the official evaluator omitted the patch-level and high-frequency diagnostics already present in the train/test split evaluators, while `reference.json` declared them as scored metrics. I patched `eval/evaluate_outputs.py` to emit the same diagnostics and prepared a CPU validation job that will regenerate `scores.json`, refresh the scaled reference values from those container-computed outputs, and run both post-reproducer and post-design validators.
 

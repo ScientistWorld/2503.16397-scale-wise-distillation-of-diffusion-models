@@ -10,4 +10,4 @@ High-resolution image and video generation is dominated by repeated denoising at
 
 ## Success Criteria
 
-A successful system should match a teacher or full-resolution few-step baseline on distributional quality, retain high-frequency detail, and use fewer machine-independent denoising compute units per sample.
+A successful system should match the benchmark reference distribution or full-resolution few-step baseline on distributional quality, retain high-frequency detail, and use fewer machine-independent denoising compute units per sample.

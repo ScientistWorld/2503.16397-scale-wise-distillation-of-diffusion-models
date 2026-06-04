@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim_plus
-notes: "Fresh GPU smoke run for the compact VAE-latent SwD refactor: retrain teacher/student artifacts, evaluate train/test splits, and run validators."
+notes: "Final verification found current scores were from the pre-latent artifacts. Run a one-GPU smoke job to retrain the compact VAE-latent SwD path, regenerate scores, and run validators."
