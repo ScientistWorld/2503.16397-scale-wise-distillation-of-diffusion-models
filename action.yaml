@@ -1,5 +1,6 @@
-# Split evaluation completed; the design phase is ready to close.
-action: done
+# Verify the official core-claim score contract and split scores on CPU.
+action: submit
 gpus: 0
 test: false
-notes: "Index split over saved artifacts; 18 train values and 18 test values across 3 methods; quality metrics differ by slice while compute constraint is method-dependent and intentionally slice-invariant; no nulls or saturation."
+milestone: core_claim_plus
+notes: "Regenerate scoring/scores.json plus train/test split scores from checkpoints/outputs and run validate.py --post-reproducer --compare."
