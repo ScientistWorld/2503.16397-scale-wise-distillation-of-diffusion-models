@@ -22,13 +22,17 @@ Continuation job `104f667f-760` completed successfully after the baseline entryp
 
 Packaging audit on 2026-06-04 found three evaluator hardening issues after `core_claim_plus`: method artifact discovery was too name-specific, compute units were read directly from `.npz` artifacts, and `sample_count` had a positive scoring coefficient. The evaluator now discovers every `.npz` method artifact except `teacher_reference.npz`, keeps paper-reference method names in `scores.json`, writes other operating points to `variant_scores.json`, and computes relative denoising cost from schedules in `metadata.json`. `sample_count` remains visible but has zero score weight.
 
+Continuation audit on 2026-06-04 found one remaining score-contract issue: `scoring/reference.json` used the paper's large-model FID values for `feature_fid`, while the evaluator computes a scaled local feature-moment FID proxy. That made automated comparisons numerically misleading even though the method artifacts were real. The reference file now stores the validated scaled-benchmark values that match the evaluator's metric scale, and the paper's original numbers remain documented in `briefing/overview.md`.
+
 ## Remaining
 
-The patched evaluator and entrypoints still need a container-side CPU smoke test. Higher milestones would require scaling toward the paper's original large latent diffusion models and broader benchmark suite.
+The patched scaled-reference score contract still needs a container-side CPU smoke test. Higher milestones would require scaling toward the paper's original large latent diffusion models and broader benchmark suite.
 
 ## Issues
 
 The paper's original SDXL/SD3.5/FLUX/Wan experiments require large public diffusion models and many GPU-hours. This workspace uses a scaled tiny diffusion model to preserve the algorithmic procedure within budget.
+
+The original paper's FID and reward values are not inserted into the automated scaled-gym score reference because the local feature-moment FID is intentionally lightweight and not on the same numeric scale. This is a scoring-scale deviation, not an algorithmic replacement.
 
 Continuation audit on 2026-06-04 found that `baseline/full_scale.py` still used an old `train_student` call signature. This would break `scripts/baseline.sh` even though the main SwD reproduction and evaluator were valid. The baseline entrypoint has been updated to pass the full schedule, timesteps, checkpoint path, and tag explicitly, and the next CPU test job smoke-tests that path inside the container.
 

@@ -4,7 +4,7 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 
 ## Metrics
 
-The full paper reports text-to-image preference/reward metrics, FID, GenEval, video rewards, VBench, latency, and patch-level detail metrics. This scaled gym evaluates the core scientific goal with local, method-agnostic metrics: a feature-moment FID proxy against teacher samples (lower is better) and algorithmic denoising compute units from the scale schedule (lower is better).
+The full paper reports text-to-image preference/reward metrics, FID, GenEval, video rewards, VBench, latency, and patch-level detail metrics. This scaled gym evaluates the core scientific goal with local, method-agnostic metrics: a feature-moment FID proxy against teacher samples (lower is better) and algorithmic denoising compute units from the scale schedule (lower is better). The feature-moment FID proxy is not numerically comparable to the paper's COCO/MJHQ FID scale; `scoring/reference.json` therefore stores validated scaled-benchmark reference values for automated comparison.
 
 ## Baselines and Targets
 

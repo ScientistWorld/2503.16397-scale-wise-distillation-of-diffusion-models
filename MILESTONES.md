@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -20,5 +20,9 @@
 - Audited algorithm fidelity and packaging with parallel subagents.
 - Tightened evaluator behavior so compute is derived from recorded schedules, non-reference artifacts are discovered generically, and sample count is diagnostic rather than score-improving.
 
+### [2026-06-04 02:56] - core_claim
+- Continued audit from reset milestone and found a score-contract scale mismatch: paper FID magnitudes were being compared against the scaled feature-FID proxy.
+- Patched `reference.json` and documentation so automated scoring compares values on the same scaled-benchmark metric scale.
+
 ## Stop Justification
-- Not stopped. The current turn submits a CPU container test for the patched evaluator and entrypoints.
+- Not stopped. The current turn submits a CPU container test for the patched scaled-reference score contract.

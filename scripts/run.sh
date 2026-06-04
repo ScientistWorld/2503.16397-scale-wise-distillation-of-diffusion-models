@@ -15,6 +15,6 @@ cd /home/user
 export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
 
 bash scripts/evaluate.sh checkpoints/outputs
-python validate.py --compare
+python validate.py --post-reproducer --compare
 bash -n scripts/method.sh scripts/baseline.sh scripts/evaluate.sh scripts/reproduce.sh
-python validate.py --compare
+python validate.py --post-reproducer --compare
