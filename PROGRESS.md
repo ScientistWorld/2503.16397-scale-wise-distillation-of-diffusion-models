@@ -6,17 +6,19 @@ Implemented a scaled SwD reproduction environment. The method code includes a ti
 
 ## Results
 
-Job `2d3a152a-50a` failed before training with `ModuleNotFoundError: No module named 'data'` because direct script execution set Python's import path to `method/`. No reproduction metrics were produced. The import path has been fixed in method, baseline, and shell entrypoints; the next job will train teacher, SwD student, and full-scale baseline, then write `scoring/scores.json`.
+Job `9632a6c1-48e` trained the tiny teacher, SwD student, and full-scale baseline and wrote output artifacts under `checkpoints/outputs`, satisfying `method_runs`. It failed in `eval/evaluate_outputs.py` when concatenating scalar Fourier-band features with channel-wise image moments. The evaluator now keeps Fourier bands channel-wise, and the next job will evaluate the existing artifacts and write `scoring/scores.json`.
 
 ## Remaining
 
-Run the submitted smoke reproduction job, inspect scores, and iterate if SwD does not beat the full-scale baseline on compute while staying close on distribution and high-frequency metrics.
+Run the submitted evaluation retry, inspect scores, and iterate if SwD does not beat the full-scale baseline on compute while staying close on distribution and high-frequency metrics.
 
 ## Issues
 
 The paper's original SDXL/SD3.5/FLUX/Wan experiments require large public diffusion models and many GPU-hours. This workspace uses a scaled tiny diffusion model to preserve the algorithmic procedure within budget.
 
 The first submitted smoke job failed at startup due to Python path handling in the container. This was an entrypoint packaging bug, not an algorithm failure.
+
+The second submitted smoke job completed method training but failed in the evaluator. The evaluator shape bug has been fixed.
 
 ## Deviations from Paper
 

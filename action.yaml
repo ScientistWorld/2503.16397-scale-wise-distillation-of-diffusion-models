@@ -28,7 +28,7 @@
 #   notes: "Reproduced the core claim. Environment packaged."
 
 action: submit
-gpus: 1
+gpus: 0
 test: true
-milestone: none
-notes: "Retry GPU smoke job after fixing Python import paths; run scaled SwD teacher/student training end-to-end, write artifacts, evaluate, and validate scores."
+milestone: method_runs
+notes: "CPU evaluation retry after fixing Fourier feature shapes; score existing SwD/full-scale artifacts and validate comparison."

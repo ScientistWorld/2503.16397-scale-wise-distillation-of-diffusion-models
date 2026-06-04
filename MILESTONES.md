@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -26,6 +26,11 @@
 ### [2026-06-04 02:25] - none
 - Job `2d3a152a-50a` failed before training due to `ModuleNotFoundError: No module named 'data'`.
 - Fixed import path handling in direct Python entrypoints and shell scripts; no milestone above `none` is claimed yet.
+
+### [2026-06-04 02:35] - method_runs
+- Job `9632a6c1-48e` trained the tiny teacher, SwD student, and full-resolution baseline and wrote `checkpoints/outputs/{teacher_reference,swd,full_scale}.npz`.
+- The job failed during evaluation due to a Fourier feature shape bug, so `core_claim` is not claimed yet.
+- Fixed the evaluator and prepared a CPU-only evaluation retry using the existing artifacts.
 
 ## Stop Justification
 - Not stopping; a smoke reproduction job is being submitted.

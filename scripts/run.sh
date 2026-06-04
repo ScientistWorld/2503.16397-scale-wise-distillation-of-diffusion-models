@@ -14,6 +14,8 @@ set -e
 cd /home/user
 export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
 
-python method/swd.py --teacher-steps 250 --student-steps 300 --eval-samples 96 --force
+if [ ! -f checkpoints/outputs/swd.npz ] || [ ! -f checkpoints/outputs/full_scale.npz ] || [ ! -f checkpoints/outputs/teacher_reference.npz ]; then
+  python method/swd.py --teacher-steps 250 --student-steps 300 --eval-samples 96 --force
+fi
 bash scripts/evaluate.sh checkpoints/outputs
 python validate.py --compare

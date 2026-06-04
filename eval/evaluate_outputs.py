@@ -31,7 +31,7 @@ def moments_features(images: np.ndarray) -> np.ndarray:
     bands = []
     for lo, hi in [(0.0, 0.12), (0.12, 0.25), (0.25, 0.50)]:
         mask = (radius >= lo) & (radius < hi)
-        bands.append(power[..., mask].mean(axis=(-1, -2)))
+        bands.append(power[..., mask].mean(axis=-1))
     return np.concatenate([means, stds, *bands], axis=1)
 
 
