@@ -48,9 +48,11 @@ def spectral_high_error(a: np.ndarray, b: np.ndarray) -> float:
     return float(abs(fa[:, -1].mean() - fb[:, -1].mean()) / (abs(fb[:, -1].mean()) + 1e-8))
 
 
-def evaluate(output_dir: Path) -> dict:
-    ref, _ = load_images(output_dir / "teacher_reference.npz")
-    experiments = {
+REFERENCE_METHODS = {"swd", "full_scale"}
+
+
+def empty_experiments() -> dict:
+    return {
         "scaled_t2i_distribution": {
             "results": {}
         },
@@ -61,6 +63,12 @@ def evaluate(output_dir: Path) -> dict:
             "results": {}
         },
     }
+
+
+def evaluate(output_dir: Path) -> tuple[dict, dict]:
+    ref, _ = load_images(output_dir / "teacher_reference.npz")
+    experiments = empty_experiments()
+    variants = empty_experiments()
     result_files = [("swd", output_dir / "swd.npz"), ("full_scale", output_dir / "full_scale.npz")]
     result_files.extend((path.stem, path) for path in sorted(output_dir.glob("swd_*.npz")))
     seen = set()
@@ -69,31 +77,42 @@ def evaluate(output_dir: Path) -> dict:
             continue
         seen.add(name)
         imgs, units = load_images(path)
-        experiments["scaled_t2i_distribution"]["results"][name] = {
+        target = experiments if name in REFERENCE_METHODS else variants
+        target["scaled_t2i_distribution"]["results"][name] = {
             "feature_fid": frechet_like(imgs, ref),
             "sample_count": int(imgs.shape[0]),
         }
-        experiments["scale_compute_constraint"]["results"][name] = {
+        target["scale_compute_constraint"]["results"][name] = {
             "relative_compute_units": units / (32 * 32),
             "sample_count": int(imgs.shape[0]),
         }
-        experiments["high_frequency_retention"]["results"][name] = {
+        target["high_frequency_retention"]["results"][name] = {
             "high_band_relative_error": spectral_high_error(imgs, ref),
             "sample_count": int(imgs.shape[0]),
         }
-    return {"experiments": experiments}
+    return {"experiments": experiments}, {"experiments": variants}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", default="checkpoints/outputs")
     parser.add_argument("--scores", default="scoring/scores.json")
+    parser.add_argument("--variants", default="scoring/variant_scores.json")
     args = parser.parse_args()
-    scores = evaluate(Path(args.output_dir))
+    scores, variants = evaluate(Path(args.output_dir))
     out = Path(args.scores)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(scores, indent=2))
+    variant_out = Path(args.variants)
+    has_variants = any(exp["results"] for exp in variants["experiments"].values())
+    if has_variants:
+        variant_out.parent.mkdir(parents=True, exist_ok=True)
+        variant_out.write_text(json.dumps(variants, indent=2))
+    elif variant_out.exists():
+        variant_out.unlink()
     print(json.dumps(scores, indent=2))
+    if has_variants:
+        print(json.dumps({"variant_scores": variants["experiments"]}, indent=2))
 
 
 if __name__ == "__main__":

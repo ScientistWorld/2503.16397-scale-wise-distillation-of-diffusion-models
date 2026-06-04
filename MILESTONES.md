@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -41,5 +41,10 @@
 - SwD used 1.875 relative compute units versus 4.0 for the full-resolution baseline, with normalized distribution distance and high-frequency error close to the full-scale baseline.
 - Added support for an additional aggressive SwD operating point to pursue `core_claim_plus`.
 
+### [2026-06-04 03:05] - core_claim_plus
+- Job `ec79602e-1f5` trained the aggressive SwD operating point and produced valid artifacts before failing at score validation.
+- The aggressive setting used 1.328 relative compute units with normalized distribution distance close to the full-scale baseline.
+- Fixed scoring separation so paper-aligned methods remain in `scores.json` and additional operating points are written to `variant_scores.json`.
+
 ## Stop Justification
-- Not stopping; an additional scale-schedule experiment is being submitted.
+- Not stopping; a CPU validation retry is being submitted for the fixed score separation.

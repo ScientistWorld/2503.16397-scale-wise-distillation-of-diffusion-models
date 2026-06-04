@@ -9,10 +9,6 @@
         "full_scale": {
           "feature_fid": 0.007171445043089598,
           "sample_count": 128
-        },
-        "swd_aggressive": {
-          "feature_fid": 0.007044357062098846,
-          "sample_count": 128
         }
       }
     },
@@ -25,10 +21,6 @@
         "full_scale": {
           "relative_compute_units": 4.0,
           "sample_count": 128
-        },
-        "swd_aggressive": {
-          "relative_compute_units": 1.328125,
-          "sample_count": 128
         }
       }
     },
@@ -40,10 +32,6 @@
         },
         "full_scale": {
           "high_band_relative_error": 0.4953981277967107,
-          "sample_count": 128
-        },
-        "swd_aggressive": {
-          "high_band_relative_error": 0.5379755359423629,
           "sample_count": 128
         }
       }

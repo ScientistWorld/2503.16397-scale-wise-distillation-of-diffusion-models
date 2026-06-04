@@ -28,7 +28,7 @@
 #   notes: "Reproduced the core claim. Environment packaged."
 
 action: submit
-gpus: 1
+gpus: 0
 test: true
-milestone: core_claim
-notes: "Train and evaluate an additional aggressive SwD scale schedule to pursue core_claim_plus."
+milestone: core_claim_plus
+notes: "CPU validation retry: keep reference-aligned scores.json and write aggressive SwD operating point to variant_scores.json."

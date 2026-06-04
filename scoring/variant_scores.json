@@ -1,0 +1,28 @@
+{
+  "experiments": {
+    "scaled_t2i_distribution": {
+      "results": {
+        "swd_aggressive": {
+          "feature_fid": 0.007044357062098846,
+          "sample_count": 128
+        }
+      }
+    },
+    "scale_compute_constraint": {
+      "results": {
+        "swd_aggressive": {
+          "relative_compute_units": 1.328125,
+          "sample_count": 128
+        }
+      }
+    },
+    "high_frequency_retention": {
+      "results": {
+        "swd_aggressive": {
+          "high_band_relative_error": 0.5379755359423629,
+          "sample_count": 128
+        }
+      }
+    }
+  }
+}

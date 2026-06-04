@@ -12,9 +12,11 @@ Job `0316fcec-773` completed evaluation successfully. On the first scoring pass,
 
 Job `ce5a7ac2-9b4` completed normalized evaluation successfully and passed `python validate.py --compare`. SwD used 1.875 relative compute units versus 4.0 for the full-resolution baseline. Normalized `feature_fid` was 0.00727 for SwD versus 0.00635 for full-scale, and high-band relative error was 0.530 for SwD versus 0.511 for full-scale. This supports the paper's core claim in the scaled environment: progressive scale-wise sampling substantially reduces denoising compute while retaining similar output-distribution quality.
 
+Job `ec79602e-1f5` trained the additional aggressive SwD schedule and produced usable artifacts, but failed because `validate.py` correctly rejected `swd_aggressive` as a method absent from paper-derived `reference.json`. The aggressive schedule produced 1.328 relative compute units, `feature_fid` 0.00704, and high-band relative error 0.538 on 128 samples. The evaluator now writes non-reference operating points to `scoring/variant_scores.json` while keeping `scoring/scores.json` limited to paper-aligned method names.
+
 ## Remaining
 
-Run the submitted aggressive-schedule experiment to test the same SwD procedure at an additional compute/quality operating point.
+Run the submitted CPU validation retry to exercise the fixed evaluator in the compute container. If it passes, the environment can be wrapped up at `core_claim_plus`.
 
 ## Issues
 
@@ -23,6 +25,8 @@ The paper's original SDXL/SD3.5/FLUX/Wan experiments require large public diffus
 The first submitted smoke job failed at startup due to Python path handling in the container. This was an entrypoint packaging bug, not an algorithm failure.
 
 The second submitted smoke job completed method training but failed in the evaluator. The evaluator shape bug has been fixed. The first successful evaluation exposed an overly large unnormalized FFT feature scale, which has also been fixed.
+
+The aggressive-schedule job failed only at the validation step because the sidecar operating point was included directly in `scores.json`. This is now fixed without inventing paper reference values.
 
 ## Deviations from Paper
 
