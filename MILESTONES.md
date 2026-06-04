@@ -29,4 +29,4 @@
 - `python validate.py --post-reproducer --compare` passed inside the container, restoring the audited scaled reproduction to `core_claim_plus`.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`. The scaled SwD core claim and an additional aggressive scale-wise schedule are reproduced and validated; higher milestones would require large diffusion backbones and benchmark suites beyond the available budget.
+- Completed at milestone `core_claim_plus`.
