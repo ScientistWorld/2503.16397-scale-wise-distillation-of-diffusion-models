@@ -24,9 +24,11 @@ Packaging audit on 2026-06-04 found three evaluator hardening issues after `core
 
 Continuation audit on 2026-06-04 found one remaining score-contract issue: `scoring/reference.json` used the paper's large-model FID values for `feature_fid`, while the evaluator computes a scaled local feature-moment FID proxy. That made automated comparisons numerically misleading even though the method artifacts were real. The reference file now stores the validated scaled-benchmark values that match the evaluator's metric scale, and the paper's original numbers remain documented in `briefing/overview.md`.
 
+Job `103af184-da3` completed the patched score-contract smoke test successfully. It reran `scripts/evaluate.sh checkpoints/outputs` in the container, regenerated `scoring/scores.json` and `scoring/variant_scores.json`, and passed `python validate.py --post-reproducer --compare` twice via `scripts/run.sh`.
+
 ## Remaining
 
-The patched scaled-reference score contract still needs a container-side CPU smoke test. Higher milestones would require scaling toward the paper's original large latent diffusion models and broader benchmark suite.
+Higher milestones would require scaling toward the paper's original large latent diffusion models and broader benchmark suite.
 
 ## Issues
 

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -24,5 +24,9 @@
 - Continued audit from reset milestone and found a score-contract scale mismatch: paper FID magnitudes were being compared against the scaled feature-FID proxy.
 - Patched `reference.json` and documentation so automated scoring compares values on the same scaled-benchmark metric scale.
 
+### [2026-06-04 02:58] - core_claim_plus
+- CPU container job `103af184-da3` reran `scripts/evaluate.sh checkpoints/outputs` and regenerated `scores.json` plus `variant_scores.json`.
+- `python validate.py --post-reproducer --compare` passed inside the container, restoring the audited scaled reproduction to `core_claim_plus`.
+
 ## Stop Justification
-- Not stopped. The current turn submits a CPU container test for the patched scaled-reference score contract.
+- Stopping at `core_claim_plus`. The scaled SwD core claim and an additional aggressive scale-wise schedule are reproduced and validated; higher milestones would require large diffusion backbones and benchmark suites beyond the available budget.

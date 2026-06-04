@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: core_claim
-notes: "CPU smoke test after continuation audit fix: recompute scores from existing artifacts and run post-reproducer validation against the scaled benchmark reference."
+action: done
+milestone: core_claim_plus
+notes: "Container job 103af184-da3 passed post-reproducer validation after the scaled-reference scoring fix. Core SwD claim plus an additional aggressive scale-wise schedule are reproduced and packaged."
