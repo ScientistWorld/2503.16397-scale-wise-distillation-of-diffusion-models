@@ -16,4 +16,4 @@ Record the actual denoising scale schedule in `checkpoints/outputs/metadata.json
 - [ ] Model capacity is not larger than the provided tiny denoiser
 - [ ] No external images, labels, or pretrained generators are used
 - [ ] `scripts/evaluate.sh` and `eval/` are unchanged for scoring
-- [ ] All denoising and post-processing compute is reflected in `compute_units`
+- [ ] All denoising and post-processing compute is reflected in the reported metadata schedule

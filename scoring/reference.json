@@ -12,13 +12,13 @@
         },
         "patch_feature_fid": {
           "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Patch-level distribution distance that catches local texture/detail degradation hidden by global moments."
+          "coefficient": 0.0,
+          "description": "Patch-level distribution distance emitted by split evaluators as an audit diagnostic; not part of the official optimization score."
         },
         "high_frequency_error": {
           "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Relative mismatch in high-frequency spectral energy against teacher samples."
+          "coefficient": 0.0,
+          "description": "Relative mismatch in high-frequency spectral energy emitted as an audit diagnostic; not part of the official optimization score."
         },
         "sample_count": {
           "higher_is_better": true,

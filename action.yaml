@@ -1,6 +1,3 @@
-# Validate the tightened official metric contract inside the container.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "CPU validation: regenerate official/train/test scores with patch and high-frequency diagnostics, refresh scaled reference values from container outputs, then run post-reproducer and post-design validators."
+notes: "Final verification complete: scoring contract, method-agnostic docs, and repository hygiene checked and cleaned."

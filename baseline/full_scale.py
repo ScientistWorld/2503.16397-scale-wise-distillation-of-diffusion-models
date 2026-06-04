@@ -1,4 +1,4 @@
-"""Full-resolution few-step baseline for the scaled SwD benchmark.
+"""Full-resolution few-step baseline for the scaled benchmark.
 
 The paper compares scale-wise schedules against counterparts that use the same
 few-step distillation procedure at the final resolution for every step.  This

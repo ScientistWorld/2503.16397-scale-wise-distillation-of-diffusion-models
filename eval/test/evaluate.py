@@ -1,4 +1,4 @@
-"""Held-out test-slice evaluation for generated SwD-style artifacts.
+"""Held-out test-slice evaluation for generated benchmark artifacts.
 
 This scorer is method-agnostic and independent from eval/train. If the visible
 train-slice scores exist, their per-experiment method roster is used so the

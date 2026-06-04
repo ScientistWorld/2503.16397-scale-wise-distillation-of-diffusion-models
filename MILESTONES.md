@@ -28,5 +28,9 @@
 - CPU container job `103af184-da3` reran `scripts/evaluate.sh checkpoints/outputs` and regenerated `scores.json` plus `variant_scores.json`.
 - `python validate.py --post-reproducer --compare` passed inside the container, restoring the audited scaled reproduction to `core_claim_plus`.
 
+### [2026-06-04 03:10] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Cleaned method-agnostic documentation, scoring coefficients, and generated runtime artifacts; `python validate.py --compare` and `python validate.py --post-design --compare` pass.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

@@ -1,4 +1,4 @@
-"""Visible train-slice evaluation for generated SwD-style artifacts.
+"""Visible train-slice evaluation for generated benchmark artifacts.
 
 This scorer is method-agnostic: it reads generated arrays from an output
 directory and never imports method code. The visible slice uses one half of the

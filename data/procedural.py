@@ -1,9 +1,9 @@
-"""Procedural image distribution for the scaled SwD reproduction.
+"""Procedural image distribution for the scaled generation benchmark.
 
-The paper trains on teacher-generated synthetic images.  Here the expensive
-public teachers are replaced by a tiny teacher diffusion model trained on this
-tracked procedural distribution, then the SwD student is distilled from that
-teacher's generated samples.
+The large public image/video sources used by the paper are outside this gym's
+compute budget. This tracked distribution provides a reproducible substitute
+with both smooth structure and high-frequency detail, so any method can train
+or sample against the same problem without depending on solution code.
 """
 
 from __future__ import annotations

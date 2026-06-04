@@ -1,4 +1,4 @@
-"""Method-agnostic evaluation for SwD reproduction artifacts."""
+"""Method-agnostic evaluation for generated benchmark artifacts."""
 
 from __future__ import annotations
 
