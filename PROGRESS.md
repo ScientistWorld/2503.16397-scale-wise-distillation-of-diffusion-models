@@ -46,6 +46,8 @@ The aggressive-schedule job failed only at the validation step because the sidec
 
 The login-node Python environment does not have NumPy, so evaluator execution is verified through submitted container jobs rather than local Python. Local syntax compilation of `eval/`, `method/`, and `baseline/` succeeds.
 
+Audit on 2026-06-04 found that the official evaluator omitted the patch-level and high-frequency diagnostics already present in the train/test split evaluators, while `reference.json` declared them as scored metrics. I patched `eval/evaluate_outputs.py` to emit the same diagnostics and prepared a CPU validation job that will regenerate `scores.json`, refresh the scaled reference values from those container-computed outputs, and run both post-reproducer and post-design validators.
+
 ## Deviations from Paper
 
 The paper distills large latent text-to-image/video diffusion models using VAE latents, LoRA adapters, and teacher-generated prompt data. This reproduction substitutes a tiny convolutional diffusion teacher/student and procedural synthetic images so the SwD training and sampling algorithm can run under the available budget. The core procedure is preserved: teacher synthetic data, adjacent scale-pair training, clean `x0` upsampling before re-noising, progressive low-to-high sampling, and teacher-feature MMD. The submitted job uses the paper's MMD-only variant rather than the DMD/GAN extensions.
