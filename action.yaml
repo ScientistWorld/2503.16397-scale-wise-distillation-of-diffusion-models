@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: "Scaled SwD reproduction is implemented, evaluated, validated, documented, and packaged. Core claim is supported by lower denoising compute at similar teacher-distribution quality."
+notes: "CPU container smoke test for fixed full-scale baseline entrypoint, followed by existing SwD evaluation and validate.py --compare."

@@ -26,6 +26,8 @@ No required work remains for the minimum reproduction. Higher milestones would r
 
 The paper's original SDXL/SD3.5/FLUX/Wan experiments require large public diffusion models and many GPU-hours. This workspace uses a scaled tiny diffusion model to preserve the algorithmic procedure within budget.
 
+Continuation audit on 2026-06-04 found that `baseline/full_scale.py` still used an old `train_student` call signature. This would break `scripts/baseline.sh` even though the main SwD reproduction and evaluator were valid. The baseline entrypoint has been updated to pass the full schedule, timesteps, checkpoint path, and tag explicitly, and the next CPU test job smoke-tests that path inside the container.
+
 The first submitted smoke job failed at startup due to Python path handling in the container. This was an entrypoint packaging bug, not an algorithm failure.
 
 The second submitted smoke job completed method training but failed in the evaluator. The evaluator shape bug has been fixed. The first successful evaluation exposed an overly large unnormalized FFT feature scale, which has also been fixed.

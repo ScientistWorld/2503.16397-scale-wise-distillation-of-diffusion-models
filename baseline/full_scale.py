@@ -44,12 +44,23 @@ def main() -> None:
     seed_all(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     teacher = train_teacher(args, device)
-    full = train_student(args, teacher, device, scale_wise=False)
+    full_schedule = [32, 32, 32, 32]
+    timesteps = [0.80, 0.55, 0.32, 0.08]
+    full = train_student(
+        args,
+        teacher,
+        device,
+        full_schedule,
+        timesteps,
+        args.full_ckpt,
+        "full",
+        scale_wise=False,
+    )
 
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     refs = sample_teacher(teacher, args.eval_samples, args.teacher_sample_steps, args.size, device)
-    full_samples = sample_student(full, [32, 32, 32, 32], [0.80, 0.55, 0.32, 0.08], args.eval_samples, device)
+    full_samples = sample_student(full, full_schedule, timesteps, args.eval_samples, device)
     np.savez_compressed(out_dir / "teacher_reference.npz", images=refs.cpu().numpy())
     np.savez_compressed(
         out_dir / "full_scale.npz",
