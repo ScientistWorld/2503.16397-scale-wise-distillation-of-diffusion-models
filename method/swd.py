@@ -119,6 +119,25 @@ def pixel_size_for_latent(latent_size: int, vae_factor: int) -> int:
     return int(latent_size) * int(vae_factor)
 
 
+def swd_schedule_for(final_latent_size: int) -> list[int]:
+    """Conservative low-to-high latent schedule for the compact VAE setting."""
+    return [
+        max(2, final_latent_size // 2),
+        max(2, (final_latent_size * 5) // 8),
+        max(2, (final_latent_size * 3) // 4),
+        final_latent_size,
+    ]
+
+
+def aggressive_schedule_for(final_latent_size: int) -> list[int]:
+    return [
+        max(2, final_latent_size // 8),
+        max(2, final_latent_size // 4),
+        max(2, final_latent_size // 2),
+        final_latent_size,
+    ]
+
+
 @torch.no_grad()
 def encode_pixels(vae: TinyVAE, pixels: torch.Tensor, latent_size: int, vae_factor: int) -> torch.Tensor:
     """Downscale in pixel space first, then encode, matching the SwD training step."""
@@ -278,8 +297,8 @@ def save_outputs(
     out_dir.mkdir(parents=True, exist_ok=True)
     eval_n = args.eval_samples
     final_latent_size = args.size // args.vae_factor
-    swd_schedule = [final_latent_size // 4, final_latent_size // 2, (final_latent_size * 3) // 4, final_latent_size]
-    aggressive_schedule = [max(2, final_latent_size // 8), final_latent_size // 4, final_latent_size // 2, final_latent_size]
+    swd_schedule = swd_schedule_for(final_latent_size)
+    aggressive_schedule = aggressive_schedule_for(final_latent_size)
     full_schedule = [final_latent_size, final_latent_size, final_latent_size, final_latent_size]
     timesteps = [0.80, 0.55, 0.32, 0.08]
     refs_latent = sample_teacher(teacher, eval_n, args.teacher_sample_steps, final_latent_size, device)
@@ -337,13 +356,13 @@ def main() -> None:
     teacher = train_teacher(args, device, vae)
     final_latent_size = args.size // args.vae_factor
     timesteps = [0.80, 0.55, 0.32, 0.08]
-    swd_schedule = [final_latent_size // 4, final_latent_size // 2, (final_latent_size * 3) // 4, final_latent_size]
+    swd_schedule = swd_schedule_for(final_latent_size)
     full_schedule = [final_latent_size, final_latent_size, final_latent_size, final_latent_size]
     swd = train_student(args, teacher, vae, device, swd_schedule, timesteps, args.swd_ckpt, "swd", scale_wise=True)
     full = train_student(args, teacher, vae, device, full_schedule, timesteps, args.full_ckpt, "full", scale_wise=False)
     aggressive = None
     if args.train_aggressive:
-        aggressive_schedule = [max(2, final_latent_size // 8), final_latent_size // 4, final_latent_size // 2, final_latent_size]
+        aggressive_schedule = aggressive_schedule_for(final_latent_size)
         aggressive = train_student(
             args,
             teacher,

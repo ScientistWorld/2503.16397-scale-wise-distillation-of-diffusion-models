@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim_plus
-notes: "Final verification found current scores were from the pre-latent artifacts. Run a one-GPU smoke job to retrain the compact VAE-latent SwD path, regenerate scores, and run validators."
+notes: "Latent smoke job passed but SwD quality lagged full-scale. Rerun with a conservative progressive latent schedule to improve quality while preserving compute reduction."

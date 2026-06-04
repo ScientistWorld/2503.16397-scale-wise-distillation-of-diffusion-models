@@ -39,3 +39,7 @@
 ### [2026-06-04 03:38] - core_claim_plus
 - Final verification found that existing scored artifacts still reflect the previous image-space schedule after the latent-space refactor.
 - Kept the milestone at `core_claim_plus` based on prior validated artifacts and submitted a fresh GPU smoke job to validate the current code path.
+
+### [2026-06-04 03:46] - core_claim_plus
+- Latent smoke job `c327fcdb-03f` completed and passed both validators, resolving the code/artifact mismatch.
+- SwD retained the compute reduction but quality lagged the full-scale baseline, so the next validation job tests a more conservative progressive latent schedule.
