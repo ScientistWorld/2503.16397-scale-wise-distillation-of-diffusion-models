@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Final verification complete: scoring contract, method-agnostic docs, and repository hygiene checked and cleaned."
+notes: "Fresh GPU smoke run for the compact VAE-latent SwD refactor: retrain teacher/student artifacts, evaluate train/test splits, and run validators."

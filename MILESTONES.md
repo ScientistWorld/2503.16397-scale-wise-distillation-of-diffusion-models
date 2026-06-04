@@ -32,5 +32,6 @@
 - Final verification kept the milestone at `core_claim_plus`.
 - Cleaned method-agnostic documentation, scoring coefficients, and generated runtime artifacts; `python validate.py --compare` and `python validate.py --post-design --compare` pass.
 
-## Stop Justification
-- Completed at milestone `core_claim_plus`.
+### [2026-06-04 03:34] - core_claim_plus
+- Refactored the scaled reproduction from direct RGB denoising to a compact VAE-latent SwD pipeline closer to the paper's stated procedure.
+- Prepared a fresh GPU smoke job to retrain latent-space teacher/student artifacts and rerun the reusable evaluator.

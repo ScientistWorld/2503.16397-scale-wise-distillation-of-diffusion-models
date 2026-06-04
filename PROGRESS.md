@@ -26,13 +26,15 @@ Continuation audit on 2026-06-04 found one remaining score-contract issue: `scor
 
 Job `103af184-da3` completed the patched score-contract smoke test successfully. It reran `scripts/evaluate.sh checkpoints/outputs` in the container, regenerated `scoring/scores.json` and `scoring/variant_scores.json`, and passed `python validate.py --post-reproducer --compare` twice via `scripts/run.sh`.
 
+Fidelity audit on 2026-06-04 found that the compact implementation preserved SwD's sampling and adjacent-scale MMD training skeleton but still denoised directly in RGB space. The method has now been refactored to a compact VAE-latent pipeline: procedural teacher images are decoded from teacher latents, SwD training downsamples in pixel space before encoding target/source latents, and sampling decodes the final latent outputs for method-agnostic evaluation. The next GPU smoke job retrains these fresh latent-space artifacts and reruns the full evaluator.
+
 ## Remaining
 
 Higher milestones would require scaling toward the paper's original large latent diffusion models and broader benchmark suite.
 
 ## Issues
 
-The paper's original SDXL/SD3.5/FLUX/Wan experiments require large public diffusion models and many GPU-hours. This workspace uses a scaled tiny diffusion model to preserve the algorithmic procedure within budget.
+The paper's original SDXL/SD3.5/FLUX/Wan experiments require large public diffusion models and many GPU-hours. This workspace uses a scaled tiny latent diffusion model with a compact VAE to preserve the algorithmic procedure within budget.
 
 The original paper's FID and reward values are not inserted into the automated scaled-gym score reference because the local feature-moment FID is intentionally lightweight and not on the same numeric scale. This is a scoring-scale deviation, not an algorithmic replacement.
 
@@ -50,4 +52,4 @@ Audit on 2026-06-04 found that the official evaluator omitted the patch-level an
 
 ## Deviations from Paper
 
-The paper distills large latent text-to-image/video diffusion models using VAE latents, LoRA adapters, and teacher-generated prompt data. This reproduction substitutes a tiny convolutional diffusion teacher/student and procedural synthetic images so the SwD training and sampling algorithm can run under the available budget. The core procedure is preserved: teacher synthetic data, adjacent scale-pair training, clean `x0` upsampling before re-noising, progressive low-to-high sampling, and teacher-feature MMD. The submitted job uses the paper's MMD-only variant rather than the DMD/GAN extensions.
+The paper distills large latent text-to-image/video diffusion models using production VAE latents, LoRA adapters, and teacher-generated prompt data. This reproduction substitutes a tiny convolutional VAE plus diffusion teacher/student and procedural synthetic images so the SwD training and sampling algorithm can run under the available budget. The core procedure is preserved: teacher synthetic data, pixel-space scale changes followed by VAE encoding, adjacent scale-pair training, clean `x0` upsampling before re-noising, progressive low-to-high latent sampling, and teacher-feature MMD. The submitted job uses the paper's MMD-only variant rather than the DMD/GAN extensions.

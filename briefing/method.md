@@ -8,7 +8,7 @@ The paper introduces Scale-wise Distillation (SwD), a framework that distills a 
 
 ## Approach
 
-SwD assigns every few-step denoising timestep a non-decreasing latent scale. Sampling starts from low-resolution noise; each step predicts a clean sample, upsamples that clean prediction, and then re-noises it for the next timestep. Training samples adjacent scale pairs, downscales teacher-generated data in pixel space, encodes target-scale data, noises an upsampled lower-scale sample, and trains the student to predict the target clean sample. The MMD loss noises fake and real samples, extracts intermediate teacher features, averages spatial tokens per image, and minimizes the squared distance between fake and real feature means.
+SwD assigns every few-step denoising timestep a non-decreasing latent scale. Sampling starts from low-resolution latent noise; each step predicts a clean latent, upsamples that clean prediction, and then re-noises it for the next timestep. Training samples adjacent scale pairs, downscales teacher-generated data in pixel space, encodes target-scale data with the VAE, noises an upsampled lower-scale latent, and trains the student to predict the target clean latent. The MMD loss noises fake and real latents, extracts intermediate teacher features, averages spatial tokens per image, and minimizes the squared distance between fake and real feature means.
 
 ## Main Claims
 

@@ -48,18 +48,46 @@ def timestep_embedding(t: torch.Tensor, dim: int) -> torch.Tensor:
     return emb
 
 
+class TinyVAE(nn.Module):
+    """Compact convolutional VAE-style autoencoder used as the latent space."""
+
+    def __init__(self, latent_channels: int = 4, width: int = 32):
+        super().__init__()
+        self.encoder = nn.Sequential(
+            nn.Conv2d(3, width, 3, padding=1),
+            nn.SiLU(),
+            nn.Conv2d(width, width, 3, stride=2, padding=1),
+            nn.SiLU(),
+            nn.Conv2d(width, latent_channels, 3, padding=1),
+        )
+        self.decoder = nn.Sequential(
+            nn.Conv2d(latent_channels, width, 3, padding=1),
+            nn.SiLU(),
+            nn.ConvTranspose2d(width, width, 4, stride=2, padding=1),
+            nn.SiLU(),
+            nn.Conv2d(width, 3, 3, padding=1),
+            nn.Tanh(),
+        )
+
+    def encode(self, x: torch.Tensor) -> torch.Tensor:
+        return self.encoder(x)
+
+    def decode(self, z: torch.Tensor) -> torch.Tensor:
+        return self.decoder(z)
+
+
 class TinyDenoiser(nn.Module):
     """Small convolutional DM backbone with an exposed middle feature map."""
 
-    def __init__(self, channels: int = 48):
+    def __init__(self, channels: int = 48, latent_channels: int = 4):
         super().__init__()
         self.time = nn.Sequential(nn.Linear(64, channels), nn.SiLU(), nn.Linear(channels, channels))
-        self.in_conv = nn.Conv2d(3, channels, 3, padding=1)
+        self.in_conv = nn.Conv2d(latent_channels, channels, 3, padding=1)
         self.down = nn.Conv2d(channels, channels * 2, 3, stride=2, padding=1)
         self.mid1 = nn.Conv2d(channels * 2, channels * 2, 3, padding=1)
         self.mid2 = nn.Conv2d(channels * 2, channels * 2, 3, padding=1)
         self.up = nn.ConvTranspose2d(channels * 2, channels, 4, stride=2, padding=1)
-        self.out = nn.Conv2d(channels, 3, 3, padding=1)
+        self.out = nn.Conv2d(channels, latent_channels, 3, padding=1)
 
     def forward(self, x: torch.Tensor, t: torch.Tensor, return_features: bool = False):
         temb = self.time(timestep_embedding(t, 64)).view(t.shape[0], -1, 1, 1)
@@ -87,14 +115,22 @@ def patch_mmd_loss(teacher: TinyDenoiser, fake_x0: torch.Tensor, real_x0: torch.
     return F.mse_loss(fake_tokens, real_tokens)
 
 
-def down_up(x: torch.Tensor, source_size: int, target_size: int) -> torch.Tensor:
-    y = F.interpolate(x, size=(source_size, source_size), mode="bicubic", align_corners=False)
-    return F.interpolate(y, size=(target_size, target_size), mode="bicubic", align_corners=False)
+def pixel_size_for_latent(latent_size: int, vae_factor: int) -> int:
+    return int(latent_size) * int(vae_factor)
+
+
+@torch.no_grad()
+def encode_pixels(vae: TinyVAE, pixels: torch.Tensor, latent_size: int, vae_factor: int) -> torch.Tensor:
+    """Downscale in pixel space first, then encode, matching the SwD training step."""
+    pixel_size = pixel_size_for_latent(latent_size, vae_factor)
+    resized = F.interpolate(pixels, size=(pixel_size, pixel_size), mode="bicubic", align_corners=False)
+    return vae.encode(resized)
 
 
 @torch.no_grad()
 def sample_teacher(teacher: TinyDenoiser, n: int, steps: int, size: int, device: torch.device) -> torch.Tensor:
-    x = torch.randn(n, 3, size, size, device=device)
+    latent_channels = teacher.out.out_channels
+    x = torch.randn(n, latent_channels, size, size, device=device)
     for i in reversed(range(steps)):
         t = torch.full((n,), (i + 1) / steps, device=device).clamp(max=0.98)
         x0 = teacher(x, t)
@@ -108,7 +144,8 @@ def sample_teacher(teacher: TinyDenoiser, n: int, steps: int, size: int, device:
 
 @torch.no_grad()
 def sample_student(model: TinyDenoiser, schedule: list[int], timesteps: list[float], n: int, device: torch.device) -> torch.Tensor:
-    x = torch.randn(n, 3, schedule[0], schedule[0], device=device)
+    latent_channels = model.out.out_channels
+    x = torch.randn(n, latent_channels, schedule[0], schedule[0], device=device)
     for i, size in enumerate(schedule):
         if x.shape[-1] != size:
             x = F.interpolate(x, size=(size, size), mode="bicubic", align_corners=False)
@@ -121,22 +158,50 @@ def sample_student(model: TinyDenoiser, schedule: list[int], timesteps: list[flo
                 clean = F.interpolate(clean, size=(next_size, next_size), mode="bicubic", align_corners=False)
             next_t = torch.full((n,), timesteps[i + 1], device=device)
             x = add_noise(clean, next_t)
-    if x0.shape[-1] != 32:
-        x0 = F.interpolate(x0, size=(32, 32), mode="bicubic", align_corners=False)
+    if x0.shape[-1] != schedule[-1]:
+        x0 = F.interpolate(x0, size=(schedule[-1], schedule[-1]), mode="bicubic", align_corners=False)
     return x0.clamp(-1, 1)
 
 
-def train_teacher(args: argparse.Namespace, device: torch.device) -> TinyDenoiser:
+def train_vae(args: argparse.Namespace, device: torch.device) -> TinyVAE:
+    ckpt = Path(args.vae_ckpt)
+    vae = TinyVAE(args.latent_channels, args.vae_width).to(device)
+    if ckpt.exists() and not args.force:
+        vae.load_state_dict(torch.load(ckpt, map_location=device)["model"])
+        vae.eval()
+        return vae
+    opt = torch.optim.AdamW(vae.parameters(), lr=args.vae_lr)
+    vae.train()
+    for step in range(1, args.vae_steps + 1):
+        x = make_batch(args.batch, args.size, device)
+        recon = vae.decode(vae.encode(x))
+        loss = F.mse_loss(recon, x)
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        opt.step()
+        if step % 100 == 0:
+            print(f"vae step={step} recon_mse={loss.item():.5f}", flush=True)
+    ckpt.parent.mkdir(parents=True, exist_ok=True)
+    torch.save({"model": vae.state_dict(), "args": vars(args)}, ckpt)
+    vae.eval()
+    return vae
+
+
+def train_teacher(args: argparse.Namespace, device: torch.device, vae: TinyVAE) -> TinyDenoiser:
     ckpt = Path(args.teacher_ckpt)
-    teacher = TinyDenoiser(args.channels).to(device)
+    teacher = TinyDenoiser(args.channels, args.latent_channels).to(device)
     if ckpt.exists() and not args.force:
         teacher.load_state_dict(torch.load(ckpt, map_location=device)["model"])
         teacher.eval()
         return teacher
     opt = torch.optim.AdamW(teacher.parameters(), lr=args.lr)
+    vae.eval()
     teacher.train()
+    final_latent_size = args.size // args.vae_factor
     for step in range(1, args.teacher_steps + 1):
-        x0 = make_batch(args.batch, args.size, device)
+        pixels = make_batch(args.batch, args.size, device)
+        with torch.no_grad():
+            x0 = encode_pixels(vae, pixels, final_latent_size, args.vae_factor)
         t = torch.rand(args.batch, device=device) * 0.98 + 0.01
         xt = add_noise(x0, t)
         pred = teacher(xt, t)
@@ -155,6 +220,7 @@ def train_teacher(args: argparse.Namespace, device: torch.device) -> TinyDenoise
 def train_student(
     args: argparse.Namespace,
     teacher: TinyDenoiser,
+    vae: TinyVAE,
     device: torch.device,
     schedule: list[int],
     timesteps: list[float],
@@ -162,21 +228,26 @@ def train_student(
     tag: str,
     scale_wise: bool,
 ) -> TinyDenoiser:
-    student = TinyDenoiser(args.channels).to(device)
+    student = TinyDenoiser(args.channels, args.latent_channels).to(device)
     student.load_state_dict(teacher.state_dict())
     opt = torch.optim.AdamW(student.parameters(), lr=args.student_lr)
+    vae.eval()
     teacher.eval()
     for p in teacher.parameters():
+        p.requires_grad_(False)
+    for p in vae.parameters():
         p.requires_grad_(False)
     student.train()
     for step in range(1, args.student_steps + 1):
         with torch.no_grad():
-            real = sample_teacher(teacher, args.batch, args.teacher_sample_steps, args.size, device)
+            real_latent = sample_teacher(teacher, args.batch, args.teacher_sample_steps, schedule[-1], device)
+            real_pixels = vae.decode(real_latent).clamp(-1, 1)
         i = torch.randint(1, len(schedule), (1,), device=device).item()
         target_size = schedule[i]
         source_size = schedule[i - 1] if scale_wise else target_size
-        real_target = F.interpolate(real, size=(target_size, target_size), mode="bicubic", align_corners=False)
-        source = down_up(real, source_size, target_size)
+        real_target = encode_pixels(vae, real_pixels, target_size, args.vae_factor)
+        source = encode_pixels(vae, real_pixels, source_size, args.vae_factor)
+        source = F.interpolate(source, size=(target_size, target_size), mode="bicubic", align_corners=False)
         t = torch.full((args.batch,), timesteps[i], device=device)
         xt = add_noise(source, t)
         pred = student(xt, t)
@@ -197,6 +268,7 @@ def train_student(
 def save_outputs(
     args: argparse.Namespace,
     teacher: TinyDenoiser,
+    vae: TinyVAE,
     swd: TinyDenoiser,
     full: TinyDenoiser,
     aggressive: TinyDenoiser | None,
@@ -205,23 +277,28 @@ def save_outputs(
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     eval_n = args.eval_samples
-    swd_schedule = [8, 16, 24, 32]
-    aggressive_schedule = [4, 8, 16, 32]
-    full_schedule = [32, 32, 32, 32]
+    final_latent_size = args.size // args.vae_factor
+    swd_schedule = [final_latent_size // 4, final_latent_size // 2, (final_latent_size * 3) // 4, final_latent_size]
+    aggressive_schedule = [max(2, final_latent_size // 8), final_latent_size // 4, final_latent_size // 2, final_latent_size]
+    full_schedule = [final_latent_size, final_latent_size, final_latent_size, final_latent_size]
     timesteps = [0.80, 0.55, 0.32, 0.08]
-    refs = sample_teacher(teacher, eval_n, args.teacher_sample_steps, args.size, device)
-    swd_samples = sample_student(swd, swd_schedule, timesteps, eval_n, device)
-    full_samples = sample_student(full, full_schedule, timesteps, eval_n, device)
+    refs_latent = sample_teacher(teacher, eval_n, args.teacher_sample_steps, final_latent_size, device)
+    swd_latent = sample_student(swd, swd_schedule, timesteps, eval_n, device)
+    full_latent = sample_student(full, full_schedule, timesteps, eval_n, device)
+    refs = vae.decode(refs_latent).clamp(-1, 1)
+    swd_samples = vae.decode(swd_latent).clamp(-1, 1)
+    full_samples = vae.decode(full_latent).clamp(-1, 1)
     np.savez_compressed(out_dir / "teacher_reference.npz", images=refs.cpu().numpy())
-    np.savez_compressed(out_dir / "swd.npz", images=swd_samples.cpu().numpy(), compute_units=np.array([8*8 + 16*16 + 24*24 + 32*32]))
-    np.savez_compressed(out_dir / "full_scale.npz", images=full_samples.cpu().numpy(), compute_units=np.array([4 * 32 * 32]))
+    np.savez_compressed(out_dir / "swd.npz", images=swd_samples.cpu().numpy(), compute_units=np.array([sum(s * s for s in swd_schedule)]))
+    np.savez_compressed(out_dir / "full_scale.npz", images=full_samples.cpu().numpy(), compute_units=np.array([sum(s * s for s in full_schedule)]))
     meta = {"schedule_swd": swd_schedule, "schedule_full": full_schedule, "timesteps": timesteps}
     if aggressive is not None:
-        aggressive_samples = sample_student(aggressive, aggressive_schedule, timesteps, eval_n, device)
+        aggressive_latent = sample_student(aggressive, aggressive_schedule, timesteps, eval_n, device)
+        aggressive_samples = vae.decode(aggressive_latent).clamp(-1, 1)
         np.savez_compressed(
             out_dir / "swd_aggressive.npz",
             images=aggressive_samples.cpu().numpy(),
-            compute_units=np.array([4*4 + 8*8 + 16*16 + 32*32]),
+            compute_units=np.array([sum(s * s for s in aggressive_schedule)]),
         )
         meta["schedule_swd_aggressive"] = aggressive_schedule
     (out_dir / "metadata.json").write_text(json.dumps(meta, indent=2))
@@ -232,15 +309,21 @@ def main() -> None:
     parser.add_argument("--mode", choices=["train_all"], default="train_all")
     parser.add_argument("--size", type=int, default=32)
     parser.add_argument("--channels", type=int, default=48)
+    parser.add_argument("--latent-channels", type=int, default=4)
+    parser.add_argument("--vae-factor", type=int, default=2)
+    parser.add_argument("--vae-width", type=int, default=32)
+    parser.add_argument("--vae-steps", type=int, default=600)
     parser.add_argument("--batch", type=int, default=64)
     parser.add_argument("--teacher-steps", type=int, default=800)
     parser.add_argument("--student-steps", type=int, default=900)
     parser.add_argument("--teacher-sample-steps", type=int, default=8)
     parser.add_argument("--eval-samples", type=int, default=128)
     parser.add_argument("--lr", type=float, default=2e-4)
+    parser.add_argument("--vae-lr", type=float, default=5e-4)
     parser.add_argument("--student-lr", type=float, default=8e-5)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--vae-ckpt", default="checkpoints/vae.pt")
     parser.add_argument("--teacher-ckpt", default="checkpoints/teacher.pt")
     parser.add_argument("--swd-ckpt", default="checkpoints/swd.pt")
     parser.add_argument("--full-ckpt", default="checkpoints/full_scale.pt")
@@ -250,23 +333,29 @@ def main() -> None:
     args = parser.parse_args()
     seed_all(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    teacher = train_teacher(args, device)
+    vae = train_vae(args, device)
+    teacher = train_teacher(args, device, vae)
+    final_latent_size = args.size // args.vae_factor
     timesteps = [0.80, 0.55, 0.32, 0.08]
-    swd = train_student(args, teacher, device, [8, 16, 24, 32], timesteps, args.swd_ckpt, "swd", scale_wise=True)
-    full = train_student(args, teacher, device, [32, 32, 32, 32], timesteps, args.full_ckpt, "full", scale_wise=False)
+    swd_schedule = [final_latent_size // 4, final_latent_size // 2, (final_latent_size * 3) // 4, final_latent_size]
+    full_schedule = [final_latent_size, final_latent_size, final_latent_size, final_latent_size]
+    swd = train_student(args, teacher, vae, device, swd_schedule, timesteps, args.swd_ckpt, "swd", scale_wise=True)
+    full = train_student(args, teacher, vae, device, full_schedule, timesteps, args.full_ckpt, "full", scale_wise=False)
     aggressive = None
     if args.train_aggressive:
+        aggressive_schedule = [max(2, final_latent_size // 8), final_latent_size // 4, final_latent_size // 2, final_latent_size]
         aggressive = train_student(
             args,
             teacher,
+            vae,
             device,
-            [4, 8, 16, 32],
+            aggressive_schedule,
             timesteps,
             args.aggressive_ckpt,
             "swd_aggressive",
             scale_wise=True,
         )
-    save_outputs(args, teacher, swd, full, aggressive, device)
+    save_outputs(args, teacher, vae, swd, full, aggressive, device)
 
 
 if __name__ == "__main__":

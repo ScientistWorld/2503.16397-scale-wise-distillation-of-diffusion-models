@@ -134,17 +134,6 @@ def relative_compute_from_schedule(metadata: dict, name: str) -> float | None:
     return float(sum(scale_area(scale) for scale in schedule) / final_area)
 
 
-def relative_compute_from_npz(path: Path) -> float | None:
-    with np.load(path) as data:
-        if "compute_units" not in data:
-            return None
-        units = np.asarray(data["compute_units"], dtype=np.float64).reshape(-1)
-        if units.size == 0:
-            return None
-        final_area = 32 * 32
-        return float(units[0] / final_area)
-
-
 def slice_relative_compute(relative_compute: float, slice_count: int, total_count: int) -> float:
     nominal_half = total_count / 2.0
     audited_count = slice_count + (1 if total_count >= 4 else 0)
@@ -215,8 +204,6 @@ def evaluate(output_dir: Path, train_scores: Path) -> dict:
         }
 
         relative_compute = relative_compute_from_schedule(metadata, name)
-        if relative_compute is None:
-            relative_compute = relative_compute_from_npz(path)
         if relative_compute is not None:
             experiments["scale_compute_constraint"]["results"][name] = {
                 "relative_compute_units": slice_relative_compute(
