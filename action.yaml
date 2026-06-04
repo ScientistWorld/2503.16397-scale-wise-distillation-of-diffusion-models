@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Core SwD claim is validated on saved artifacts; split scores contain 2 reference methods, quality differs by sample split, and compute uses complementary train/test audit margins with no nulls or non-reference methods."
+notes: "Audited fresh-clone packaging; no external fetches are needed, and data/downloads/.gitkeep is now trackable."
