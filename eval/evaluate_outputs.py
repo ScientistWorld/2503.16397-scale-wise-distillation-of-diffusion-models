@@ -61,10 +61,14 @@ def evaluate(output_dir: Path) -> dict:
             "results": {}
         },
     }
-    for name, filename in [("swd", "swd.npz"), ("full_scale", "full_scale.npz")]:
-        if not (output_dir / filename).exists():
+    result_files = [("swd", output_dir / "swd.npz"), ("full_scale", output_dir / "full_scale.npz")]
+    result_files.extend((path.stem, path) for path in sorted(output_dir.glob("swd_*.npz")))
+    seen = set()
+    for name, path in result_files:
+        if name in seen or not path.exists():
             continue
-        imgs, units = load_images(output_dir / filename)
+        seen.add(name)
+        imgs, units = load_images(path)
         experiments["scaled_t2i_distribution"]["results"][name] = {
             "feature_fid": frechet_like(imgs, ref),
             "sample_count": int(imgs.shape[0]),

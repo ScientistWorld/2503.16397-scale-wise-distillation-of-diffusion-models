@@ -8,3 +8,5 @@ Tests whether the reproduced generator uses fewer machine-independent denoising 
 
 ## high_frequency_retention
 Tests whether reducing intermediate computation preserves the high-frequency content of the generated sample distribution.
+
+Additional result variants with names such as `swd_aggressive` are treated as alternative operating points on the same benchmark. They should be compared against the same teacher reference and full-resolution baseline.

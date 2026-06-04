@@ -28,7 +28,7 @@
 #   notes: "Reproduced the core claim. Environment packaged."
 
 action: submit
-gpus: 0
+gpus: 1
 test: true
-milestone: method_runs
-notes: "CPU evaluation retry after normalizing Fourier power features; score existing SwD/full-scale artifacts and validate comparison."
+milestone: core_claim
+notes: "Train and evaluate an additional aggressive SwD scale schedule to pursue core_claim_plus."

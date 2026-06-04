@@ -152,15 +152,19 @@ def train_teacher(args: argparse.Namespace, device: torch.device) -> TinyDenoise
     return teacher
 
 
-def train_student(args: argparse.Namespace, teacher: TinyDenoiser, device: torch.device, scale_wise: bool) -> TinyDenoiser:
+def train_student(
+    args: argparse.Namespace,
+    teacher: TinyDenoiser,
+    device: torch.device,
+    schedule: list[int],
+    timesteps: list[float],
+    ckpt_path: str,
+    tag: str,
+    scale_wise: bool,
+) -> TinyDenoiser:
     student = TinyDenoiser(args.channels).to(device)
     student.load_state_dict(teacher.state_dict())
     opt = torch.optim.AdamW(student.parameters(), lr=args.student_lr)
-    if scale_wise:
-        schedule = [8, 16, 24, 32]
-    else:
-        schedule = [32, 32, 32, 32]
-    timesteps = [0.80, 0.55, 0.32, 0.08]
     teacher.eval()
     for p in teacher.parameters():
         p.requires_grad_(False)
@@ -182,26 +186,44 @@ def train_student(args: argparse.Namespace, teacher: TinyDenoiser, device: torch
         loss.backward()
         opt.step()
         if step % 100 == 0:
-            tag = "swd" if scale_wise else "full"
             print(f"{tag} step={step} loss={loss.item():.5f} mmd={loss_mmd.item():.5f}", flush=True)
-    out = Path(args.swd_ckpt if scale_wise else args.full_ckpt)
+    out = Path(ckpt_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     torch.save({"model": student.state_dict(), "schedule": schedule, "timesteps": timesteps}, out)
     student.eval()
     return student
 
 
-def save_outputs(args: argparse.Namespace, teacher: TinyDenoiser, swd: TinyDenoiser, full: TinyDenoiser, device: torch.device) -> None:
+def save_outputs(
+    args: argparse.Namespace,
+    teacher: TinyDenoiser,
+    swd: TinyDenoiser,
+    full: TinyDenoiser,
+    aggressive: TinyDenoiser | None,
+    device: torch.device,
+) -> None:
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     eval_n = args.eval_samples
+    swd_schedule = [8, 16, 24, 32]
+    aggressive_schedule = [4, 8, 16, 32]
+    full_schedule = [32, 32, 32, 32]
+    timesteps = [0.80, 0.55, 0.32, 0.08]
     refs = sample_teacher(teacher, eval_n, args.teacher_sample_steps, args.size, device)
-    swd_samples = sample_student(swd, [8, 16, 24, 32], [0.80, 0.55, 0.32, 0.08], eval_n, device)
-    full_samples = sample_student(full, [32, 32, 32, 32], [0.80, 0.55, 0.32, 0.08], eval_n, device)
+    swd_samples = sample_student(swd, swd_schedule, timesteps, eval_n, device)
+    full_samples = sample_student(full, full_schedule, timesteps, eval_n, device)
     np.savez_compressed(out_dir / "teacher_reference.npz", images=refs.cpu().numpy())
     np.savez_compressed(out_dir / "swd.npz", images=swd_samples.cpu().numpy(), compute_units=np.array([8*8 + 16*16 + 24*24 + 32*32]))
     np.savez_compressed(out_dir / "full_scale.npz", images=full_samples.cpu().numpy(), compute_units=np.array([4 * 32 * 32]))
-    meta = {"schedule_swd": [8, 16, 24, 32], "schedule_full": [32, 32, 32, 32], "timesteps": [0.80, 0.55, 0.32, 0.08]}
+    meta = {"schedule_swd": swd_schedule, "schedule_full": full_schedule, "timesteps": timesteps}
+    if aggressive is not None:
+        aggressive_samples = sample_student(aggressive, aggressive_schedule, timesteps, eval_n, device)
+        np.savez_compressed(
+            out_dir / "swd_aggressive.npz",
+            images=aggressive_samples.cpu().numpy(),
+            compute_units=np.array([4*4 + 8*8 + 16*16 + 32*32]),
+        )
+        meta["schedule_swd_aggressive"] = aggressive_schedule
     (out_dir / "metadata.json").write_text(json.dumps(meta, indent=2))
 
 
@@ -222,14 +244,29 @@ def main() -> None:
     parser.add_argument("--teacher-ckpt", default="checkpoints/teacher.pt")
     parser.add_argument("--swd-ckpt", default="checkpoints/swd.pt")
     parser.add_argument("--full-ckpt", default="checkpoints/full_scale.pt")
+    parser.add_argument("--aggressive-ckpt", default="checkpoints/swd_aggressive.pt")
     parser.add_argument("--output-dir", default="checkpoints/outputs")
+    parser.add_argument("--train-aggressive", action="store_true")
     args = parser.parse_args()
     seed_all(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     teacher = train_teacher(args, device)
-    swd = train_student(args, teacher, device, scale_wise=True)
-    full = train_student(args, teacher, device, scale_wise=False)
-    save_outputs(args, teacher, swd, full, device)
+    timesteps = [0.80, 0.55, 0.32, 0.08]
+    swd = train_student(args, teacher, device, [8, 16, 24, 32], timesteps, args.swd_ckpt, "swd", scale_wise=True)
+    full = train_student(args, teacher, device, [32, 32, 32, 32], timesteps, args.full_ckpt, "full", scale_wise=False)
+    aggressive = None
+    if args.train_aggressive:
+        aggressive = train_student(
+            args,
+            teacher,
+            device,
+            [4, 8, 16, 32],
+            timesteps,
+            args.aggressive_ckpt,
+            "swd_aggressive",
+            scale_wise=True,
+        )
+    save_outputs(args, teacher, swd, full, aggressive, device)
 
 
 if __name__ == "__main__":

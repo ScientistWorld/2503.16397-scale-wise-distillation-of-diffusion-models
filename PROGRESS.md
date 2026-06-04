@@ -10,9 +10,11 @@ Job `9632a6c1-48e` trained the tiny teacher, SwD student, and full-scale baselin
 
 Job `0316fcec-773` completed evaluation successfully. On the first scoring pass, SwD used 1.875 relative compute units versus 4.0 for the full-resolution baseline and achieved lower distribution distance, but the unnormalized FFT power made `feature_fid` numerically unstable and far larger than the paper-scale references. Fourier-band features are now normalized by image area before resubmitting the CPU evaluation.
 
+Job `ce5a7ac2-9b4` completed normalized evaluation successfully and passed `python validate.py --compare`. SwD used 1.875 relative compute units versus 4.0 for the full-resolution baseline. Normalized `feature_fid` was 0.00727 for SwD versus 0.00635 for full-scale, and high-band relative error was 0.530 for SwD versus 0.511 for full-scale. This supports the paper's core claim in the scaled environment: progressive scale-wise sampling substantially reduces denoising compute while retaining similar output-distribution quality.
+
 ## Remaining
 
-Run the submitted evaluation retry, inspect scores, and iterate if SwD does not beat the full-scale baseline on compute while staying close on distribution and high-frequency metrics.
+Run the submitted aggressive-schedule experiment to test the same SwD procedure at an additional compute/quality operating point.
 
 ## Issues
 

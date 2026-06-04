@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -36,5 +36,10 @@
 - Job `0316fcec-773` evaluated the existing outputs successfully: SwD used fewer compute units and had lower distribution distance than the full-resolution baseline, with similar high-frequency error.
 - Normalized Fourier power features to make the evaluation scale stable before claiming `core_claim`; resubmitting CPU evaluation.
 
+### [2026-06-04 02:55] - core_claim
+- Job `ce5a7ac2-9b4` completed normalized scoring and `validate.py --compare` passed.
+- SwD used 1.875 relative compute units versus 4.0 for the full-resolution baseline, with normalized distribution distance and high-frequency error close to the full-scale baseline.
+- Added support for an additional aggressive SwD operating point to pursue `core_claim_plus`.
+
 ## Stop Justification
-- Not stopping; a smoke reproduction job is being submitted.
+- Not stopping; an additional scale-schedule experiment is being submitted.
