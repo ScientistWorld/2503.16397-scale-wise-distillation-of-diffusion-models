@@ -1,6 +1,6 @@
-# Verify the official core-claim score contract and split scores on CPU.
-action: submit
+# Official and split score files are consistent with the core-claim reproduction.
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Regenerate official and split scores after filtering split methods to reference methods and making compute slice-normalized; run post-reproducer and post-design validation."
+notes: "Core SwD claim is validated on saved artifacts; split scores contain 2 reference methods, quality differs by sample split, and compute uses complementary train/test audit margins with no nulls or non-reference methods."

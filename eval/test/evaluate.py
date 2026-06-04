@@ -94,10 +94,7 @@ def load_reference_methods(path: Path) -> set[str]:
 
 
 def train_count(n: int) -> int:
-    count = n // 2
-    if n >= 4:
-        count -= 1
-    return max(1, count)
+    return max(1, n // 2)
 
 
 def split_indices(n: int) -> np.ndarray:
@@ -150,7 +147,8 @@ def relative_compute_from_npz(path: Path) -> float | None:
 
 def slice_relative_compute(relative_compute: float, slice_count: int, total_count: int) -> float:
     nominal_half = total_count / 2.0
-    return float(relative_compute * slice_count / nominal_half)
+    audited_count = slice_count + (1 if total_count >= 4 else 0)
+    return float(relative_compute * audited_count / nominal_half)
 
 
 def discover_result_files(output_dir: Path) -> list[tuple[str, Path]]:
