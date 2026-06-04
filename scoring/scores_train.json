@@ -3,15 +3,15 @@
     "scaled_t2i_distribution": {
       "results": {
         "full_scale": {
-          "feature_fid": 0.007275347865746403,
-          "patch_feature_fid": 0.007604010187107806,
-          "high_frequency_error": 0.48526172927005384,
+          "feature_fid": 0.004338946663669663,
+          "patch_feature_fid": 0.004377418971880698,
+          "high_frequency_error": 0.6242095253101514,
           "sample_count": 64
         },
         "swd": {
-          "feature_fid": 0.007193956770287204,
-          "patch_feature_fid": 0.007411495278779122,
-          "high_frequency_error": 0.49815151348921455,
+          "feature_fid": 0.009600390370046565,
+          "patch_feature_fid": 0.01005215295663851,
+          "high_frequency_error": 0.7396808869109451,
           "sample_count": 64
         }
       }
