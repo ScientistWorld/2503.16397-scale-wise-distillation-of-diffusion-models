@@ -5,8 +5,26 @@
       "weight": 0.65,
       "primary_metric": "feature_fid",
       "metrics": {
-        "feature_fid": {"higher_is_better": false, "coefficient": -1.0},
-        "sample_count": {"higher_is_better": true, "coefficient": 0.0}
+        "feature_fid": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Global channel-moment and Fourier-band distribution distance to teacher samples."
+        },
+        "patch_feature_fid": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Patch-level distribution distance that catches local texture/detail degradation hidden by global moments."
+        },
+        "high_frequency_error": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Relative mismatch in high-frequency spectral energy against teacher samples."
+        },
+        "sample_count": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of generated samples scored in the slice; reported for audit only."
+        }
       },
       "results": {
         "full_scale": {"type": "baseline", "feature_fid": 0.007171445043089598, "sample_count": 128},
@@ -18,8 +36,16 @@
       "weight": 0.35,
       "primary_metric": "relative_compute_units",
       "metrics": {
-        "relative_compute_units": {"higher_is_better": false, "coefficient": -1.0},
-        "sample_count": {"higher_is_better": true, "coefficient": 0.0}
+        "relative_compute_units": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Denoising pixel-work normalized by final-resolution denoising cost; lower rewards scale-wise compute savings."
+        },
+        "sample_count": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of generated samples associated with the compute-accounting entry; reported for audit only."
+        }
       },
       "results": {
         "full_scale": {"type": "baseline", "relative_compute_units": 4.0, "sample_count": 128},

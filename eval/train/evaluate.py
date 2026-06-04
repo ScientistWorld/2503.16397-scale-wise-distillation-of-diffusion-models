@@ -41,11 +41,38 @@ def moments_features(images: np.ndarray) -> np.ndarray:
     return np.concatenate([means, stds, *bands], axis=1)
 
 
+def patch_features(images: np.ndarray, patch: int = 8) -> np.ndarray:
+    n, c, h, w = images.shape
+    if h < patch or w < patch:
+        raise ValueError(f"Images must be at least {patch}x{patch} for patch metrics")
+    h_trim = h - (h % patch)
+    w_trim = w - (w % patch)
+    cropped = images[:, :, :h_trim, :w_trim]
+    patches = cropped.reshape(n, c, h_trim // patch, patch, w_trim // patch, patch)
+    patches = patches.transpose(0, 2, 4, 1, 3, 5)
+    patches = patches.reshape(-1, c, patch, patch)
+    return moments_features(patches)
+
+
 def frechet_like(a: np.ndarray, b: np.ndarray) -> float:
     fa, fb = moments_features(a), moments_features(b)
+    return frechet_from_features(fa, fb)
+
+
+def frechet_from_features(fa: np.ndarray, fb: np.ndarray) -> float:
     ma, mb = fa.mean(axis=0), fb.mean(axis=0)
     va, vb = fa.var(axis=0), fb.var(axis=0)
     return float(np.sum((ma - mb) ** 2) + np.sum((np.sqrt(va + 1e-8) - np.sqrt(vb + 1e-8)) ** 2))
+
+
+def patch_frechet_like(a: np.ndarray, b: np.ndarray) -> float:
+    return frechet_from_features(patch_features(a), patch_features(b))
+
+
+def high_frequency_error(a: np.ndarray, b: np.ndarray) -> float:
+    fa = moments_features(a)[:, -1]
+    fb = moments_features(b)[:, -1]
+    return float(abs(fa.mean() - fb.mean()) / (abs(fb.mean()) + 1e-8))
 
 
 def empty_experiments() -> dict:
@@ -124,6 +151,8 @@ def evaluate(output_dir: Path) -> dict:
         imgs = imgs_all[:n][idx]
         experiments["scaled_t2i_distribution"]["results"][name] = {
             "feature_fid": frechet_like(imgs, ref),
+            "patch_feature_fid": patch_frechet_like(imgs, ref),
+            "high_frequency_error": high_frequency_error(imgs, ref),
             "sample_count": int(imgs.shape[0]),
         }
 
