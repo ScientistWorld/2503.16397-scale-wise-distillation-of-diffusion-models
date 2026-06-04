@@ -1,6 +1,6 @@
-# Official and split score files are consistent with the core-claim reproduction.
-action: done
+# Validate the tightened official metric contract inside the container.
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Audited fresh-clone packaging; no external fetches are needed, and data/downloads/.gitkeep is now trackable."
+notes: "CPU validation: regenerate official/train/test scores with patch and high-frequency diagnostics, refresh scaled reference values from container outputs, then run post-reproducer and post-design validators."
