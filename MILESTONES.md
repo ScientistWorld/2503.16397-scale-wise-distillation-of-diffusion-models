@@ -51,4 +51,4 @@
 - Final deliverables include paper-aligned scores plus a sidecar aggressive operating-point report.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the scaled SwD method, baseline, evaluation, environment scripts, and scoring files are working and validated. Reaching higher milestones would require reproducing more of the paper's large-model benchmark suite.
+- Completed at milestone `core_claim_plus`.
