@@ -1,6 +1,57 @@
-"""Entrypoint note for the full-resolution few-step baseline.
+"""Full-resolution few-step baseline for the scaled SwD benchmark.
 
-The implementation is shared with method/swd.py but uses the constant
-full-resolution scale schedule [32, 32, 32, 32].  It is invoked by
-scripts/baseline.sh and writes checkpoints/outputs/full_scale.npz.
+The paper compares scale-wise schedules against counterparts that use the same
+few-step distillation procedure at the final resolution for every step.  This
+entrypoint trains only that constant-scale baseline and writes artifacts in the
+same format consumed by eval/evaluate_outputs.py.
 """
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from method.swd import sample_student, sample_teacher, seed_all, train_student, train_teacher
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--size", type=int, default=32)
+    parser.add_argument("--channels", type=int, default=48)
+    parser.add_argument("--batch", type=int, default=64)
+    parser.add_argument("--teacher-steps", type=int, default=800)
+    parser.add_argument("--student-steps", type=int, default=900)
+    parser.add_argument("--teacher-sample-steps", type=int, default=8)
+    parser.add_argument("--eval-samples", type=int, default=128)
+    parser.add_argument("--lr", type=float, default=2e-4)
+    parser.add_argument("--student-lr", type=float, default=8e-5)
+    parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--teacher-ckpt", default="checkpoints/teacher.pt")
+    parser.add_argument("--full-ckpt", default="checkpoints/full_scale.pt")
+    parser.add_argument("--swd-ckpt", default="checkpoints/swd_unused.pt")
+    parser.add_argument("--output-dir", default="checkpoints/outputs")
+    args = parser.parse_args()
+
+    seed_all(args.seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    teacher = train_teacher(args, device)
+    full = train_student(args, teacher, device, scale_wise=False)
+
+    out_dir = Path(args.output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    refs = sample_teacher(teacher, args.eval_samples, args.teacher_sample_steps, args.size, device)
+    full_samples = sample_student(full, [32, 32, 32, 32], [0.80, 0.55, 0.32, 0.08], args.eval_samples, device)
+    np.savez_compressed(out_dir / "teacher_reference.npz", images=refs.cpu().numpy())
+    np.savez_compressed(
+        out_dir / "full_scale.npz",
+        images=full_samples.cpu().numpy(),
+        compute_units=np.array([4 * 32 * 32]),
+    )
+
+
+if __name__ == "__main__":
+    main()

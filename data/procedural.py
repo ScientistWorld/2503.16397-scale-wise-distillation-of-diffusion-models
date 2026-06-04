@@ -15,9 +15,8 @@ import torch
 
 def make_batch(batch_size: int, size: int = 32, device: str | torch.device = "cpu") -> torch.Tensor:
     """Return RGB images in [-1, 1] with low- and high-frequency structure."""
-    g = torch.Generator(device=device)
-    # Intentionally do not set the generator seed here; callers control global
-    # seeding for reproducibility while still getting different batches.
+    # Callers control global seeding for reproducibility while still getting
+    # different batches across training steps.
     y, x = torch.meshgrid(
         torch.linspace(-1, 1, size, device=device),
         torch.linspace(-1, 1, size, device=device),
@@ -39,7 +38,7 @@ def make_batch(batch_size: int, size: int = 32, device: str | torch.device = "cp
         checker = torch.sign(torch.sin((freq + 2) * math.pi * x) * torch.sin((freq + 1) * math.pi * y))
         texture = 0.18 * stripes + 0.10 * checker
         img = img + texture[None, :, :]
-        img = img + 0.04 * torch.randn(img.shape, device=device, generator=g)
+        img = img + 0.04 * torch.randn(img.shape, device=device)
         img = torch.tanh(img)
         imgs.append(img)
     return torch.stack(imgs, dim=0)

@@ -62,6 +62,8 @@ def evaluate(output_dir: Path) -> dict:
         },
     }
     for name, filename in [("swd", "swd.npz"), ("full_scale", "full_scale.npz")]:
+        if not (output_dir / filename).exists():
+            continue
         imgs, units = load_images(output_dir / filename)
         experiments["scaled_t2i_distribution"]["results"][name] = {
             "feature_fid": frechet_like(imgs, ref),

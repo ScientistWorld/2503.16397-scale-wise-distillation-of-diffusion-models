@@ -10,7 +10,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 
 ## Scoring
 - [x] `scoring/reference.json` — paper's reported numbers
-- [ ] Workspace validated via `python validate.py`
+- [x] Workspace validated via `python validate.py`
 - [ ] `scoring/scores.json` — reproduced numbers (must match reference.json experiment/metric structure)
 - [x] `scoring/EXPERIMENTS.md` — high-level purpose of each experiment in `scores.json` (do not edit until wrap up)
 - [x] `scoring/TARGETS.md` — primary, constraint, and ablation targets (do not edit until wrap up)
@@ -21,6 +21,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] Evaluation code in `eval/`
 - [x] Method implementation in `method/`
 - [x] Baseline implementation in `baseline/` (if applicable)
+- [x] Corrected full-resolution baseline sampling and adjacent scale-pair training
 
 ## Scripts
 - [x] `scripts/evaluate.sh`

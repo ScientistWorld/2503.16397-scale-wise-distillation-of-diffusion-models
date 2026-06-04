@@ -17,7 +17,5 @@ set -e
 
 cd /home/user
 
-if [ ! -f checkpoints/outputs/full_scale.npz ]; then
-  python method/swd.py --teacher-steps 400 --student-steps 400 --eval-samples 64
-fi
+python baseline/full_scale.py "$@"
 bash scripts/evaluate.sh checkpoints/outputs

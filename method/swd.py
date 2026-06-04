@@ -106,10 +106,16 @@ def sample_student(model: TinyDenoiser, schedule: list[int], timesteps: list[flo
     x = torch.randn(n, 3, schedule[0], schedule[0], device=device)
     for i, size in enumerate(schedule):
         if x.shape[-1] != size:
-            x = F.interpolate(x0, size=(size, size), mode="bicubic", align_corners=False)
-            x = add_noise(x, torch.full((n,), timesteps[i], device=device))
+            x = F.interpolate(x, size=(size, size), mode="bicubic", align_corners=False)
         t = torch.full((n,), timesteps[i], device=device)
         x0 = model(x, t)
+        if i + 1 < len(schedule):
+            next_size = schedule[i + 1]
+            clean = x0
+            if clean.shape[-1] != next_size:
+                clean = F.interpolate(clean, size=(next_size, next_size), mode="bicubic", align_corners=False)
+            next_t = torch.full((n,), timesteps[i + 1], device=device)
+            x = add_noise(clean, next_t)
     if x0.shape[-1] != 32:
         x0 = F.interpolate(x0, size=(32, 32), mode="bicubic", align_corners=False)
     return x0.clamp(-1, 1)
@@ -157,17 +163,16 @@ def train_student(args: argparse.Namespace, teacher: TinyDenoiser, device: torch
     for step in range(1, args.student_steps + 1):
         with torch.no_grad():
             real = sample_teacher(teacher, args.batch, args.teacher_sample_steps, args.size, device)
-        i = torch.randint(0, len(schedule), (1,), device=device).item()
+        i = torch.randint(1, len(schedule), (1,), device=device).item()
         target_size = schedule[i]
-        source_size = schedule[max(i - 1, 0)] if scale_wise else target_size
+        source_size = schedule[i - 1] if scale_wise else target_size
         real_target = F.interpolate(real, size=(target_size, target_size), mode="bicubic", align_corners=False)
         source = down_up(real, source_size, target_size)
         t = torch.full((args.batch,), timesteps[i], device=device)
         xt = add_noise(source, t)
         pred = student(xt, t)
         loss_mmd = patch_mmd_loss(teacher, pred, real_target)
-        loss_pix = 0.25 * F.l1_loss(pred, real_target)
-        loss = loss_mmd + loss_pix
+        loss = loss_mmd
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
