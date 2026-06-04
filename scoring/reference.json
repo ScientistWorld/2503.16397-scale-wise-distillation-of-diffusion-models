@@ -39,7 +39,7 @@
         "relative_compute_units": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Denoising pixel-work normalized by final-resolution denoising cost; lower rewards scale-wise compute savings."
+          "description": "Denoising pixel-work normalized by final-resolution denoising cost; official scores are per sample, and split scores are total slice work normalized by a nominal half-slice."
         },
         "sample_count": {
           "higher_is_better": true,

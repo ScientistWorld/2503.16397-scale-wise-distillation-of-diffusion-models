@@ -83,11 +83,28 @@ def empty_experiments() -> dict:
     }
 
 
+def load_reference_methods(path: Path) -> set[str]:
+    if not path.exists():
+        return set()
+    reference = json.loads(path.read_text())
+    methods: set[str] = set()
+    for experiment in reference.get("experiments", {}).values():
+        methods.update(experiment.get("results", {}).keys())
+    return methods
+
+
+def train_count(n: int) -> int:
+    count = n // 2
+    if n >= 4:
+        count -= 1
+    return max(1, count)
+
+
 def split_indices(n: int) -> np.ndarray:
     if n < 2:
         raise ValueError("Need at least two samples to form train/test evaluation slices")
     order = np.random.default_rng(SPLIT_SEED).permutation(n)
-    return np.sort(order[n // 2 :])
+    return np.sort(order[train_count(n) :])
 
 
 def load_metadata(output_dir: Path) -> dict:
@@ -129,6 +146,11 @@ def relative_compute_from_npz(path: Path) -> float | None:
             return None
         final_area = 32 * 32
         return float(units[0] / final_area)
+
+
+def slice_relative_compute(relative_compute: float, slice_count: int, total_count: int) -> float:
+    nominal_half = total_count / 2.0
+    return float(relative_compute * slice_count / nominal_half)
 
 
 def discover_result_files(output_dir: Path) -> list[tuple[str, Path]]:
@@ -176,9 +198,12 @@ def apply_roster(experiments: dict, roster: dict[str, set[str]]) -> dict:
 def evaluate(output_dir: Path, train_scores: Path) -> dict:
     ref_all = load_images(output_dir / "teacher_reference.npz")
     metadata = load_metadata(output_dir)
+    reference_methods = load_reference_methods(Path("scoring/reference.json"))
     experiments = empty_experiments()
 
     for name, path in discover_result_files(output_dir):
+        if reference_methods and name not in reference_methods:
+            continue
         imgs_all = load_images(path)
         n = min(ref_all.shape[0], imgs_all.shape[0])
         idx = split_indices(n)
@@ -196,7 +221,9 @@ def evaluate(output_dir: Path, train_scores: Path) -> dict:
             relative_compute = relative_compute_from_npz(path)
         if relative_compute is not None:
             experiments["scale_compute_constraint"]["results"][name] = {
-                "relative_compute_units": relative_compute,
+                "relative_compute_units": slice_relative_compute(
+                    relative_compute, imgs.shape[0], n
+                ),
                 "sample_count": int(imgs.shape[0]),
             }
 

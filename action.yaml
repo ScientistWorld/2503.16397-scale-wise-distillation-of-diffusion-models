@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Regenerate scoring/scores.json plus train/test split scores from checkpoints/outputs and run validate.py --post-reproducer --compare."
+notes: "Regenerate official and split scores after filtering split methods to reference methods and making compute slice-normalized; run post-reproducer and post-design validation."
