@@ -3,12 +3,16 @@
     "scaled_t2i_distribution": {
       "results": {
         "swd": {
-          "feature_fid": 0.007268185663033105,
-          "sample_count": 96
+          "feature_fid": 0.006826968624068588,
+          "sample_count": 128
         },
         "full_scale": {
-          "feature_fid": 0.006350321907264529,
-          "sample_count": 96
+          "feature_fid": 0.007171445043089598,
+          "sample_count": 128
+        },
+        "swd_aggressive": {
+          "feature_fid": 0.007044357062098846,
+          "sample_count": 128
         }
       }
     },
@@ -16,23 +20,31 @@
       "results": {
         "swd": {
           "relative_compute_units": 1.875,
-          "sample_count": 96
+          "sample_count": 128
         },
         "full_scale": {
           "relative_compute_units": 4.0,
-          "sample_count": 96
+          "sample_count": 128
+        },
+        "swd_aggressive": {
+          "relative_compute_units": 1.328125,
+          "sample_count": 128
         }
       }
     },
     "high_frequency_retention": {
       "results": {
         "swd": {
-          "high_band_relative_error": 0.5300873971272767,
-          "sample_count": 96
+          "high_band_relative_error": 0.5102130345882102,
+          "sample_count": 128
         },
         "full_scale": {
-          "high_band_relative_error": 0.511458460178299,
-          "sample_count": 96
+          "high_band_relative_error": 0.4953981277967107,
+          "sample_count": 128
+        },
+        "swd_aggressive": {
+          "high_band_relative_error": 0.5379755359423629,
+          "sample_count": 128
         }
       }
     }
