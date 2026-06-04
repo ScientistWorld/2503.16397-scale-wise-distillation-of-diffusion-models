@@ -4,5 +4,10 @@
 
 ## Progress Log
 
+### [2026-06-04 02:36] - core_claim
+- Implemented the paper's SwD computation in a scaled diffusion setting: adjacent scale-pair distillation, clean `x0` upsampling before re-noising, progressive low-to-high few-step sampling, and teacher-feature patch MMD.
+- Ran the method and a full-resolution baseline through the compute job system, wrote artifacts under `checkpoints/outputs`, and validated `scoring/scores.json` with `python validate.py --compare`.
+- Reproduced the central claim in the scaled gym: SwD preserves similar teacher-distribution quality while using 1.875 relative denoising compute units versus 4.0 for the full-resolution baseline.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.
