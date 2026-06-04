@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# This iteration submits split evaluation on the compute node.
+# Do NOT sleep, poll, or wait. The system reads this file only after your turn ends.
+action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Improvements: added patch-level and high-frequency train/test quality metrics, completed metric descriptions, wrote design handoff. Notes: no experiments run; new metric reference result values intentionally left for runner iteration."
+notes: "Run evaluate_train.sh and evaluate_test.sh over checkpoints/outputs to populate split scores."
