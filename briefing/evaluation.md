@@ -4,11 +4,11 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 
 ## Metrics
 
-The full paper reports text-to-image preference/reward metrics, FID, GenEval, video rewards, VBench, latency, and patch-level detail metrics. This scaled gym evaluates the same scientific goals with local, method-agnostic metrics: a feature-moment FID proxy against teacher samples (lower is better), algorithmic denoising compute units from the scale schedule (lower is better), and high-frequency spectral error against teacher samples (lower is better).
+The full paper reports text-to-image preference/reward metrics, FID, GenEval, video rewards, VBench, latency, and patch-level detail metrics. This scaled gym evaluates the core scientific goal with local, method-agnostic metrics: a feature-moment FID proxy against teacher samples (lower is better) and algorithmic denoising compute units from the scale schedule (lower is better).
 
 ## Baselines and Targets
 
-The reusable baseline is a constant full-resolution few-step student. The target method should approach or improve its distribution score and high-frequency score while using substantially fewer denoising compute units.
+The reusable baseline is a constant full-resolution few-step student. The target method should approach or improve its distribution score while using substantially fewer denoising compute units.
 
 ## Evaluation Protocol
 

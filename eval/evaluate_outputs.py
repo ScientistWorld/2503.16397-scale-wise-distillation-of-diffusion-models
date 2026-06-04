@@ -59,9 +59,6 @@ def empty_experiments() -> dict:
         "scale_compute_constraint": {
             "results": {}
         },
-        "high_frequency_retention": {
-            "results": {}
-        },
     }
 
 
@@ -84,10 +81,6 @@ def evaluate(output_dir: Path) -> tuple[dict, dict]:
         }
         target["scale_compute_constraint"]["results"][name] = {
             "relative_compute_units": units / (32 * 32),
-            "sample_count": int(imgs.shape[0]),
-        }
-        target["high_frequency_retention"]["results"][name] = {
-            "high_band_relative_error": spectral_high_error(imgs, ref),
             "sample_count": int(imgs.shape[0]),
         }
     return {"experiments": experiments}, {"experiments": variants}

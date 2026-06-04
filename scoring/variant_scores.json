@@ -15,14 +15,6 @@
           "sample_count": 128
         }
       }
-    },
-    "high_frequency_retention": {
-      "results": {
-        "swd_aggressive": {
-          "high_band_relative_error": 0.5379755359423629,
-          "sample_count": 128
-        }
-      }
     }
   }
 }

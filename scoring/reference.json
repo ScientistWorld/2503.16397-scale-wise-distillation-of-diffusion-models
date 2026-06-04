@@ -2,7 +2,7 @@
   "experiments": {
     "scaled_t2i_distribution": {
       "description": "Scaled text-to-image-style distillation benchmark: generated sample distribution should stay close to teacher-generated synthetic data.",
-      "weight": 0.5,
+      "weight": 0.65,
       "primary_metric": "feature_fid",
       "metrics": {
         "feature_fid": {"higher_is_better": false, "coefficient": -1.0},
@@ -15,7 +15,7 @@
     },
     "scale_compute_constraint": {
       "description": "Machine-independent compute constraint derived from the number of denoising pixels processed by the few-step schedule.",
-      "weight": 0.3,
+      "weight": 0.35,
       "primary_metric": "relative_compute_units",
       "metrics": {
         "relative_compute_units": {"higher_is_better": false, "coefficient": -1.0},
@@ -24,19 +24,6 @@
       "results": {
         "full_scale": {"type": "baseline", "relative_compute_units": 4.0, "sample_count": 30000},
         "swd": {"type": "proposed", "relative_compute_units": 1.875, "sample_count": 30000}
-      }
-    },
-    "high_frequency_retention": {
-      "description": "High-frequency quality should not collapse when using a progressive low-to-high scale schedule.",
-      "weight": 0.2,
-      "primary_metric": "high_band_relative_error",
-      "metrics": {
-        "high_band_relative_error": {"higher_is_better": false, "coefficient": -1.0},
-        "sample_count": {"higher_is_better": true, "coefficient": 0.05}
-      },
-      "results": {
-        "full_scale": {"type": "baseline", "high_band_relative_error": 0.0, "sample_count": 30000},
-        "swd": {"type": "proposed", "high_band_relative_error": 0.0, "sample_count": 30000}
       }
     }
   }

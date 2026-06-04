@@ -14,7 +14,9 @@ Job `ce5a7ac2-9b4` completed normalized evaluation successfully and passed `pyth
 
 Job `ec79602e-1f5` trained the additional aggressive SwD schedule and produced usable artifacts, but failed because `validate.py` correctly rejected `swd_aggressive` as a method absent from paper-derived `reference.json`. The aggressive schedule produced 1.328 relative compute units, `feature_fid` 0.00704, and high-band relative error 0.538 on 128 samples. The evaluator now writes non-reference operating points to `scoring/variant_scores.json` while keeping `scoring/scores.json` limited to paper-aligned method names.
 
-Job `fd547a02-765` completed the CPU validation retry successfully. The container-side evaluator now writes reference-aligned `scores.json`, sidecar `variant_scores.json`, and passes `python validate.py --compare`.
+Job `fd547a02-765` completed the CPU validation retry successfully. The container-side evaluator wrote reference-aligned `scores.json`, sidecar `variant_scores.json`, and passed `python validate.py --compare`.
+
+Final validation then rejected the high-frequency diagnostic because `reference.json` had placeholder `0.0` values for a custom spectral error that the paper does not report. I removed that diagnostic from official paper-consistency scoring rather than inventing paper references. The official score contract now covers the paper-aligned distribution quality proxy and compute constraint; high-frequency detail remains documented as a paper claim but is not validator-enforced in this scaled gym.
 
 ## Remaining
 

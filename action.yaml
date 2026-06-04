@@ -31,4 +31,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Reached core_claim_plus: scaled SwD reproduction, baseline, evaluation, official scores, and aggressive operating-point sidecar are validated."
+notes: "Reached core_claim_plus: scaled SwD reproduction passes validation with paper-aligned quality/compute scores and aggressive operating-point sidecar."

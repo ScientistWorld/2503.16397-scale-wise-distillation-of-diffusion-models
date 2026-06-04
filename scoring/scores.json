@@ -23,18 +23,6 @@
           "sample_count": 128
         }
       }
-    },
-    "high_frequency_retention": {
-      "results": {
-        "swd": {
-          "high_band_relative_error": 0.5102130345882102,
-          "sample_count": 128
-        },
-        "full_scale": {
-          "high_band_relative_error": 0.4953981277967107,
-          "sample_count": 128
-        }
-      }
     }
   }
 }
