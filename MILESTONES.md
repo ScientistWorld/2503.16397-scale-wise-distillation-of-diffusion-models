@@ -32,5 +32,9 @@
 - The job failed during evaluation due to a Fourier feature shape bug, so `core_claim` is not claimed yet.
 - Fixed the evaluator and prepared a CPU-only evaluation retry using the existing artifacts.
 
+### [2026-06-04 02:45] - method_runs
+- Job `0316fcec-773` evaluated the existing outputs successfully: SwD used fewer compute units and had lower distribution distance than the full-resolution baseline, with similar high-frequency error.
+- Normalized Fourier power features to make the evaluation scale stable before claiming `core_claim`; resubmitting CPU evaluation.
+
 ## Stop Justification
 - Not stopping; a smoke reproduction job is being submitted.

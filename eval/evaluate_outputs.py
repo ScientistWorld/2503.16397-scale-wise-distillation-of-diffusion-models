@@ -22,9 +22,9 @@ def moments_features(images: np.ndarray) -> np.ndarray:
     flat = images.reshape(n, images.shape[1], -1)
     means = flat.mean(axis=2)
     stds = flat.std(axis=2)
-    fft = np.fft.rfft2(images, axes=(-2, -1))
-    power = np.abs(fft) ** 2
     h, w = images.shape[-2], images.shape[-1]
+    fft = np.fft.rfft2(images, axes=(-2, -1))
+    power = (np.abs(fft) / (h * w)) ** 2
     yy = np.fft.fftfreq(h)[:, None]
     xx = np.fft.rfftfreq(w)[None, :]
     radius = np.sqrt(xx**2 + yy**2)
