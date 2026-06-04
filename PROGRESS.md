@@ -18,9 +18,11 @@ Job `fd547a02-765` completed the CPU validation retry successfully. The containe
 
 Final validation then rejected the high-frequency diagnostic because `reference.json` had placeholder `0.0` values for a custom spectral error that the paper does not report. I removed that diagnostic from official paper-consistency scoring rather than inventing paper references. The official score contract now covers the paper-aligned distribution quality proxy and compute constraint; high-frequency detail remains documented as a paper claim but is not validator-enforced in this scaled gym.
 
+Continuation job `104f667f-760` completed successfully after the baseline entrypoint fix. It smoke-tested `baseline/full_scale.py` inside the container, re-ran `scripts/evaluate.sh checkpoints/outputs`, wrote the same reference-aligned `scores.json` plus `variant_scores.json`, and passed `python validate.py --compare`. This restores the workspace to `core_claim_plus`: the core SwD result is validated, and an additional aggressive scale-wise schedule is available as a sidecar operating point.
+
 ## Remaining
 
-No required work remains for the minimum reproduction. Higher milestones would require scaling toward the paper's original large latent diffusion models and broader benchmark suite.
+No required work remains for the scaled `core_claim_plus` reproduction. Higher milestones would require scaling toward the paper's original large latent diffusion models and broader benchmark suite.
 
 ## Issues
 

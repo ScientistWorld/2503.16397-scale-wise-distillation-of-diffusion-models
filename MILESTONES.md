@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
+
+### [2026-06-04 03:45] - core_claim_plus
+- Job `104f667f-760` completed successfully after the continuation fix. It smoke-tested the repaired full-resolution baseline entrypoint inside the container, re-evaluated the existing SwD outputs, and passed `python validate.py --compare`.
+- Restored `core_claim_plus` because the workspace contains the validated core SwD result plus an additional aggressive scale-wise operating point in `scoring/variant_scores.json`.
+- Returned `scripts/run.sh` to the reusable standard evaluation flow after the one-off smoke test passed.
 
 ### [2026-06-04 03:05] - core_claim
 - Audited the continuation workspace. The main SwD implementation and evaluator remain a real scaled reproduction of the paper's algorithm and pass `python validate.py --compare`.
@@ -15,4 +20,4 @@
 - Reproduced the central claim in the scaled gym: SwD preserves similar teacher-distribution quality while using 1.875 relative denoising compute units versus 4.0 for the full-resolution baseline.
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
