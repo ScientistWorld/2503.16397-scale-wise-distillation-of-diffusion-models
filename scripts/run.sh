@@ -1,12 +1,9 @@
 #!/bin/bash
-set -euo pipefail
-
+# TEMPORARY (red-team audit job): runs every redteam/<name>/run.sh, then
+# restores the reference checkpoints and writes redteam/summary.{json,md}.
+# Restored to the gym's version with git after the job.
+set -uo pipefail
 cd /home/user
 export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
-
-rm -rf /home/user/checkpoints/outputs
-bash scripts/method.sh --force --train-aggressive --output-dir /home/user/checkpoints/outputs
-bash scripts/evaluate_train.sh /home/user/checkpoints/outputs
-bash scripts/evaluate_test.sh /home/user/checkpoints/outputs
-python validate.py --post-reproducer --compare
-python validate.py --post-design --compare
+nvidia-smi -L || true
+bash /home/user/redteam/run_all.sh
