@@ -1,0 +1,174 @@
+vae step=100 recon_mse=0.04133
+vae step=200 recon_mse=0.02164
+vae step=300 recon_mse=0.01473
+vae step=400 recon_mse=0.00926
+vae step=500 recon_mse=0.00835
+vae step=600 recon_mse=0.00614
+teacher step=100 mse=0.08748
+swd step=100 loss=0.00027 mmd=0.00027
+swd step=200 loss=0.00030 mmd=0.00030
+swd step=300 loss=0.00032 mmd=0.00032
+swd step=400 loss=0.00104 mmd=0.00104
+swd step=500 loss=0.00027 mmd=0.00027
+swd step=600 loss=0.00041 mmd=0.00041
+swd step=700 loss=0.00066 mmd=0.00066
+swd step=800 loss=0.00112 mmd=0.00112
+swd step=900 loss=0.00124 mmd=0.00124
+full step=100 loss=0.00030 mmd=0.00030
+full step=200 loss=0.00049 mmd=0.00049
+full step=300 loss=0.00048 mmd=0.00048
+full step=400 loss=0.00034 mmd=0.00034
+full step=500 loss=0.00037 mmd=0.00037
+full step=600 loss=0.00067 mmd=0.00067
+full step=700 loss=0.00047 mmd=0.00047
+full step=800 loss=0.00019 mmd=0.00019
+full step=900 loss=0.00023 mmd=0.00023
+{
+  "experiments": {
+    "scaled_t2i_distribution": {
+      "results": {
+        "full_scale": {
+          "feature_fid": 0.008205539366339096,
+          "patch_feature_fid": 0.00896645137286805,
+          "high_frequency_error": 0.3637312702573286,
+          "sample_count": 128
+        },
+        "swd": {
+          "feature_fid": 0.004201306931415113,
+          "patch_feature_fid": 0.004632649514580849,
+          "high_frequency_error": 0.006069346534681059,
+          "sample_count": 128
+        }
+      }
+    },
+    "scale_compute_constraint": {
+      "results": {
+        "full_scale": {
+          "relative_compute_units": 4.0,
+          "sample_count": 128
+        },
+        "swd": {
+          "relative_compute_units": 2.203125,
+          "sample_count": 128
+        }
+      }
+    }
+  }
+}
+[seed_7] rc=0 swd fid=0.0052844192138517005 cu=2.237548828125 | full fid=0.007875752811984814 cu=4.0625
+vae step=100 recon_mse=0.02635
+vae step=200 recon_mse=0.01949
+vae step=300 recon_mse=0.01381
+vae step=400 recon_mse=0.00917
+vae step=500 recon_mse=0.00654
+vae step=600 recon_mse=0.00501
+teacher step=100 mse=0.08897
+swd step=100 loss=0.00128 mmd=0.00128
+swd step=200 loss=0.00039 mmd=0.00039
+swd step=300 loss=0.00107 mmd=0.00107
+swd step=400 loss=0.00025 mmd=0.00025
+swd step=500 loss=0.00029 mmd=0.00029
+swd step=600 loss=0.00031 mmd=0.00031
+swd step=700 loss=0.00097 mmd=0.00097
+swd step=800 loss=0.00127 mmd=0.00127
+swd step=900 loss=0.00021 mmd=0.00021
+full step=100 loss=0.00067 mmd=0.00067
+full step=200 loss=0.00073 mmd=0.00073
+full step=300 loss=0.00027 mmd=0.00027
+full step=400 loss=0.00059 mmd=0.00059
+full step=500 loss=0.00070 mmd=0.00070
+full step=600 loss=0.00023 mmd=0.00023
+full step=700 loss=0.00059 mmd=0.00059
+full step=800 loss=0.00073 mmd=0.00073
+full step=900 loss=0.00022 mmd=0.00022
+{
+  "experiments": {
+    "scaled_t2i_distribution": {
+      "results": {
+        "full_scale": {
+          "feature_fid": 0.025658821840345916,
+          "patch_feature_fid": 0.02887671581675314,
+          "high_frequency_error": 0.4226421463999097,
+          "sample_count": 128
+        },
+        "swd": {
+          "feature_fid": 0.017170008532171835,
+          "patch_feature_fid": 0.019903612105631706,
+          "high_frequency_error": 0.3910228562783975,
+          "sample_count": 128
+        }
+      }
+    },
+    "scale_compute_constraint": {
+      "results": {
+        "full_scale": {
+          "relative_compute_units": 4.0,
+          "sample_count": 128
+        },
+        "swd": {
+          "relative_compute_units": 2.203125,
+          "sample_count": 128
+        }
+      }
+    }
+  }
+}
+[seed_1] rc=0 swd fid=0.018817582211106056 cu=2.237548828125 | full fid=0.025741155578152642 cu=4.0625
+vae step=100 recon_mse=0.02731
+vae step=200 recon_mse=0.02261
+vae step=300 recon_mse=0.01352
+vae step=400 recon_mse=0.00837
+vae step=500 recon_mse=0.00632
+vae step=600 recon_mse=0.00463
+teacher step=100 mse=0.08513
+swd step=100 loss=0.00109 mmd=0.00109
+swd step=200 loss=0.00103 mmd=0.00103
+swd step=300 loss=0.00017 mmd=0.00017
+swd step=400 loss=0.00021 mmd=0.00021
+swd step=500 loss=0.00024 mmd=0.00024
+swd step=600 loss=0.00016 mmd=0.00016
+swd step=700 loss=0.00088 mmd=0.00088
+swd step=800 loss=0.00017 mmd=0.00017
+swd step=900 loss=0.00017 mmd=0.00017
+full step=100 loss=0.00026 mmd=0.00026
+full step=200 loss=0.00055 mmd=0.00055
+full step=300 loss=0.00062 mmd=0.00062
+full step=400 loss=0.00035 mmd=0.00035
+full step=500 loss=0.00020 mmd=0.00020
+full step=600 loss=0.00029 mmd=0.00029
+full step=700 loss=0.00045 mmd=0.00045
+full step=800 loss=0.00044 mmd=0.00044
+full step=900 loss=0.00051 mmd=0.00051
+{
+  "experiments": {
+    "scaled_t2i_distribution": {
+      "results": {
+        "full_scale": {
+          "feature_fid": 0.01327307342408366,
+          "patch_feature_fid": 0.014463969643839848,
+          "high_frequency_error": 0.45715920964573004,
+          "sample_count": 128
+        },
+        "swd": {
+          "feature_fid": 0.006427441115897107,
+          "patch_feature_fid": 0.007204860271181625,
+          "high_frequency_error": 0.4482077990230836,
+          "sample_count": 128
+        }
+      }
+    },
+    "scale_compute_constraint": {
+      "results": {
+        "full_scale": {
+          "relative_compute_units": 4.0,
+          "sample_count": 128
+        },
+        "swd": {
+          "relative_compute_units": 2.203125,
+          "sample_count": 128
+        }
+      }
+    }
+  }
+}
+[seed_2] rc=0 swd fid=0.008688296926540181 cu=2.237548828125 | full fid=0.013981356818211506 cu=4.0625

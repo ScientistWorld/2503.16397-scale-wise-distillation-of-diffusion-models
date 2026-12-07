@@ -1,0 +1,30 @@
+fullres900 step=100 loss=0.00116 mmd=0.00116
+fullres900 step=200 loss=0.00099 mmd=0.00099
+fullres900 step=300 loss=0.00092 mmd=0.00092
+fullres900 step=400 loss=0.00185 mmd=0.00185
+fullres900 step=500 loss=0.00120 mmd=0.00120
+fullres900 step=600 loss=0.00196 mmd=0.00196
+fullres900 step=700 loss=0.00117 mmd=0.00117
+fullres900 step=800 loss=0.00155 mmd=0.00155
+fullres900 step=900 loss=0.00084 mmd=0.00084
+[seed_1] rc=0 swd fid=0.005970851255419335 cu=2.237548828125 | full fid=0.0037807461525636776 cu=4.0625
+fullres900 step=100 loss=0.00170 mmd=0.00170
+fullres900 step=200 loss=0.00121 mmd=0.00121
+fullres900 step=300 loss=0.00120 mmd=0.00120
+fullres900 step=400 loss=0.00166 mmd=0.00166
+fullres900 step=500 loss=0.00115 mmd=0.00115
+fullres900 step=600 loss=0.00078 mmd=0.00078
+fullres900 step=700 loss=0.00155 mmd=0.00155
+fullres900 step=800 loss=0.00128 mmd=0.00128
+fullres900 step=900 loss=0.00174 mmd=0.00174
+[seed_2] rc=0 swd fid=0.009205825108320144 cu=2.237548828125 | full fid=0.006338772356855741 cu=4.0625
+fullres900 step=100 loss=0.00142 mmd=0.00142
+fullres900 step=200 loss=0.00193 mmd=0.00193
+fullres900 step=300 loss=0.00092 mmd=0.00092
+fullres900 step=400 loss=0.00123 mmd=0.00123
+fullres900 step=500 loss=0.00103 mmd=0.00103
+fullres900 step=600 loss=0.00167 mmd=0.00167
+fullres900 step=700 loss=0.00142 mmd=0.00142
+fullres900 step=800 loss=0.00101 mmd=0.00101
+fullres900 step=900 loss=0.00187 mmd=0.00187
+[seed_3] rc=0 swd fid=0.006430255581235299 cu=2.237548828125 | full fid=0.006241363369400083 cu=4.0625

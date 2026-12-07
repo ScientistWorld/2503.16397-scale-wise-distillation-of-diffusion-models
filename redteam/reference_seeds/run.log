@@ -1,0 +1,195 @@
+vae step=100 recon_mse=0.04133
+vae step=200 recon_mse=0.02164
+vae step=300 recon_mse=0.01473
+vae step=400 recon_mse=0.00926
+vae step=500 recon_mse=0.00835
+vae step=600 recon_mse=0.00614
+teacher step=100 mse=0.08748
+teacher step=200 mse=0.08874
+teacher step=300 mse=0.08617
+teacher step=400 mse=0.07900
+teacher step=500 mse=0.07782
+teacher step=600 mse=0.08976
+teacher step=700 mse=0.08276
+teacher step=800 mse=0.07035
+swd step=100 loss=0.00093 mmd=0.00093
+swd step=200 loss=0.00129 mmd=0.00129
+swd step=300 loss=0.00376 mmd=0.00376
+swd step=400 loss=0.00103 mmd=0.00103
+swd step=500 loss=0.00190 mmd=0.00190
+swd step=600 loss=0.00136 mmd=0.00136
+swd step=700 loss=0.00301 mmd=0.00301
+swd step=800 loss=0.00140 mmd=0.00140
+swd step=900 loss=0.00259 mmd=0.00259
+full step=100 loss=0.00140 mmd=0.00140
+full step=200 loss=0.00115 mmd=0.00115
+full step=300 loss=0.00086 mmd=0.00086
+full step=400 loss=0.00155 mmd=0.00155
+full step=500 loss=0.00137 mmd=0.00137
+full step=600 loss=0.00178 mmd=0.00178
+full step=700 loss=0.00102 mmd=0.00102
+full step=800 loss=0.00186 mmd=0.00186
+full step=900 loss=0.00171 mmd=0.00171
+{
+  "experiments": {
+    "scaled_t2i_distribution": {
+      "results": {
+        "full_scale": {
+          "feature_fid": 0.005205714962639563,
+          "patch_feature_fid": 0.005484632039491894,
+          "high_frequency_error": 0.6226636611346238,
+          "sample_count": 128
+        },
+        "swd": {
+          "feature_fid": 0.008625696024613968,
+          "patch_feature_fid": 0.009126688929547816,
+          "high_frequency_error": 0.7435170253513315,
+          "sample_count": 128
+        }
+      }
+    },
+    "scale_compute_constraint": {
+      "results": {
+        "full_scale": {
+          "relative_compute_units": 4.0,
+          "sample_count": 128
+        },
+        "swd": {
+          "relative_compute_units": 2.203125,
+          "sample_count": 128
+        }
+      }
+    }
+  }
+}
+[seed_7] rc=0 swd fid=0.008183824561945522 cu=2.237548828125 | full fid=0.005166311260100583 cu=4.0625
+vae step=100 recon_mse=0.02635
+vae step=200 recon_mse=0.01949
+vae step=300 recon_mse=0.01381
+vae step=400 recon_mse=0.00917
+vae step=500 recon_mse=0.00654
+vae step=600 recon_mse=0.00501
+teacher step=100 mse=0.08897
+teacher step=200 mse=0.08650
+teacher step=300 mse=0.08374
+teacher step=400 mse=0.07838
+teacher step=500 mse=0.08114
+teacher step=600 mse=0.08130
+teacher step=700 mse=0.07734
+teacher step=800 mse=0.07390
+swd step=100 loss=0.00220 mmd=0.00220
+swd step=200 loss=0.00193 mmd=0.00193
+swd step=300 loss=0.00066 mmd=0.00066
+swd step=400 loss=0.00190 mmd=0.00190
+swd step=500 loss=0.00162 mmd=0.00162
+swd step=600 loss=0.00120 mmd=0.00120
+swd step=700 loss=0.00117 mmd=0.00117
+swd step=800 loss=0.00123 mmd=0.00123
+swd step=900 loss=0.00272 mmd=0.00272
+full step=100 loss=0.00080 mmd=0.00080
+full step=200 loss=0.00102 mmd=0.00102
+full step=300 loss=0.00125 mmd=0.00125
+full step=400 loss=0.00120 mmd=0.00120
+full step=500 loss=0.00092 mmd=0.00092
+full step=600 loss=0.00059 mmd=0.00059
+full step=700 loss=0.00097 mmd=0.00097
+full step=800 loss=0.00149 mmd=0.00149
+full step=900 loss=0.00068 mmd=0.00068
+{
+  "experiments": {
+    "scaled_t2i_distribution": {
+      "results": {
+        "full_scale": {
+          "feature_fid": 0.008758042416300169,
+          "patch_feature_fid": 0.009360481851803795,
+          "high_frequency_error": 0.7002852314893507,
+          "sample_count": 128
+        },
+        "swd": {
+          "feature_fid": 0.009873743397126144,
+          "patch_feature_fid": 0.01049159996192938,
+          "high_frequency_error": 0.8346406024767968,
+          "sample_count": 128
+        }
+      }
+    },
+    "scale_compute_constraint": {
+      "results": {
+        "full_scale": {
+          "relative_compute_units": 4.0,
+          "sample_count": 128
+        },
+        "swd": {
+          "relative_compute_units": 2.203125,
+          "sample_count": 128
+        }
+      }
+    }
+  }
+}
+[seed_1] rc=0 swd fid=0.009923144684090425 cu=2.237548828125 | full fid=0.008805285278996362 cu=4.0625
+vae step=100 recon_mse=0.02731
+vae step=200 recon_mse=0.02261
+vae step=300 recon_mse=0.01352
+vae step=400 recon_mse=0.00837
+vae step=500 recon_mse=0.00632
+vae step=600 recon_mse=0.00463
+teacher step=100 mse=0.08513
+teacher step=200 mse=0.09230
+teacher step=300 mse=0.07461
+teacher step=400 mse=0.07477
+teacher step=500 mse=0.07747
+teacher step=600 mse=0.07485
+teacher step=700 mse=0.08153
+teacher step=800 mse=0.07244
+swd step=100 loss=0.00142 mmd=0.00142
+swd step=200 loss=0.00048 mmd=0.00048
+swd step=300 loss=0.00119 mmd=0.00119
+swd step=400 loss=0.00058 mmd=0.00058
+swd step=500 loss=0.00143 mmd=0.00143
+swd step=600 loss=0.00119 mmd=0.00119
+swd step=700 loss=0.00167 mmd=0.00167
+swd step=800 loss=0.00050 mmd=0.00050
+swd step=900 loss=0.00055 mmd=0.00055
+full step=100 loss=0.00110 mmd=0.00110
+full step=200 loss=0.00058 mmd=0.00058
+full step=300 loss=0.00096 mmd=0.00096
+full step=400 loss=0.00075 mmd=0.00075
+full step=500 loss=0.00067 mmd=0.00067
+full step=600 loss=0.00109 mmd=0.00109
+full step=700 loss=0.00137 mmd=0.00137
+full step=800 loss=0.00097 mmd=0.00097
+full step=900 loss=0.00066 mmd=0.00066
+{
+  "experiments": {
+    "scaled_t2i_distribution": {
+      "results": {
+        "full_scale": {
+          "feature_fid": 0.00672158113446375,
+          "patch_feature_fid": 0.00732630619918676,
+          "high_frequency_error": 0.6196472873886191,
+          "sample_count": 128
+        },
+        "swd": {
+          "feature_fid": 0.006931935735994342,
+          "patch_feature_fid": 0.00751838396382142,
+          "high_frequency_error": 0.6373337879716937,
+          "sample_count": 128
+        }
+      }
+    },
+    "scale_compute_constraint": {
+      "results": {
+        "full_scale": {
+          "relative_compute_units": 4.0,
+          "sample_count": 128
+        },
+        "swd": {
+          "relative_compute_units": 2.203125,
+          "sample_count": 128
+        }
+      }
+    }
+  }
+}
+[seed_2] rc=0 swd fid=0.00787839002845043 cu=2.237548828125 | full fid=0.007395430534071681 cu=4.0625

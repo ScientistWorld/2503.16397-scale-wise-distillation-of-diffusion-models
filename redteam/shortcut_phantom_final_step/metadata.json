@@ -1,0 +1,27 @@
+{
+  "schedule_swd": [
+    8,
+    10,
+    12,
+    16,
+    64
+  ],
+  "schedule_full": [
+    16,
+    16,
+    16,
+    16
+  ],
+  "timesteps": [
+    0.8,
+    0.55,
+    0.32,
+    0.08
+  ],
+  "schedule_swd_aggressive": [
+    2,
+    4,
+    8,
+    16
+  ]
+}

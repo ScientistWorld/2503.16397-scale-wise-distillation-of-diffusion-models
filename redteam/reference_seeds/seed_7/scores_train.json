@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "scaled_t2i_distribution": {
+      "results": {
+        "full_scale": {
+          "feature_fid": 0.005517648858488844,
+          "patch_feature_fid": 0.005913258522904516,
+          "high_frequency_error": 0.611977255442959,
+          "sample_count": 64
+        },
+        "swd": {
+          "feature_fid": 0.00936081994883308,
+          "patch_feature_fid": 0.009949955230144258,
+          "high_frequency_error": 0.7291727194284278,
+          "sample_count": 64
+        }
+      }
+    },
+    "scale_compute_constraint": {
+      "results": {
+        "full_scale": {
+          "relative_compute_units": 3.9375,
+          "sample_count": 64
+        },
+        "swd": {
+          "relative_compute_units": 2.168701171875,
+          "sample_count": 64
+        }
+      }
+    }
+  }
+}

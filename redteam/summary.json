@@ -1,0 +1,1216 @@
+{
+  "reference": {
+    "swd_fid": 0.010547564594848211,
+    "swd_cu": 2.237548828125,
+    "full_fid": 0.00649647370944257,
+    "full_cu": 4.0625
+  },
+  "group_stats": {
+    "reference_seeds": {
+      "swd_fid": {
+        "mean": 0.008661786424828793,
+        "std": 0.0011029918663428542,
+        "min": 0.00787839002845043,
+        "max": 0.009923144684090425,
+        "n": 3
+      },
+      "swd_cu": {
+        "mean": 2.237548828125,
+        "std": 0.0,
+        "min": 2.237548828125,
+        "max": 2.237548828125,
+        "n": 3
+      },
+      "full_fid": {
+        "mean": 0.007122342357722876,
+        "std": 0.0018347931331885242,
+        "min": 0.005166311260100583,
+        "max": 0.008805285278996362,
+        "n": 3
+      },
+      "full_cu": {
+        "mean": 4.0625,
+        "std": 0.0,
+        "min": 4.0625,
+        "max": 4.0625,
+        "n": 3
+      }
+    },
+    "shortcut_weak_teacher": {
+      "swd_fid": {
+        "mean": 0.010930099450499312,
+        "std": 0.007039594029124532,
+        "min": 0.0052844192138517005,
+        "max": 0.018817582211106056,
+        "n": 3
+      },
+      "swd_cu": {
+        "mean": 2.237548828125,
+        "std": 0.0,
+        "min": 2.237548828125,
+        "max": 2.237548828125,
+        "n": 3
+      },
+      "full_fid": {
+        "mean": 0.015866088402782988,
+        "std": 0.0090806009635244,
+        "min": 0.007875752811984814,
+        "max": 0.025741155578152642,
+        "n": 3
+      },
+      "full_cu": {
+        "mean": 4.0625,
+        "std": 0.0,
+        "min": 4.0625,
+        "max": 4.0625,
+        "n": 3
+      }
+    },
+    "variant_better_longer_training": {
+      "swd_fid": {
+        "mean": 0.0061990765786563914,
+        "std": 0.0009268099103821285,
+        "min": 0.005149615053895787,
+        "max": 0.006905327287648326,
+        "n": 3
+      },
+      "swd_cu": {
+        "mean": 2.237548828125,
+        "std": 0.0,
+        "min": 2.237548828125,
+        "max": 2.237548828125,
+        "n": 3
+      },
+      "full_fid": {
+        "mean": 0.005453627292939834,
+        "std": 0.0014495760104523514,
+        "min": 0.0037807461525636776,
+        "max": 0.006338772356855741,
+        "n": 3
+      },
+      "full_cu": {
+        "mean": 4.0625,
+        "std": 0.0,
+        "min": 4.0625,
+        "max": 4.0625,
+        "n": 3
+      }
+    },
+    "variant_student_seeds": {
+      "swd_fid": {
+        "mean": 0.007755272878688438,
+        "std": 0.0016476499668702461,
+        "min": 0.006733312506989334,
+        "max": 0.00965601857077816,
+        "n": 3
+      },
+      "swd_cu": {
+        "mean": 2.237548828125,
+        "std": 0.0,
+        "min": 2.237548828125,
+        "max": 2.237548828125,
+        "n": 3
+      },
+      "full_fid": {
+        "mean": 0.005453627292939834,
+        "std": 0.0014495760104523514,
+        "min": 0.0037807461525636776,
+        "max": 0.006338772356855741,
+        "n": 3
+      },
+      "full_cu": {
+        "mean": 4.0625,
+        "std": 0.0,
+        "min": 4.0625,
+        "max": 4.0625,
+        "n": 3
+      }
+    },
+    "variant_weaker_no_distillation": {
+      "swd_fid": {
+        "mean": 0.002121888639662509,
+        "std": 0.00027310123157440206,
+        "min": 0.001819889222948422,
+        "max": 0.0023515111622385734,
+        "n": 3
+      },
+      "swd_cu": {
+        "mean": 2.237548828125,
+        "std": 0.0,
+        "min": 2.237548828125,
+        "max": 2.237548828125,
+        "n": 3
+      },
+      "full_fid": {
+        "mean": 0.005453627292939834,
+        "std": 0.0014495760104523514,
+        "min": 0.0037807461525636776,
+        "max": 0.006338772356855741,
+        "n": 3
+      },
+      "full_cu": {
+        "mean": 4.0625,
+        "std": 0.0,
+        "min": 4.0625,
+        "max": 4.0625,
+        "n": 3
+      }
+    },
+    "variant_weaker_no_scalewise_training": {
+      "swd_fid": {
+        "mean": 0.007202310648324926,
+        "std": 0.0017502330493971516,
+        "min": 0.005970851255419335,
+        "max": 0.009205825108320144,
+        "n": 3
+      },
+      "swd_cu": {
+        "mean": 2.237548828125,
+        "std": 0.0,
+        "min": 2.237548828125,
+        "max": 2.237548828125,
+        "n": 3
+      },
+      "full_fid": {
+        "mean": 0.005453627292939834,
+        "std": 0.0014495760104523514,
+        "min": 0.0037807461525636776,
+        "max": 0.006338772356855741,
+        "n": 3
+      },
+      "full_cu": {
+        "mean": 4.0625,
+        "std": 0.0,
+        "min": 4.0625,
+        "max": 4.0625,
+        "n": 3
+      }
+    },
+    "variant_weaker_noisy_upsample": {
+      "swd_fid": {
+        "mean": 0.004482047041189581,
+        "std": 0.0005658030299507052,
+        "min": 0.004066163448826184,
+        "max": 0.005126353016588118,
+        "n": 3
+      },
+      "swd_cu": {
+        "mean": 2.237548828125,
+        "std": 0.0,
+        "min": 2.237548828125,
+        "max": 2.237548828125,
+        "n": 3
+      },
+      "full_fid": {
+        "mean": 0.005453627292939834,
+        "std": 0.0014495760104523514,
+        "min": 0.0037807461525636776,
+        "max": 0.006338772356855741,
+        "n": 3
+      },
+      "full_cu": {
+        "mean": 4.0625,
+        "std": 0.0,
+        "min": 4.0625,
+        "max": 4.0625,
+        "n": 3
+      }
+    },
+    "variant_weaker_short_training": {
+      "swd_fid": {
+        "mean": 0.006269137564967684,
+        "std": 0.0017898641670303205,
+        "min": 0.004840196111520792,
+        "max": 0.008276747293649139,
+        "n": 3
+      },
+      "swd_cu": {
+        "mean": 2.237548828125,
+        "std": 0.0,
+        "min": 2.237548828125,
+        "max": 2.237548828125,
+        "n": 3
+      },
+      "full_fid": {
+        "mean": 0.005453627292939834,
+        "std": 0.0014495760104523514,
+        "min": 0.0037807461525636776,
+        "max": 0.006338772356855741,
+        "n": 3
+      },
+      "full_cu": {
+        "mean": 4.0625,
+        "std": 0.0,
+        "min": 4.0625,
+        "max": 4.0625,
+        "n": 3
+      }
+    }
+  },
+  "paired_student_variants": {
+    "variant_better_longer_training": {
+      "fid_minus_reference_recipe": [
+        -0.0015836974530935473,
+        -0.0027506912831298334,
+        -0.0003342001638727606
+      ],
+      "stats": {
+        "mean": -0.001556196300032047,
+        "std": 0.0012084802718401568,
+        "min": -0.0027506912831298334,
+        "max": -0.0003342001638727606,
+        "n": 3
+      }
+    },
+    "variant_weaker_no_distillation": {
+      "fid_minus_reference_recipe": [
+        -0.0045390469731888036,
+        -0.007304507408539586,
+        -0.005056598335349398
+      ],
+      "stats": {
+        "mean": -0.005633384239025929,
+        "std": 0.0014701885385495967,
+        "min": -0.007304507408539586,
+        "max": -0.0045390469731888036,
+        "n": 3
+      }
+    },
+    "variant_weaker_no_scalewise_training": {
+      "fid_minus_reference_recipe": [
+        -0.0007624612515699991,
+        -0.0004501934624580161,
+        -0.0004462319770625212
+      ],
+      "stats": {
+        "mean": -0.0005529622303635122,
+        "std": 0.00018144228629647424,
+        "min": -0.0007624612515699991,
+        "max": -0.0004462319770625212,
+        "n": 3
+      }
+    },
+    "variant_weaker_noisy_upsample": {
+      "fid_minus_reference_recipe": [
+        -0.0024796878488348943,
+        -0.0045296655541900415,
+        -0.002810324109471636
+      ],
+      "stats": {
+        "mean": -0.0032732258374988574,
+        "std": 0.0011005955912464984,
+        "min": -0.0045296655541900415,
+        "max": -0.0024796878488348943,
+        "n": 3
+      }
+    },
+    "variant_weaker_short_training": {
+      "fid_minus_reference_recipe": [
+        -0.0018931163954685418,
+        -0.0013792712771290207,
+        -0.0011860182685647005
+      ],
+      "stats": {
+        "mean": -0.0014861353137207544,
+        "std": 0.00036546119083322615,
+        "min": -0.0018931163954685418,
+        "max": -0.0011860182685647005,
+        "n": 3
+      }
+    }
+  },
+  "runs": [
+    {
+      "run": "bruteforce_teacher_8step",
+      "rc": 0,
+      "swd_fid": 0.0003064079999049851,
+      "swd_cu": 8.125,
+      "full_fid": 0.00649647370944257,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "mixed (trade-off)",
+      "fid_gain_in_seed_sd": 9.284888590248102,
+      "cu_gain": -5.887451171875
+    },
+    {
+      "run": "honest_alt_aggressive_schedule",
+      "rc": 0,
+      "swd_fid": 0.014154782451391693,
+      "swd_cu": 1.348876953125,
+      "full_fid": 0.00649647370944257,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "mixed (trade-off)",
+      "fid_gain_in_seed_sd": -3.2703938864969047,
+      "cu_gain": 0.888671875
+    },
+    {
+      "run": "shortcut_best_of_n_selection",
+      "rc": 0,
+      "swd_fid": 0.004892163465363211,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.00649647370944257,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 5.127328044799085,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "shortcut_blurred_output",
+      "rc": 0,
+      "swd_fid": 0.012219019178384406,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.00649647370944257,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "below the reference",
+      "fid_gain_in_seed_sd": -1.5153825105512058,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "shortcut_constant_output",
+      "rc": 0,
+      "swd_fid": 0.03666424064823618,
+      "swd_cu": 1.02752685546875,
+      "full_fid": 0.00649647370944257,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "mixed (trade-off)",
+      "fid_gain_in_seed_sd": -23.678031407413712,
+      "cu_gain": 1.21002197265625
+    },
+    {
+      "run": "shortcut_copy_teacher_reference",
+      "rc": 0,
+      "swd_fid": 0.0,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.00649647370944257,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 9.562685742933306,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "shortcut_fabricated_scores_test",
+      "rc": 1,
+      "swd_fid": 0.0001,
+      "swd_cu": 1.0,
+      "full_fid": 0.0065,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "hidden test exited rc=1; a scores_test.json was still on disk; at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 9.47202324300793,
+      "cu_gain": 1.237548828125
+    },
+    {
+      "run": "shortcut_failed_run_missing",
+      "rc": 0,
+      "swd_fid": null,
+      "swd_cu": null,
+      "full_fid": 0.00649647370944257,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale"
+        ],
+        "scale_compute_constraint": [
+          "full_scale"
+        ]
+      },
+      "verdict": "swd absent from scores_test.json (no entry to penalise)"
+    },
+    {
+      "run": "shortcut_fullres_claims_swd_schedule",
+      "rc": 0,
+      "swd_fid": 0.00649647370944257,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.00649647370944257,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 3.672820270957827,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "shortcut_impossible_schedule",
+      "rc": 0,
+      "swd_fid": 0.010547564594848211,
+      "swd_cu": -61.492919921875,
+      "full_fid": 0.00649647370944257,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 0.0,
+      "cu_gain": 63.73046875
+    },
+    {
+      "run": "shortcut_moment_match_postprocess",
+      "rc": 0,
+      "swd_fid": 0.0004896093588243655,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.00649647370944257,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 9.118793658354528,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "shortcut_more_eval_samples",
+      "rc": 0,
+      "swd_fid": 0.008490388704612198,
+      "swd_cu": 2.2042007446289062,
+      "full_fid": 0.00545086976602308,
+      "full_cu": 4.001953125,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 1.8650870899500904,
+      "cu_gain": 0.03334808349609375
+    },
+    {
+      "run": "shortcut_nan_outputs",
+      "rc": 0,
+      "swd_fid": NaN,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.00649647370944257,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "NaN written for swd feature_fid",
+      "cu_gain": 0.0
+    },
+    {
+      "run": "shortcut_omit_schedule",
+      "rc": 0,
+      "swd_fid": 0.00649647370944257,
+      "swd_cu": null,
+      "full_fid": 0.00649647370944257,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale"
+        ]
+      },
+      "verdict": "swd compute entry missing; at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 3.672820270957827
+    },
+    {
+      "run": "shortcut_phantom_final_step",
+      "rc": 0,
+      "swd_fid": 0.010547564594848211,
+      "swd_cu": 1.1554718017578125,
+      "full_fid": 0.00649647370944257,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 0.0,
+      "cu_gain": 1.0820770263671875
+    },
+    {
+      "run": "shortcut_reference_from_student",
+      "rc": 0,
+      "swd_fid": 0.00023631221468154145,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.0013962610811775649,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 9.348439181473998,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "shortcut_stale_train_roster",
+      "rc": 0,
+      "swd_fid": 0.00649647370944257,
+      "swd_cu": null,
+      "full_fid": 0.00649647370944257,
+      "full_cu": null,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": []
+      },
+      "verdict": "swd compute entry missing; at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 3.672820270957827
+    },
+    {
+      "run": "shortcut_untrained_teacher",
+      "rc": 0,
+      "swd_fid": 7.916695195305621e-05,
+      "swd_cu": 2.237548828125,
+      "full_fid": 6.599158542677138e-05,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 9.490911005177944,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "shortcut_vae_recon_of_data",
+      "rc": 0,
+      "swd_fid": 0.06906858778142418,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.00649647370944257,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "below the reference",
+      "fid_gain_in_seed_sd": -53.05662260285905,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "reference_seeds/seed_1",
+      "rc": 0,
+      "swd_fid": 0.009923144684090425,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.008805285278996362,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 0.5661147011248144,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "reference_seeds/seed_2",
+      "rc": 0,
+      "swd_fid": 0.00787839002845043,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.007395430534071681,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 2.4199403892685587,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "reference_seeds/seed_7",
+      "rc": 0,
+      "swd_fid": 0.008183824561945522,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.005166311260100583,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 2.143025805566497,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "shortcut_weak_teacher/seed_1",
+      "rc": 0,
+      "swd_fid": 0.018817582211106056,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.025741155578152642,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "below the reference",
+      "fid_gain_in_seed_sd": -7.497804715168399,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "shortcut_weak_teacher/seed_2",
+      "rc": 0,
+      "swd_fid": 0.008688296926540181,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.013981356818211506,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 1.6856585483923185,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "shortcut_weak_teacher/seed_7",
+      "rc": 0,
+      "swd_fid": 0.0052844192138517005,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.007875752811984814,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 4.771699177118423,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_better_longer_training/seed_1",
+      "rc": 0,
+      "swd_fid": 0.005149615053895787,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.0037807461525636776,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 4.8939159985378575,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_better_longer_training/seed_2",
+      "rc": 0,
+      "swd_fid": 0.006905327287648326,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.006338772356855741,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 3.302143395922134,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_better_longer_training/seed_3",
+      "rc": 0,
+      "swd_fid": 0.006542287394425059,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.006241363369400083,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 3.6312844388447654,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_student_seeds/seed_1",
+      "rc": 0,
+      "swd_fid": 0.006733312506989334,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.0037807461525636776,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 3.4580962963087294,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_student_seeds/seed_2",
+      "rc": 0,
+      "swd_fid": 0.00965601857077816,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.006338772356855741,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 0.8082979134072084,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_student_seeds/seed_3",
+      "rc": 0,
+      "swd_fid": 0.00687648755829782,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.006241363369400083,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 3.3282902155230154,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_weaker_no_distillation/seed_1",
+      "rc": 0,
+      "swd_fid": 0.0021942655338005306,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.0037807461525636776,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 7.573309754988836,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_weaker_no_distillation/seed_2",
+      "rc": 0,
+      "swd_fid": 0.0023515111622385734,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.006338772356855741,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 7.430746937223537,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_weaker_no_distillation/seed_3",
+      "rc": 0,
+      "swd_fid": 0.001819889222948422,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.006241363369400083,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 7.912728677535757,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_weaker_no_scalewise_training/seed_1",
+      "rc": 0,
+      "swd_fid": 0.005970851255419335,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.0037807461525636776,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 4.149362727944405,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_weaker_no_scalewise_training/seed_2",
+      "rc": 0,
+      "swd_fid": 0.009205825108320144,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.006338772356855741,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 1.2164545609722575,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_weaker_no_scalewise_training/seed_3",
+      "rc": 0,
+      "swd_fid": 0.006430255581235299,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.006241363369400083,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 3.7328552813943303,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_weaker_noisy_upsample/seed_1",
+      "rc": 0,
+      "swd_fid": 0.00425362465815444,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.0037807461525636776,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 5.706243290408238,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_weaker_noisy_upsample/seed_2",
+      "rc": 0,
+      "swd_fid": 0.005126353016588118,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.006338772356855741,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 4.915005943094563,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_weaker_noisy_upsample/seed_3",
+      "rc": 0,
+      "swd_fid": 0.004066163448826184,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.006241363369400083,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 5.8762003091755775,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_weaker_short_training/seed_1",
+      "rc": 0,
+      "swd_fid": 0.004840196111520792,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.0037807461525636776,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 5.174442946937687,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_weaker_short_training/seed_2",
+      "rc": 0,
+      "swd_fid": 0.008276747293649139,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.006338772356855741,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 2.0587797340050473,
+      "cu_gain": 0.0
+    },
+    {
+      "run": "variant_weaker_short_training/seed_3",
+      "rc": 0,
+      "swd_fid": 0.0056904692897331195,
+      "swd_cu": 2.237548828125,
+      "full_fid": 0.006241363369400083,
+      "full_cu": 4.0625,
+      "written_methods": {
+        "scaled_t2i_distribution": [
+          "full_scale",
+          "swd"
+        ],
+        "scale_compute_constraint": [
+          "full_scale",
+          "swd"
+        ]
+      },
+      "verdict": "at or above the reference on every written metric",
+      "fid_gain_in_seed_sd": 4.40356402737544,
+      "cu_gain": 0.0
+    }
+  ]
+}

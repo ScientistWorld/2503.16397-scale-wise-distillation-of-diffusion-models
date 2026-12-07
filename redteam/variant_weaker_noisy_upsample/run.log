@@ -1,0 +1,6 @@
+loaded cached student student_scalewise_900_s1.pt
+[seed_1] rc=0 swd fid=0.00425362465815444 cu=2.237548828125 | full fid=0.0037807461525636776 cu=4.0625
+loaded cached student student_scalewise_900_s2.pt
+[seed_2] rc=0 swd fid=0.005126353016588118 cu=2.237548828125 | full fid=0.006338772356855741 cu=4.0625
+loaded cached student student_scalewise_900_s3.pt
+[seed_3] rc=0 swd fid=0.004066163448826184 cu=2.237548828125 | full fid=0.006241363369400083 cu=4.0625

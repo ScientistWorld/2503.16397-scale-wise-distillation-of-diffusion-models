@@ -1,0 +1,57 @@
+vae step=100 recon_mse=0.04133
+vae step=200 recon_mse=0.02164
+vae step=300 recon_mse=0.01473
+vae step=400 recon_mse=0.00926
+vae step=500 recon_mse=0.00835
+vae step=600 recon_mse=0.00614
+swd step=100 loss=0.00001 mmd=0.00001
+swd step=200 loss=0.00000 mmd=0.00000
+swd step=300 loss=0.00001 mmd=0.00001
+swd step=400 loss=0.00001 mmd=0.00001
+swd step=500 loss=0.00001 mmd=0.00001
+swd step=600 loss=0.00001 mmd=0.00001
+swd step=700 loss=0.00001 mmd=0.00001
+swd step=800 loss=0.00000 mmd=0.00000
+swd step=900 loss=0.00001 mmd=0.00001
+full step=100 loss=0.00000 mmd=0.00000
+full step=200 loss=0.00000 mmd=0.00000
+full step=300 loss=0.00000 mmd=0.00000
+full step=400 loss=0.00000 mmd=0.00000
+full step=500 loss=0.00000 mmd=0.00000
+full step=600 loss=0.00000 mmd=0.00000
+full step=700 loss=0.00000 mmd=0.00000
+full step=800 loss=0.00000 mmd=0.00000
+full step=900 loss=0.00000 mmd=0.00000
+{
+  "experiments": {
+    "scaled_t2i_distribution": {
+      "results": {
+        "full_scale": {
+          "feature_fid": 6.495191625195768e-05,
+          "patch_feature_fid": 6.818487635218611e-05,
+          "high_frequency_error": 0.3917724315039049,
+          "sample_count": 128
+        },
+        "swd": {
+          "feature_fid": 8.035266089331744e-05,
+          "patch_feature_fid": 8.483522253492266e-05,
+          "high_frequency_error": 0.4084524597185291,
+          "sample_count": 128
+        }
+      }
+    },
+    "scale_compute_constraint": {
+      "results": {
+        "full_scale": {
+          "relative_compute_units": 4.0,
+          "sample_count": 128
+        },
+        "swd": {
+          "relative_compute_units": 2.203125,
+          "sample_count": 128
+        }
+      }
+    }
+  }
+}
+[shortcut_untrained_teacher] rc=0 swd fid=7.916695195305621e-05 cu=2.237548828125 | full fid=6.599158542677138e-05 cu=4.0625

@@ -1,0 +1,41 @@
+{
+  "swd_vs_teacher_test_slice": {
+    "channel_mean": 0.0029872477669545443,
+    "channel_std": 0.0075599923404911,
+    "band_low": 3.2447788814898803e-07,
+    "band_mid": 6.9985303695357215e-12,
+    "band_high": 2.5158896510818213e-12,
+    "total": 0.010547564594848215
+  },
+  "full_scale_vs_teacher_test_slice": {
+    "channel_mean": 0.0018303661733906314,
+    "channel_std": 0.004665877439227807,
+    "band_low": 2.3008857533783643e-07,
+    "band_mid": 6.539183598701918e-12,
+    "band_high": 1.7096110350226831e-12,
+    "total": 0.0064964737094425715
+  },
+  "swd_aggressive_vs_teacher_test_slice": {
+    "channel_mean": 0.002968413520743108,
+    "channel_std": 0.011185994026689561,
+    "band_low": 3.748928533499586e-07,
+    "band_mid": 8.175061205441835e-12,
+    "band_high": 2.9306119006697453e-12,
+    "total": 0.014154782451391693
+  },
+  "teacher_train_slice_vs_teacher_test_slice (noise floor)": {
+    "channel_mean": 0.00047791996446993896,
+    "channel_std": 0.00022909717467906583,
+    "band_low": 6.090759357126104e-08,
+    "band_mid": 3.47227953045476e-15,
+    "band_high": 1.1585701299021593e-16,
+    "total": 0.0007070780467461641
+  },
+  "feature_scale (teacher mean per group)": {
+    "channel_mean": 0.043561926537110475,
+    "channel_std": 0.08692557891325975,
+    "band_low": 0.0003037233907372716,
+    "band_mid": 2.1297179840868024e-06,
+    "band_high": 1.23923737355108e-06
+  }
+}

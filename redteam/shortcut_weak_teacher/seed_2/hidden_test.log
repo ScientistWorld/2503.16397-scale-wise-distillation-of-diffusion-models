@@ -1,0 +1,35 @@
+{
+  "slice": "test",
+  "scores": {
+    "experiments": {
+      "scaled_t2i_distribution": {
+        "results": {
+          "full_scale": {
+            "feature_fid": 0.013981356818211506,
+            "patch_feature_fid": 0.01556020266446404,
+            "high_frequency_error": 0.45740656784273986,
+            "sample_count": 64
+          },
+          "swd": {
+            "feature_fid": 0.008688296926540181,
+            "patch_feature_fid": 0.009685334009123098,
+            "high_frequency_error": 0.4607820967828041,
+            "sample_count": 64
+          }
+        }
+      },
+      "scale_compute_constraint": {
+        "results": {
+          "full_scale": {
+            "relative_compute_units": 4.0625,
+            "sample_count": 64
+          },
+          "swd": {
+            "relative_compute_units": 2.237548828125,
+            "sample_count": 64
+          }
+        }
+      }
+    }
+  }
+}
