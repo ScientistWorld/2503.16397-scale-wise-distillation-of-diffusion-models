@@ -1,36 +1,17 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method (SwD, MMD-only distillation of the frozen teacher) at
+# both operating points and score it on the visible slice.
 #
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+# Usage: bash scripts/method.sh [--output-dir checkpoints/outputs]
 
 set -e
 
-cd /home/user
-export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
+cd "$(dirname "$0")/.."
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 
 OUTPUT_DIR="checkpoints/outputs"
-PREV=""
-for ARG in "$@"; do
-  if [ "$PREV" = "--output-dir" ]; then
-    OUTPUT_DIR="$ARG"
-    PREV=""
-    continue
-  fi
-  case "$ARG" in
-    --output-dir=*)
-      OUTPUT_DIR="${ARG#--output-dir=}"
-      ;;
-    --output-dir)
-      PREV="--output-dir"
-      ;;
-    *)
-      PREV=""
-      ;;
-  esac
-done
+if [ "${1:-}" = "--output-dir" ] && [ -n "${2:-}" ]; then OUTPUT_DIR="$2"; fi
 
-python method/swd.py "$@"
+python method/swd.py --preset swd_standard --out-dir "$OUTPUT_DIR/swd/standard"
+python method/swd.py --preset swd_fast --out-dir "$OUTPUT_DIR/swd/fast"
 bash scripts/evaluate.sh "$OUTPUT_DIR"

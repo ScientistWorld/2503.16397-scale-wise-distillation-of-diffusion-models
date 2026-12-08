@@ -1,31 +1,21 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Standard evaluation entry point for development: scores every submission
+# under the given outputs directory on the visible train slice and writes
+# scoring/scores.json. Uses only code in eval/ (never method/).
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+# Submission format (one directory per method and operating point):
+#   <outputs>/<method>/<op>/generator.pt   state dict of the fixed generator architecture
+#   <outputs>/<method>/<op>/schedule.json  {"timesteps": [...], "scales": [...], "transition": "clean"}
+# with <op> in {standard (cost <= 2.25), fast (cost <= 1.30)}.
 #
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
+# Usage: bash scripts/evaluate.sh [outputs_dir]
 
 set -e
 
-cd /home/user
-export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
+cd "$(dirname "$0")/.."
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 
 mkdir -p scoring
 
 OUTPUT_DIR="${1:-checkpoints/outputs}"
-python eval/evaluate_outputs.py --output-dir "$OUTPUT_DIR" --scores scoring/scores.json
+python eval/train/evaluate.py --output-dir "$OUTPUT_DIR" --scores scoring/scores.json

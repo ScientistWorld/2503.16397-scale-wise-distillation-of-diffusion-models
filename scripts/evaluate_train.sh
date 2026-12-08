@@ -1,11 +1,12 @@
 #!/bin/bash
-# Visible train-slice evaluation. Reads pre-generated method outputs and writes
-# scoring/scores_train.json; does not run or import method code.
+# Visible train-slice evaluation. Scores every method directory under
+# checkpoints/outputs/<method>/<op>/ with the eval/train code path and writes
+# scoring/scores_train.json. Does not run or import method code.
 
 set -e
 
-cd /home/user
-export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
+cd "$(dirname "$0")/.."
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 
 mkdir -p scoring
 

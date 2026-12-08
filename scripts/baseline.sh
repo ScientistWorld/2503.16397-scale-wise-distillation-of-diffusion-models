@@ -1,43 +1,17 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Run a baseline: full_scale | full_scale_2step | full_scale_1step | teacher_fewstep | all
+# (see baseline/full_scale.py), then score on the visible slice.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
+# Usage: bash scripts/baseline.sh <name|all> [--output-dir checkpoints/outputs]
 
 set -e
 
-cd /home/user
-export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
+cd "$(dirname "$0")/.."
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 
+NAME="${1:-all}"
 OUTPUT_DIR="checkpoints/outputs"
-PREV=""
-for ARG in "$@"; do
-  if [ "$PREV" = "--output-dir" ]; then
-    OUTPUT_DIR="$ARG"
-    PREV=""
-    continue
-  fi
-  case "$ARG" in
-    --output-dir=*)
-      OUTPUT_DIR="${ARG#--output-dir=}"
-      ;;
-    --output-dir)
-      PREV="--output-dir"
-      ;;
-    *)
-      PREV=""
-      ;;
-  esac
-done
+if [ "${2:-}" = "--output-dir" ] && [ -n "${3:-}" ]; then OUTPUT_DIR="$3"; fi
 
-python baseline/full_scale.py "$@"
+python baseline/full_scale.py "$NAME" --output-dir "$OUTPUT_DIR"
 bash scripts/evaluate.sh "$OUTPUT_DIR"

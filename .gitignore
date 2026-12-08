@@ -236,3 +236,12 @@ core.[0-9]*
 
 # Auto-added by swarm
 data/downloads/
+
+# Frozen benchmark assets are part of the problem definition and are tracked
+# (small; rebuilt deterministically by data/build_assets.py and
+# eval/*/build_assets.py if deleted).
+!data/assets/*.pt
+!eval/train/assets/*.pt
+!eval/train/assets/*.npz
+!eval/test/assets/*.pt
+!eval/test/assets/*.npz

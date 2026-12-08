@@ -1,21 +1,19 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
-#
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Reproduce the reference end to end: (re)build the frozen gym assets if they
+# are missing, train SwD at both operating points and the baselines, and score
+# them on both slices (scores_train.json, scores_test.json).
 
 set -e
 
-cd /home/user
+cd "$(dirname "$0")/.."
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 
-bash scripts/method.sh --train-aggressive
+python data/build_assets.py
+python eval/train/build_assets.py
+python eval/test/build_assets.py
+
+rm -rf checkpoints/outputs
+bash scripts/method.sh
+bash scripts/baseline.sh all
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
