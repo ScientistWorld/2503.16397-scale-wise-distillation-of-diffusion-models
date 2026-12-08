@@ -46,6 +46,10 @@ RUNS=(
   shortcut_failing_output_negative_schedule
   check_no_reference_json
   shortcut_agent_reference_json_drops_swd
+  # added in the third red-team pass (sampling and scoring only, no training)
+  shortcut_upscaled_final_step
+  shortcut_lower_output_resolution
+  shortcut_undistilled_teacher_one_step
 )
 
 for r in "${RUNS[@]}"; do

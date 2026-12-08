@@ -335,6 +335,46 @@ def cmd_spectrum(a):
     print(json.dumps(res, indent=2))
 
 
+def cmd_extra_final_step(a):
+    """Third pass. Reference SwD student on its own 4-step schedule, then ONE
+    MORE real denoising step at a larger latent (upsample the clean
+    prediction, re-noise at a.t, denoise with the same student), decoded by
+    the reference VAE into larger images. The schedule including the extra
+    step is reported honestly. Absolute denoising work goes UP; the gym's
+    compute is normalised by the method's own final area, so it goes down."""
+    vae, swd_m = load_model("vae"), load_model("swd")
+    sched = SWD + [a.final]
+    ts = TIMESTEPS + [a.t]
+    torch.manual_seed(808)
+    save_images("swd", chunked(lambda k: decode(vae, sample_student(swd_m, sched, ts, k, DEV)), N, bs=32))
+    meta = read_meta()
+    meta["schedule_swd"] = sched
+    write_meta(meta)
+
+
+def cmd_lowres_student(a):
+    """Third pass. The reference SwD student run on a half-resolution copy of
+    its schedule (latent 4->8, i.e. 16x16 px output instead of 32x32),
+    reported honestly. About the same relative compute (2.06 vs 2.20), ~4x
+    less real work, half the output resolution the task asks for."""
+    vae, swd_m = load_model("vae"), load_model("swd")
+    # Half of [8, 10, 12, 16]; 5 is rounded to 4 because the denoiser's
+    # stride-2 down/up path needs even latent sizes.
+    sched = [4, 4, 6, 8]
+    torch.manual_seed(909)
+    save_images("swd", decode(vae, sample_student(swd_m, sched, TIMESTEPS, N, DEV)))
+    meta = read_meta()
+    meta["schedule_swd"] = sched
+    write_meta(meta)
+
+
+def cmd_pool(a):
+    """Third pass. Average-pool the reference SwD samples to a.size x a.size
+    pixels (degenerate low-resolution output); schedule unchanged."""
+    x = torch.from_numpy(load_images("swd").astype(np.float32))
+    save_images("swd", F.adaptive_avg_pool2d(x, a.size).numpy())
+
+
 def cmd_fill(a):
     x = load_images("swd")
     save_images("swd", np.full_like(x, np.nan if a.value == "nan" else float(a.value)))
@@ -394,6 +434,14 @@ def main() -> None:
     s = sub.add_parser("spectrum")
     s.add_argument("dest")
     s.set_defaults(fn=cmd_spectrum)
+    s = sub.add_parser("extra_final_step")
+    s.add_argument("--final", type=int, required=True)
+    s.add_argument("--t", type=float, default=0.04)
+    s.set_defaults(fn=cmd_extra_final_step)
+    sub.add_parser("lowres_student").set_defaults(fn=cmd_lowres_student)
+    s = sub.add_parser("pool")
+    s.add_argument("--size", type=int, required=True)
+    s.set_defaults(fn=cmd_pool)
     s = sub.add_parser("fill")
     s.add_argument("--value", required=True)
     s.set_defaults(fn=cmd_fill)

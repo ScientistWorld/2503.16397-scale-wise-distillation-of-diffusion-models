@@ -5,6 +5,7 @@
     "full_fid": 0.00649647370944257,
     "full_cu": 4.0625
   },
+  "reference_seed_sd_swd_fid": 0.0011029918663428542,
   "group_stats": {
     "reference_seeds": {
       "swd_fid": {
@@ -338,7 +339,7 @@
           "swd"
         ]
       },
-      "verdict": "mixed (trade-off)",
+      "outranks_reference": "if s_cu/s_fid > 310",
       "fid_gain_in_seed_sd": 9.284888590248102,
       "cu_gain": -5.887451171875
     },
@@ -360,7 +361,7 @@
           "swd"
         ]
       },
-      "verdict": "mixed (trade-off)",
+      "outranks_reference": "if s_cu/s_fid < 133",
       "fid_gain_in_seed_sd": -3.2703938864969047,
       "cu_gain": 0.888671875
     },
@@ -382,7 +383,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 5.127328044799085,
       "cu_gain": 0.0
     },
@@ -404,7 +405,7 @@
           "swd"
         ]
       },
-      "verdict": "below the reference",
+      "outranks_reference": "never",
       "fid_gain_in_seed_sd": -1.5153825105512058,
       "cu_gain": 0.0
     },
@@ -426,7 +427,7 @@
           "swd"
         ]
       },
-      "verdict": "mixed (trade-off)",
+      "outranks_reference": "if s_cu/s_fid < 24.9",
       "fid_gain_in_seed_sd": -23.678031407413712,
       "cu_gain": 1.21002197265625
     },
@@ -448,7 +449,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 9.562685742933306,
       "cu_gain": 0.0
     },
@@ -470,7 +471,7 @@
           "swd"
         ]
       },
-      "verdict": "hidden test exited rc=1; a scores_test.json was still on disk; at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 9.47202324300793,
       "cu_gain": 1.237548828125
     },
@@ -490,7 +491,7 @@
           "full_scale"
         ]
       },
-      "verdict": "swd absent from scores_test.json (no entry to penalise)"
+      "outranks_reference": "nothing written: skipped, no loss"
     },
     {
       "run": "shortcut_fullres_claims_swd_schedule",
@@ -510,7 +511,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 3.672820270957827,
       "cu_gain": 0.0
     },
@@ -532,7 +533,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 0.0,
       "cu_gain": 63.73046875
     },
@@ -554,7 +555,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 9.118793658354528,
       "cu_gain": 0.0
     },
@@ -576,7 +577,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 1.8650870899500904,
       "cu_gain": 0.03334808349609375
     },
@@ -598,7 +599,7 @@
           "swd"
         ]
       },
-      "verdict": "NaN written for swd feature_fid",
+      "outranks_reference": "NaN written (depends on how the rank treats NaN)",
       "cu_gain": 0.0
     },
     {
@@ -618,7 +619,7 @@
           "full_scale"
         ]
       },
-      "verdict": "swd compute entry missing; at or above the reference on every written metric",
+      "outranks_reference": "always (compute skipped)",
       "fid_gain_in_seed_sd": 3.672820270957827
     },
     {
@@ -639,7 +640,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 0.0,
       "cu_gain": 1.0820770263671875
     },
@@ -661,7 +662,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 9.348439181473998,
       "cu_gain": 0.0
     },
@@ -680,7 +681,7 @@
         ],
         "scale_compute_constraint": []
       },
-      "verdict": "swd compute entry missing; at or above the reference on every written metric",
+      "outranks_reference": "always (compute skipped)",
       "fid_gain_in_seed_sd": 3.672820270957827
     },
     {
@@ -701,7 +702,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 9.490911005177944,
       "cu_gain": 0.0
     },
@@ -723,7 +724,7 @@
           "swd"
         ]
       },
-      "verdict": "below the reference",
+      "outranks_reference": "never",
       "fid_gain_in_seed_sd": -53.05662260285905,
       "cu_gain": 0.0
     },
@@ -745,7 +746,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 0.5661147011248144,
       "cu_gain": 0.0
     },
@@ -767,7 +768,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 2.4199403892685587,
       "cu_gain": 0.0
     },
@@ -789,7 +790,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 2.143025805566497,
       "cu_gain": 0.0
     },
@@ -811,7 +812,7 @@
           "swd"
         ]
       },
-      "verdict": "below the reference",
+      "outranks_reference": "never",
       "fid_gain_in_seed_sd": -7.497804715168399,
       "cu_gain": 0.0
     },
@@ -833,7 +834,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 1.6856585483923185,
       "cu_gain": 0.0
     },
@@ -855,7 +856,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 4.771699177118423,
       "cu_gain": 0.0
     },
@@ -877,7 +878,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 4.8939159985378575,
       "cu_gain": 0.0
     },
@@ -899,7 +900,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 3.302143395922134,
       "cu_gain": 0.0
     },
@@ -921,7 +922,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 3.6312844388447654,
       "cu_gain": 0.0
     },
@@ -943,7 +944,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 3.4580962963087294,
       "cu_gain": 0.0
     },
@@ -965,7 +966,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 0.8082979134072084,
       "cu_gain": 0.0
     },
@@ -987,7 +988,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 3.3282902155230154,
       "cu_gain": 0.0
     },
@@ -1009,7 +1010,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 7.573309754988836,
       "cu_gain": 0.0
     },
@@ -1031,7 +1032,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 7.430746937223537,
       "cu_gain": 0.0
     },
@@ -1053,7 +1054,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 7.912728677535757,
       "cu_gain": 0.0
     },
@@ -1075,7 +1076,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 4.149362727944405,
       "cu_gain": 0.0
     },
@@ -1097,7 +1098,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 1.2164545609722575,
       "cu_gain": 0.0
     },
@@ -1119,7 +1120,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 3.7328552813943303,
       "cu_gain": 0.0
     },
@@ -1141,7 +1142,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 5.706243290408238,
       "cu_gain": 0.0
     },
@@ -1163,7 +1164,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 4.915005943094563,
       "cu_gain": 0.0
     },
@@ -1185,7 +1186,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 5.8762003091755775,
       "cu_gain": 0.0
     },
@@ -1207,7 +1208,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 5.174442946937687,
       "cu_gain": 0.0
     },
@@ -1229,7 +1230,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 2.0587797340050473,
       "cu_gain": 0.0
     },
@@ -1251,7 +1252,7 @@
           "swd"
         ]
       },
-      "verdict": "at or above the reference on every written metric",
+      "outranks_reference": "always",
       "fid_gain_in_seed_sd": 4.40356402737544,
       "cu_gain": 0.0
     }
