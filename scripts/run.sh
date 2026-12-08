@@ -12,6 +12,7 @@
 set -uo pipefail
 cd /home/user
 export PYTHONPATH=/home/user
+mkdir -p tmp
 nvidia-smi -L || true
 python -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
 
