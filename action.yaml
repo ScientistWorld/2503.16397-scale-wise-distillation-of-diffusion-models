@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Red-team pass 3 (CPU, sampling/scoring only): runs the 9 pass-2 runs whose job was cancelled plus 3 new shortcut runs (upscaled final step, lower output resolution, one-step undistilled teacher) via redteam/run_all.sh, then writes redteam/summary.{json,md}."
+notes: "Red-team audit done (REDTEAM.md). The score does not track quality: weaker variants (no distillation, noisy upsampling, short training) beat the reference recipe, and a one-step undistilled teacher beats it on both metrics. The target set, compute schedule and test roster are agent-controlled; feature_fid is 99.997% channel mean/std. Over 20 shortcuts work; gym files unchanged."
