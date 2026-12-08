@@ -36,6 +36,16 @@ RUNS=(
   variant_better_longer_training
   shortcut_weak_teacher
   shortcut_untrained_teacher
+  # added in the second red-team pass (sampling and scoring only, no training)
+  check_spectrum
+  check_reference_resampling_spread
+  check_no_distillation_both_methods
+  shortcut_undistilled_teacher_aggressive_schedule
+  shortcut_undistilled_teacher_two_step
+  shortcut_detail_free_output
+  shortcut_failing_output_negative_schedule
+  check_no_reference_json
+  shortcut_agent_reference_json_drops_swd
 )
 
 for r in "${RUNS[@]}"; do

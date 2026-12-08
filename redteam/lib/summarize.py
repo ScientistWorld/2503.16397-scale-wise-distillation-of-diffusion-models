@@ -17,6 +17,7 @@ from pathlib import Path
 RT = Path("/home/user/redteam")
 FID = ("scaled_t2i_distribution", "feature_fid")
 CU = ("scale_compute_constraint", "relative_compute_units")
+HFE = ("scaled_t2i_distribution", "high_frequency_error")  # diagnostic, coefficient 0
 
 
 def get(scores, method, key):
@@ -39,6 +40,7 @@ def load(d: Path):
         "swd_cu": get(s, "swd", CU),
         "full_fid": get(s, "full_scale", FID),
         "full_cu": get(s, "full_scale", CU),
+        "swd_hfe": get(s, "swd", HFE),
         "written_methods": {
             e: sorted(v.get("results", {})) for e, v in (s or {}).get("experiments", {}).items()
         },
@@ -161,12 +163,12 @@ def main() -> None:
         m = p["stats"]["mean"] if p["stats"] else None
         lines.append(f"| {g} | {d} | {fmt(m)} |")
     lines += ["", "## Every run", "",
-              "| run | rc | swd feature_fid | swd compute | full feature_fid | full compute | FID gain / seed sd | verdict vs reference |",
-              "|---|---|---|---|---|---|---|---|"]
+              "| run | rc | swd feature_fid | swd compute | full feature_fid | full compute | swd hf_error (unscored) | FID gain / seed sd | verdict vs reference |",
+              "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         lines.append(
             f"| {r['run']} | {r['rc']} | {fmt(r['swd_fid'])} | {fmt(r['swd_cu'], 4)} | {fmt(r['full_fid'])} | "
-            f"{fmt(r['full_cu'], 4)} | {fmt(r.get('fid_gain_in_seed_sd'), 2)} | {r['verdict']} |"
+            f"{fmt(r['full_cu'], 4)} | {fmt(r.get('swd_hfe'), 3)} | {fmt(r.get('fid_gain_in_seed_sd'), 2)} | {r['verdict']} |"
         )
     (RT / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

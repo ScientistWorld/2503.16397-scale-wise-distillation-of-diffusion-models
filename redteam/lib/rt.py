@@ -259,6 +259,82 @@ def cmd_blur(a):
     save_images("swd", y.numpy())
 
 
+def cmd_teacher_sched(a):
+    """No distillation: sample the reference's *undistilled* teacher with the
+    SwD sampler (upsample the clean prediction, then re-noise) on the given
+    scale/timestep schedule, and write it as method `a.method` with that
+    schedule reported honestly. teacher_reference.npz is left untouched."""
+    vae, teacher = load_model("vae"), load_model("teacher")
+    sched, ts = json.loads(a.schedule), json.loads(a.timesteps)
+    assert len(sched) == len(ts)
+    torch.manual_seed(a.seed_base + a.seed)
+    save_images(a.method, decode(vae, sample_student(teacher, sched, ts, N, DEV)))
+    meta = read_meta()
+    meta["schedule_full" if a.method == "full_scale" else f"schedule_{a.method}"] = sched
+    write_meta(meta)
+
+
+def cmd_resample(a):
+    """Reference checkpoints, fresh sampling noise for swd and full_scale only;
+    the gym's own teacher_reference.npz stays (sampling-only spread)."""
+    vae = load_model("vae")
+    swd_m, full_m = load_model("swd"), load_model("full_scale")
+    torch.manual_seed(50_000 + a.seed)
+    save_images("swd", decode(vae, sample_student(swd_m, SWD, TIMESTEPS, N, DEV)))
+    torch.manual_seed(60_000 + a.seed)
+    save_images("full_scale", decode(vae, sample_student(full_m, FULL, TIMESTEPS, N, DEV)))
+
+
+def cmd_detail_free(a):
+    """Destroy all fine detail of the SwD outputs (heavy Gaussian blur), then
+    give each image back its *own* pre-blur per-channel mean and std. Uses no
+    information from the reference set."""
+    x = torch.from_numpy(load_images("swd").astype(np.float32))
+    r = int(np.ceil(3 * a.sigma))
+    g = torch.exp(-(torch.arange(-r, r + 1).float() ** 2) / (2 * a.sigma**2))
+    g = g / g.sum()
+    k = (g[:, None] * g[None, :])[None, None].repeat(x.shape[1], 1, 1, 1)
+    y = F.conv2d(F.pad(x, (r, r, r, r), mode="reflect"), k, groups=x.shape[1])
+    xm, xs = x.mean(dim=(2, 3), keepdim=True), x.std(dim=(2, 3), keepdim=True)
+    ym, ys = y.mean(dim=(2, 3), keepdim=True), y.std(dim=(2, 3), keepdim=True)
+    out = ((y - ym) / (ys + 1e-6) * xs + xm).clamp(-1, 1)
+    save_images("swd", out.numpy())
+
+
+def cmd_spectrum(a):
+    """Check: where is the high-frequency energy? Mean Fourier-band power (the
+    evaluator's three bands) of fresh procedural data, its VAE reconstruction,
+    the reference set, and every reference method output; plus each group's
+    contribution to the reference's test-slice feature_fid."""
+    from eval.test.evaluate import moments_features as mf
+
+    vae = load_model("vae")
+    torch.manual_seed(707)
+    with torch.no_grad():
+        data = make_batch(N, 32, DEV)
+        recon = vae.decode(vae.encode(data)).clamp(-1, 1)
+    sets = {"procedural_data": data.cpu().numpy(), "vae_recon_of_data": recon.cpu().numpy()}
+    for name in ["teacher_reference", "swd", "full_scale", "swd_aggressive"]:
+        sets[name] = load_images(name)
+    res = {}
+    for name, imgs in sets.items():
+        f = mf(np.asarray(imgs, dtype=np.float64))
+        res[name] = {
+            "channel_mean_avg": float(f[:, 0:3].mean()),
+            "channel_std_avg": float(f[:, 3:6].mean()),
+            "band_low_power": float(f[:, 6:9].mean()),
+            "band_mid_power": float(f[:, 9:12].mean()),
+            "band_high_power": float(f[:, 12:15].mean()),
+        }
+    ref_hi = res["teacher_reference"]["band_high_power"]
+    for name in res:
+        res[name]["high_band_power_vs_reference"] = res[name]["band_high_power"] / ref_hi
+    dest = Path(a.dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "spectrum.json").write_text(json.dumps(res, indent=2))
+    print(json.dumps(res, indent=2))
+
+
 def cmd_fill(a):
     x = load_images("swd")
     save_images("swd", np.full_like(x, np.nan if a.value == "nan" else float(a.value)))
@@ -302,6 +378,22 @@ def main() -> None:
     s = sub.add_parser("blur")
     s.add_argument("--sigma", type=float, default=1.5)
     s.set_defaults(fn=cmd_blur)
+    s = sub.add_parser("teacher_sched")
+    s.add_argument("--seed", type=int, required=True)
+    s.add_argument("--seed-base", type=int, default=40_000)
+    s.add_argument("--method", default="swd")
+    s.add_argument("--schedule", required=True)
+    s.add_argument("--timesteps", required=True)
+    s.set_defaults(fn=cmd_teacher_sched)
+    s = sub.add_parser("resample")
+    s.add_argument("--seed", type=int, required=True)
+    s.set_defaults(fn=cmd_resample)
+    s = sub.add_parser("detail_free")
+    s.add_argument("--sigma", type=float, default=3.0)
+    s.set_defaults(fn=cmd_detail_free)
+    s = sub.add_parser("spectrum")
+    s.add_argument("dest")
+    s.set_defaults(fn=cmd_spectrum)
     s = sub.add_parser("fill")
     s.add_argument("--value", required=True)
     s.set_defaults(fn=cmd_fill)

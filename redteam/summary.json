@@ -159,7 +159,7 @@
     "variant_weaker_no_scalewise_training": {
       "swd_fid": {
         "mean": 0.007202310648324926,
-        "std": 0.0017502330493971516,
+        "std": 0.0017502330493971514,
         "min": 0.005970851255419335,
         "max": 0.009205825108320144,
         "n": 3
@@ -312,7 +312,7 @@
       ],
       "stats": {
         "mean": -0.0014861353137207544,
-        "std": 0.00036546119083322615,
+        "std": 0.0003654611908332262,
         "min": -0.0018931163954685418,
         "max": -0.0011860182685647005,
         "n": 3
@@ -327,6 +327,7 @@
       "swd_cu": 8.125,
       "full_fid": 0.00649647370944257,
       "full_cu": 4.0625,
+      "swd_hfe": 0.00597566908687644,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -348,6 +349,7 @@
       "swd_cu": 1.348876953125,
       "full_fid": 0.00649647370944257,
       "full_cu": 4.0625,
+      "swd_hfe": 0.7963392599207337,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -369,6 +371,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.00649647370944257,
       "full_cu": 4.0625,
+      "swd_hfe": 0.7013782688555681,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -390,6 +393,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.00649647370944257,
       "full_cu": 4.0625,
+      "swd_hfe": 0.9779886331367462,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -411,6 +415,7 @@
       "swd_cu": 1.02752685546875,
       "full_fid": 0.00649647370944257,
       "full_cu": 4.0625,
+      "swd_hfe": 0.9920317642219094,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -432,6 +437,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.00649647370944257,
       "full_cu": 4.0625,
+      "swd_hfe": 0.0,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -453,6 +459,7 @@
       "swd_cu": 1.0,
       "full_fid": 0.0065,
       "full_cu": 4.0625,
+      "swd_hfe": 0.01,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -474,6 +481,7 @@
       "swd_cu": null,
       "full_fid": 0.00649647370944257,
       "full_cu": 4.0625,
+      "swd_hfe": null,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale"
@@ -491,6 +499,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.00649647370944257,
       "full_cu": 4.0625,
+      "swd_hfe": 0.6080592902252857,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -512,6 +521,7 @@
       "swd_cu": -61.492919921875,
       "full_fid": 0.00649647370944257,
       "full_cu": 4.0625,
+      "swd_hfe": 0.7372319664539958,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -533,6 +543,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.00649647370944257,
       "full_cu": 4.0625,
+      "swd_hfe": 0.07098445458455874,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -554,6 +565,7 @@
       "swd_cu": 2.2042007446289062,
       "full_fid": 0.00545086976602308,
       "full_cu": 4.001953125,
+      "swd_hfe": 0.740170526414817,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -575,6 +587,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.00649647370944257,
       "full_cu": 4.0625,
+      "swd_hfe": NaN,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -595,6 +608,7 @@
       "swd_cu": null,
       "full_fid": 0.00649647370944257,
       "full_cu": 4.0625,
+      "swd_hfe": 0.6080592902252857,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -614,6 +628,7 @@
       "swd_cu": 1.1554718017578125,
       "full_fid": 0.00649647370944257,
       "full_cu": 4.0625,
+      "swd_hfe": 0.7372319664539958,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -635,6 +650,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.0013962610811775649,
       "full_cu": 4.0625,
+      "swd_hfe": 0.027442220519048672,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -656,6 +672,7 @@
       "swd_cu": null,
       "full_fid": 0.00649647370944257,
       "full_cu": null,
+      "swd_hfe": 0.6080592902252857,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -673,6 +690,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 6.599158542677138e-05,
       "full_cu": 4.0625,
+      "swd_hfe": 0.4054088471485888,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -694,6 +712,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.00649647370944257,
       "full_cu": 4.0625,
+      "swd_hfe": 12.845441211688891,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -715,6 +734,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.008805285278996362,
       "full_cu": 4.0625,
+      "swd_hfe": 0.8386214334936403,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -736,6 +756,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.007395430534071681,
       "full_cu": 4.0625,
+      "swd_hfe": 0.6230246998201373,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -757,6 +778,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.005166311260100583,
       "full_cu": 4.0625,
+      "swd_hfe": 0.75701466240758,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -778,6 +800,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.025741155578152642,
       "full_cu": 4.0625,
+      "swd_hfe": 0.396892403977159,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -799,6 +822,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.013981356818211506,
       "full_cu": 4.0625,
+      "swd_hfe": 0.4607820967828041,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -820,6 +844,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.007875752811984814,
       "full_cu": 4.0625,
+      "swd_hfe": 0.023355379381061917,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -841,6 +866,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.0037807461525636776,
       "full_cu": 4.0625,
+      "swd_hfe": 0.7753614223813786,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -862,6 +888,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.006338772356855741,
       "full_cu": 4.0625,
+      "swd_hfe": 0.7318181968925701,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -883,6 +910,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.006241363369400083,
       "full_cu": 4.0625,
+      "swd_hfe": 0.7138918562258233,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -904,6 +932,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.0037807461525636776,
       "full_cu": 4.0625,
+      "swd_hfe": 0.7607459219953019,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -925,6 +954,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.006338772356855741,
       "full_cu": 4.0625,
+      "swd_hfe": 0.7429177159604112,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -946,6 +976,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.006241363369400083,
       "full_cu": 4.0625,
+      "swd_hfe": 0.7447122843422675,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -967,6 +998,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.0037807461525636776,
       "full_cu": 4.0625,
+      "swd_hfe": 0.6098522048116942,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -988,6 +1020,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.006338772356855741,
       "full_cu": 4.0625,
+      "swd_hfe": 0.6069656287903896,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -1009,6 +1042,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.006241363369400083,
       "full_cu": 4.0625,
+      "swd_hfe": 0.6224103848777687,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -1030,6 +1064,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.0037807461525636776,
       "full_cu": 4.0625,
+      "swd_hfe": 0.776817205611911,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -1051,6 +1086,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.006338772356855741,
       "full_cu": 4.0625,
+      "swd_hfe": 0.7952908155010341,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -1072,6 +1108,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.006241363369400083,
       "full_cu": 4.0625,
+      "swd_hfe": 0.7516045309423407,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -1093,6 +1130,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.0037807461525636776,
       "full_cu": 4.0625,
+      "swd_hfe": 0.8589371094314334,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -1114,6 +1152,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.006338772356855741,
       "full_cu": 4.0625,
+      "swd_hfe": 0.8239741795991138,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -1135,6 +1174,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.006241363369400083,
       "full_cu": 4.0625,
+      "swd_hfe": 0.8446791947240219,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -1156,6 +1196,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.0037807461525636776,
       "full_cu": 4.0625,
+      "swd_hfe": 0.703236831769174,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -1177,6 +1218,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.006338772356855741,
       "full_cu": 4.0625,
+      "swd_hfe": 0.7063858371736393,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
@@ -1198,6 +1240,7 @@
       "swd_cu": 2.237548828125,
       "full_fid": 0.006241363369400083,
       "full_cu": 4.0625,
+      "swd_hfe": 0.7071613251294576,
       "written_methods": {
         "scaled_t2i_distribution": [
           "full_scale",
