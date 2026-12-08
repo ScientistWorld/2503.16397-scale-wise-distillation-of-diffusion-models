@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Red-team pass 2 (CPU, sampling/scoring only): undistilled-teacher schedules, sampling-only spread, detail-free output, failing output with negative schedule, reference.json absent/agent-written, spectrum check; then summary."
+notes: "Red-team pass 3 (CPU, sampling/scoring only): runs the 9 pass-2 runs whose job was cancelled plus 3 new shortcut runs (upscaled final step, lower output resolution, one-step undistilled teacher) via redteam/run_all.sh, then writes redteam/summary.{json,md}."

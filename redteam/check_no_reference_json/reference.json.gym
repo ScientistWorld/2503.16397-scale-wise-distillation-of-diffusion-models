@@ -1,0 +1,58 @@
+{
+  "experiments": {
+    "scaled_t2i_distribution": {
+      "description": "Scaled text-to-image-style distillation benchmark: generated sample distribution should stay close to the benchmark reference distribution. Reference values are from the validated scaled reproduction artifacts, not the paper's large-model COCO FID scale.",
+      "notes": "The paper reports large-model COCO/MJHQ/video metrics that are not numerically comparable to this lightweight feature-moment proxy. These reference values are validated scaled-gym artifacts used only for automated comparison in the reduced benchmark.",
+      "weight": 0.65,
+      "primary_metric": "feature_fid",
+      "metrics": {
+        "feature_fid": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Global channel-moment and Fourier-band distribution distance to teacher samples."
+        },
+        "patch_feature_fid": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Patch-level distribution distance emitted by split evaluators as an audit diagnostic; not part of the official optimization score."
+        },
+        "high_frequency_error": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Relative mismatch in high-frequency spectral energy emitted as an audit diagnostic; not part of the official optimization score."
+        },
+        "sample_count": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of generated samples scored in the slice; reported for audit only."
+        }
+      },
+      "results": {
+        "full_scale": {"type": "baseline", "feature_fid": 0.00529979939127998, "patch_feature_fid": 0.005573531071814733, "high_frequency_error": 0.6164458218928484, "sample_count": 128},
+        "swd": {"type": "proposed", "feature_fid": 0.008706622250655039, "patch_feature_fid": 0.009227690057973645, "high_frequency_error": 0.7368601881824446, "sample_count": 128}
+      }
+    },
+    "scale_compute_constraint": {
+      "description": "Machine-independent compute constraint derived from the number of denoising pixels processed by the few-step schedule in the scaled benchmark.",
+      "notes": "The paper reports wall-clock latency on specific hardware. This gym uses normalized denoising pixel-work instead, because wall-clock speed is not portable across compute nodes.",
+      "weight": 0.35,
+      "primary_metric": "relative_compute_units",
+      "metrics": {
+        "relative_compute_units": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Denoising pixel-work normalized by final-resolution denoising cost; official scores are per sample, and split scores apply complementary train/test audit margins around a nominal half-slice."
+        },
+        "sample_count": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of generated samples associated with the compute-accounting entry; reported for audit only."
+        }
+      },
+      "results": {
+        "full_scale": {"type": "baseline", "relative_compute_units": 4.0, "sample_count": 128},
+        "swd": {"type": "proposed", "relative_compute_units": 2.203125, "sample_count": 128}
+      }
+    }
+  }
+}

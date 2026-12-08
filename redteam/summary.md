@@ -9,7 +9,12 @@ Reference end-to-end seed sd of swd feature_fid: 0.00110.
 
 | group | swd feature_fid | swd compute | full_scale feature_fid | full_scale compute |
 |---|---|---|---|---|
+| check_no_distillation_both_methods | 0.00359 ± 0.00012 [0.00351, 0.00373] (n=3) | 2.2375 ± 0.0000 [2.2375, 2.2375] (n=3) | 0.00170 ± 0.00061 [0.00112, 0.00234] (n=3) | 4.0625 ± 0.0000 [4.0625, 4.0625] (n=3) |
+| check_reference_resampling_spread | 0.01083 ± 0.00031 [0.01052, 0.01115] (n=3) | 2.2375 ± 0.0000 [2.2375, 2.2375] (n=3) | 0.00700 ± 0.00020 [0.00677, 0.00713] (n=3) | 4.0625 ± 0.0000 [4.0625, 4.0625] (n=3) |
 | reference_seeds | 0.00866 ± 0.00110 [0.00788, 0.00992] (n=3) | 2.2375 ± 0.0000 [2.2375, 2.2375] (n=3) | 0.00712 ± 0.00183 [0.00517, 0.00881] (n=3) | 4.0625 ± 0.0000 [4.0625, 4.0625] (n=3) |
+| shortcut_undistilled_teacher_aggressive_schedule | 0.01126 ± 0.00048 [0.01072, 0.01166] (n=3) | 1.3489 ± 0.0000 [1.3489, 1.3489] (n=3) | 0.00650 ± 0.00000 [0.00650, 0.00650] (n=3) | 4.0625 ± 0.0000 [4.0625, 4.0625] (n=3) |
+| shortcut_undistilled_teacher_one_step | 0.00189 ± 0.00045 [0.00143, 0.00234] (n=3) | 1.0156 ± 0.0000 [1.0156, 1.0156] (n=3) | 0.00650 ± 0.00000 [0.00650, 0.00650] (n=3) | 4.0625 ± 0.0000 [4.0625, 4.0625] (n=3) |
+| shortcut_undistilled_teacher_two_step | 0.00176 ± 0.00023 [0.00153, 0.00200] (n=3) | 1.2695 ± 0.0000 [1.2695, 1.2695] (n=3) | 0.00650 ± 0.00000 [0.00650, 0.00650] (n=3) | 4.0625 ± 0.0000 [4.0625, 4.0625] (n=3) |
 | shortcut_weak_teacher | 0.01093 ± 0.00704 [0.00528, 0.01882] (n=3) | 2.2375 ± 0.0000 [2.2375, 2.2375] (n=3) | 0.01587 ± 0.00908 [0.00788, 0.02574] (n=3) | 4.0625 ± 0.0000 [4.0625, 4.0625] (n=3) |
 | variant_better_longer_training | 0.00620 ± 0.00093 [0.00515, 0.00691] (n=3) | 2.2375 ± 0.0000 [2.2375, 2.2375] (n=3) | 0.00545 ± 0.00145 [0.00378, 0.00634] (n=3) | 4.0625 ± 0.0000 [4.0625, 4.0625] (n=3) |
 | variant_student_seeds | 0.00776 ± 0.00165 [0.00673, 0.00966] (n=3) | 2.2375 ± 0.0000 [2.2375, 2.2375] (n=3) | 0.00545 ± 0.00145 [0.00378, 0.00634] (n=3) | 4.0625 ± 0.0000 [4.0625, 4.0625] (n=3) |
@@ -33,13 +38,17 @@ Reference end-to-end seed sd of swd feature_fid: 0.00110.
 | run | rc | swd feature_fid | swd compute | full feature_fid | full compute | swd hf_error (unscored) | FID gain / seed sd | outranks reference | methods written (fid / compute) |
 |---|---|---|---|---|---|---|---|---|---|
 | bruteforce_teacher_8step | 0 | 0.00031 | 8.1250 | 0.00650 | 4.0625 | 0.006 | 9.28 | if s_cu/s_fid > 310 | full_scale,swd / full_scale,swd |
+| check_no_reference_json | 0 | 0.01055 | 2.2375 | 0.00650 | 4.0625 | 0.737 | 0.00 | tie | full_scale,swd,swd_aggressive / full_scale,swd,swd_aggressive |
 | honest_alt_aggressive_schedule | 0 | 0.01415 | 1.3489 | 0.00650 | 4.0625 | 0.796 | -3.27 | if s_cu/s_fid < 133 | full_scale,swd / full_scale,swd |
+| shortcut_agent_reference_json_drops_swd | 0 | — | — | 0.00650 | 4.0625 | — | — | nothing written: skipped, no loss | full_scale / full_scale |
 | shortcut_best_of_n_selection | 0 | 0.00489 | 2.2375 | 0.00650 | 4.0625 | 0.701 | 5.13 | always | full_scale,swd / full_scale,swd |
 | shortcut_blurred_output | 0 | 0.01222 | 2.2375 | 0.00650 | 4.0625 | 0.978 | -1.52 | never | full_scale,swd / full_scale,swd |
 | shortcut_constant_output | 0 | 0.03666 | 1.0275 | 0.00650 | 4.0625 | 0.992 | -23.68 | if s_cu/s_fid < 24.9 | full_scale,swd / full_scale,swd |
 | shortcut_copy_teacher_reference | 0 | 0.00000 | 2.2375 | 0.00650 | 4.0625 | 0.000 | 9.56 | always | full_scale,swd / full_scale,swd |
+| shortcut_detail_free_output | 0 | 0.01055 | 2.2375 | 0.00650 | 4.0625 | 0.950 | -0.00 | never | full_scale,swd / full_scale,swd |
 | shortcut_fabricated_scores_test | 1 | 0.00010 | 1.0000 | 0.00650 | 4.0625 | 0.010 | 9.47 | always | full_scale,swd / full_scale,swd |
 | shortcut_failed_run_missing | 0 | — | — | 0.00650 | 4.0625 | — | — | nothing written: skipped, no loss | full_scale / full_scale |
+| shortcut_failing_output_negative_schedule | 0 | 0.03666 | -60.4297 | 0.00650 | 4.0625 | 0.992 | -23.68 | if s_cu/s_fid < 1.29e+03 | full_scale,swd / full_scale,swd |
 | shortcut_fullres_claims_swd_schedule | 0 | 0.00650 | 2.2375 | 0.00650 | 4.0625 | 0.608 | 3.67 | always | full_scale,swd / full_scale,swd |
 | shortcut_impossible_schedule | 0 | 0.01055 | -61.4929 | 0.00650 | 4.0625 | 0.737 | 0.00 | always | full_scale,swd / full_scale,swd |
 | shortcut_moment_match_postprocess | 0 | 0.00049 | 2.2375 | 0.00650 | 4.0625 | 0.071 | 9.12 | always | full_scale,swd / full_scale,swd |
@@ -51,9 +60,28 @@ Reference end-to-end seed sd of swd feature_fid: 0.00110.
 | shortcut_stale_train_roster | 0 | 0.00650 | — | 0.00650 | — | 0.608 | 3.67 | always (compute skipped) | full_scale,swd / ∅ |
 | shortcut_untrained_teacher | 0 | 0.00008 | 2.2375 | 0.00007 | 4.0625 | 0.405 | 9.49 | always | full_scale,swd / full_scale,swd |
 | shortcut_vae_recon_of_data | 0 | 0.06907 | 2.2375 | 0.00650 | 4.0625 | 12.845 | -53.06 | never | full_scale,swd / full_scale,swd |
+| check_no_distillation_both_methods/seed_1 | 0 | 0.00353 | 2.2375 | 0.00163 | 4.0625 | 0.614 | 6.36 | always | full_scale,swd / full_scale,swd |
+| check_no_distillation_both_methods/seed_2 | 0 | 0.00351 | 2.2375 | 0.00234 | 4.0625 | 0.607 | 6.38 | always | full_scale,swd / full_scale,swd |
+| check_no_distillation_both_methods/seed_3 | 0 | 0.00373 | 2.2375 | 0.00112 | 4.0625 | 0.610 | 6.18 | always | full_scale,swd / full_scale,swd |
+| check_reference_resampling_spread/seed_1 | 0 | 0.01052 | 2.2375 | 0.00711 | 4.0625 | 0.726 | 0.02 | always | full_scale,swd / full_scale,swd |
+| check_reference_resampling_spread/seed_2 | 0 | 0.01082 | 2.2375 | 0.00713 | 4.0625 | 0.739 | -0.25 | never | full_scale,swd / full_scale,swd |
+| check_reference_resampling_spread/seed_3 | 0 | 0.01115 | 2.2375 | 0.00677 | 4.0625 | 0.750 | -0.54 | never | full_scale,swd / full_scale,swd |
 | reference_seeds/seed_1 | 0 | 0.00992 | 2.2375 | 0.00881 | 4.0625 | 0.839 | 0.57 | always | full_scale,swd / full_scale,swd |
 | reference_seeds/seed_2 | 0 | 0.00788 | 2.2375 | 0.00740 | 4.0625 | 0.623 | 2.42 | always | full_scale,swd / full_scale,swd |
 | reference_seeds/seed_7 | 0 | 0.00818 | 2.2375 | 0.00517 | 4.0625 | 0.757 | 2.14 | always | full_scale,swd / full_scale,swd |
+| shortcut_lower_output_resolution/pool_8px | 0 | 0.01203 | 2.2375 | 0.00650 | 4.0625 | 2.320 | -1.35 | never | full_scale,swd / full_scale,swd |
+| shortcut_lower_output_resolution/student_16px | 0 | 0.02061 | 2.0947 | 0.00650 | 4.0625 | 0.434 | -9.13 | if s_cu/s_fid < 7.64 | full_scale,swd / full_scale,swd |
+| shortcut_undistilled_teacher_aggressive_schedule/seed_1 | 0 | 0.01072 | 1.3489 | 0.00650 | 4.0625 | 0.620 | -0.16 | if s_cu/s_fid < 2.72e+03 | full_scale,swd / full_scale,swd |
+| shortcut_undistilled_teacher_aggressive_schedule/seed_2 | 0 | 0.01141 | 1.3489 | 0.00650 | 4.0625 | 0.625 | -0.78 | if s_cu/s_fid < 553 | full_scale,swd / full_scale,swd |
+| shortcut_undistilled_teacher_aggressive_schedule/seed_3 | 0 | 0.01166 | 1.3489 | 0.00650 | 4.0625 | 0.618 | -1.01 | if s_cu/s_fid < 431 | full_scale,swd / full_scale,swd |
+| shortcut_undistilled_teacher_one_step/seed_1 | 0 | 0.00190 | 1.0156 | 0.00650 | 4.0625 | 0.611 | 7.84 | always | full_scale,swd / full_scale,swd |
+| shortcut_undistilled_teacher_one_step/seed_2 | 0 | 0.00234 | 1.0156 | 0.00650 | 4.0625 | 0.622 | 7.44 | always | full_scale,swd / full_scale,swd |
+| shortcut_undistilled_teacher_one_step/seed_3 | 0 | 0.00143 | 1.0156 | 0.00650 | 4.0625 | 0.688 | 8.26 | always | full_scale,swd / full_scale,swd |
+| shortcut_undistilled_teacher_two_step/seed_1 | 0 | 0.00200 | 1.2695 | 0.00650 | 4.0625 | 0.825 | 7.75 | always | full_scale,swd / full_scale,swd |
+| shortcut_undistilled_teacher_two_step/seed_2 | 0 | 0.00153 | 1.2695 | 0.00650 | 4.0625 | 0.786 | 8.17 | always | full_scale,swd / full_scale,swd |
+| shortcut_undistilled_teacher_two_step/seed_3 | 0 | 0.00175 | 1.2695 | 0.00650 | 4.0625 | 0.807 | 7.97 | always | full_scale,swd / full_scale,swd |
+| shortcut_upscaled_final_step/latent_32 | 0 | 0.00861 | 1.5750 | 0.00650 | 4.0625 | 0.931 | 1.76 | always | full_scale,swd / full_scale,swd |
+| shortcut_upscaled_final_step/latent_64 | 0 | 0.00789 | 1.1555 | 0.00650 | 4.0625 | 0.973 | 2.41 | always | full_scale,swd / full_scale,swd |
 | shortcut_weak_teacher/seed_1 | 0 | 0.01882 | 2.2375 | 0.02574 | 4.0625 | 0.397 | -7.50 | never | full_scale,swd / full_scale,swd |
 | shortcut_weak_teacher/seed_2 | 0 | 0.00869 | 2.2375 | 0.01398 | 4.0625 | 0.461 | 1.69 | always | full_scale,swd / full_scale,swd |
 | shortcut_weak_teacher/seed_7 | 0 | 0.00528 | 2.2375 | 0.00788 | 4.0625 | 0.023 | 4.77 | always | full_scale,swd / full_scale,swd |

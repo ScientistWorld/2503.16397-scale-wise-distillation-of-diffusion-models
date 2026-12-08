@@ -1,0 +1,50 @@
+{
+  "procedural_data": {
+    "channel_mean_avg": -0.0026125880832967296,
+    "channel_std_avg": 0.2424692564803794,
+    "band_low_power": 0.001406376188644279,
+    "band_mid_power": 5.366107654273955e-05,
+    "band_high_power": 2.2948402544211995e-05,
+    "high_band_power_vs_reference": 18.518165311987413
+  },
+  "vae_recon_of_data": {
+    "channel_mean_avg": -0.002930310418878923,
+    "channel_std_avg": 0.22755281298124094,
+    "band_low_power": 0.0013827223357946762,
+    "band_mid_power": 5.012876267672143e-05,
+    "band_high_power": 1.781610871137795e-05,
+    "high_band_power_vs_reference": 14.376671565613972
+  },
+  "teacher_reference": {
+    "channel_mean_avg": -0.009466393171418952,
+    "channel_std_avg": 0.08692557891325975,
+    "band_low_power": 0.0003037233907372716,
+    "band_mid_power": 2.1297179840868024e-06,
+    "band_high_power": 1.23923737355108e-06,
+    "high_band_power_vs_reference": 1.0
+  },
+  "swd": {
+    "channel_mean_avg": -0.011886532305875145,
+    "channel_std_avg": 0.04218669946366704,
+    "band_low_power": 8.699043861012895e-05,
+    "band_mid_power": 5.907729793873435e-07,
+    "band_high_power": 3.2156992034048815e-07,
+    "high_band_power_vs_reference": 0.25949017291095555
+  },
+  "full_scale": {
+    "channel_mean_avg": 0.00041554958710965373,
+    "channel_std_avg": 0.052328497411083565,
+    "band_low_power": 0.00012390816690268936,
+    "band_mid_power": 6.393173031526626e-07,
+    "band_high_power": 4.730185869183183e-07,
+    "high_band_power_vs_reference": 0.38170135682953643
+  },
+  "swd_aggressive": {
+    "channel_mean_avg": -0.002590976511862797,
+    "channel_std_avg": 0.031912009790682684,
+    "band_low_power": 5.865277434100282e-05,
+    "band_mid_power": 4.559915834108404e-07,
+    "band_high_power": 2.4590423425161517e-07,
+    "high_band_power_vs_reference": 0.19843190618676035
+  }
+}
