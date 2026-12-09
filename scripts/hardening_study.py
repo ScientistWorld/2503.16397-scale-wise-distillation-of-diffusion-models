@@ -251,19 +251,25 @@ class Study:
         self.cfg = swd.reference_config()
         log(f"canonical reference seed (median on train): {canonical} {scored}")
 
-    # "better_*" are candidate improvements (whether they are better is measured, not assumed);
-    # "weaker_*" are the paper's own ablations / rejected design choices; "alt_*" is the
-    # previous iteration's configuration (full fine-tuning instead of the paper's adapters).
+    # candidate_*: plausible improvements (whether they help is measured, not assumed).
+    # weaker_*: weaker by construction (a tenth of the training budget).
+    # ablation_*: the paper's ablations / rejected design choices (Table 1 strategy C,
+    #   same-scale training, MMD variants B and C) and the previous iteration's full
+    #   fine-tuning instead of the paper's adapters; their direction is measured.
     VARIANTS = {
-        "better_longer_training": {"steps_mult": 4.0},
-        "better_larger_batch": {"batch_mult": 4},
-        "better_multilevel_features": {"mmd_layers": "multi"},
+        "candidate_longer_training": {"steps_mult": 4.0},
+        "candidate_larger_batch": {"batch_mult": 4},
+        "candidate_multilevel_features": {"mmd_layers": "multi"},
         "weaker_short_training": {"steps_mult": 0.1},
-        "weaker_noisy_upsampling": {"transition": "noisy"},
-        "weaker_no_scalewise_training": {"pairing": "samescale"},
-        "weaker_mmd_clean_features": {"mmd_tmax": 0.0},
-        "weaker_mmd_batch_means": {"mmd_mode": "batch"},
-        "alt_full_finetune": {"lora_rank": 0},
+        "ablation_noisy_upsampling": {"transition": "noisy"},
+        "ablation_no_scalewise_training": {"pairing": "samescale"},
+        "ablation_mmd_clean_features": {"mmd_tmax": 0.0},
+        "ablation_mmd_batch_means": {"mmd_mode": "batch"},
+        "ablation_full_finetune": {"lora_rank": 0},
+    }
+    FAST_VARIANTS = {
+        "candidate_longer_training": {"steps_mult": 4.0},
+        "candidate_multilevel_features": {"mmd_layers": "multi"},
     }
 
     def variant_run(self, name: str, spec: dict, k: int, op: str) -> None:
@@ -284,8 +290,9 @@ class Study:
         for name, spec in self.VARIANTS.items():
             for k in SEEDS:
                 self.guarded(f"variant {name} s{k}", lambda n=name, s=spec, k=k: self.variant_run(n, s, k, "standard"))
-        for k in SEEDS:
-            self.guarded(f"fast variant s{k}", lambda k=k: self.variant_run("better_longer_training", {"steps_mult": 4.0}, k, "fast"))
+        for name, spec in self.FAST_VARIANTS.items():
+            for k in SEEDS:
+                self.guarded(f"fast variant {name} s{k}", lambda n=name, s=spec, k=k: self.variant_run(n, s, k, "fast"))
 
     def canonical(self) -> int:
         return int(self.cfg.get("seed", 0))
@@ -402,6 +409,18 @@ class Study:
             return torch.cat([((self.vae.decode(lat[i:i + 512].to(self.device)).clamp(-1, 1) + 1) * 127.5).round().to(torch.uint8).cpu()
                               for i in range(0, lat.shape[0], 512)])
 
+    def patch_levels(self, split: str, u8: torch.Tensor) -> list:
+        """Diagnostic: patch_swd per Laplacian level (finest first)."""
+        _, lib = self.mods[split]
+        sc = self.scorer(split)
+        imgs = lib.from_uint8(u8)
+        out = []
+        with torch.no_grad():
+            for li, level in enumerate(lib.laplacian_pyramid(imgs.to(sc.device))):
+                d = sc._normalize(lib._descriptors(level, sc.metric_seed + li), li)
+                out.append(round(100.0 * lib._sliced_w1(d, sc.ref_levels[li], sc.metric_seed + 100 + li), 3))
+        return out
+
     def stage_noise(self) -> dict:
         """Evaluation noise, noise floor, and a metric-validity ladder: image sets
         of known relative quality scored by every metric on both slices."""
@@ -444,6 +463,17 @@ class Study:
                 "worst_value": sc.worst,
             }
             result["validity_ladder"][split] = {name: sc.quality_of_images(u8) for name, u8 in ladder.items()}
+            levels = {name: self.patch_levels(split, u8) for name, u8 in ladder.items()}
+            ref_run = RUNS / f"ref_s{c}"
+            for method in ("swd", "teacher_fewstep", "full_scale_2step", "full_scale_1step"):
+                for op in EXP:
+                    sub = ref_run / method / op
+                    if sub.is_dir():
+                        try:
+                            levels[f"submission:{method}/{op}"] = self.patch_levels(split, sc.generate(sub)[0])
+                        except Exception as exc:  # diagnostic only
+                            levels[f"submission:{method}/{op}"] = str(exc)
+            result.setdefault("patch_swd_by_level", {})[split] = levels
             log(f"validity ladder ({split}): " + json.dumps({k: {m: round(v, 2) for m, v in q.items()}
                                                              for k, q in result["validity_ladder"][split].items()}))
         SAMPLES.mkdir(parents=True, exist_ok=True)
@@ -498,7 +528,7 @@ class Study:
             return total
 
         seed_stats = {}
-        for prefix in ["ref"] + [f"var_{n}" for n in self.VARIANTS] + ["varfast_better_longer_training"]:
+        for prefix in ["ref"] + [f"var_{n}" for n in self.VARIANTS] + [f"varfast_{n}" for n in self.FAST_VARIANTS]:
             for op in EXP:
                 for m in COEF:
                     vals = [val(f"{prefix}_s{k}", op, m) for k in SEEDS]
@@ -507,7 +537,7 @@ class Study:
                         seed_stats[f"{prefix}.{op}.{m}"] = {
                             "mean": statistics.mean(vals), "sd": statistics.pstdev(vals) if len(vals) > 1 else 0.0, "values": vals}
         paired = {}
-        for prefix in [f"var_{n}" for n in self.VARIANTS] + ["varfast_better_longer_training"]:
+        for prefix in [f"var_{n}" for n in self.VARIANTS] + [f"varfast_{n}" for n in self.FAST_VARIANTS]:
             op = "fast" if prefix.startswith("varfast") else "standard"
             for m in COEF:
                 diffs = []
@@ -593,7 +623,10 @@ class Study:
                 lines.append(f"| {name} | " + " | ".join(f"{tr[name][m]:.4g} / {te[name][m]:.4g}" for m in COEF) + " |")
             lines.append("| worst (grey) | " + " | ".join(
                 f"{noise['data_distance']['train']['worst_value'][m]:.4g} / {noise['data_distance']['test']['worst_value'][m]:.4g}" for m in COEF) + " |")
-        lines += ["", "## Noise", "", "```", json.dumps({k: v for k, v in noise.items() if k != "validity_ladder"}, indent=2), "```"]
+        if noise.get("patch_swd_by_level"):
+            lines += ["", "## patch_swd by Laplacian level (finest, middle, coarsest; test slice)", ""]
+            lines += [f"- {k}: {v}" for k, v in noise["patch_swd_by_level"]["test"].items()]
+        lines += ["", "## Noise", "", "```", json.dumps({k: v for k, v in noise.items() if k not in ("validity_ladder", "patch_swd_by_level")}, indent=2), "```"]
         if self.errors:
             lines += ["", "## Errors", ""] + [f"```\n{e}\n```" for e in self.errors]
         (NOTES / "summary.md").write_text("\n".join(lines) + "\n")

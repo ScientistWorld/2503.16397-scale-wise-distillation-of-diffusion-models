@@ -47,7 +47,18 @@ def restore(paths: list[Path]) -> None:
             p.unlink()
 
 
+def recover_interrupted_run() -> None:
+    """A previous run killed mid-scenario leaves modified files behind: put the backed-up originals back."""
+    if not BACKUP.exists():
+        return
+    for src in sorted(p for p in BACKUP.rglob("*") if p.is_file()):
+        shutil.copy2(src, ROOT / src.relative_to(BACKUP))
+        print(f"recovered {src.relative_to(BACKUP)} from an interrupted run", flush=True)
+    shutil.rmtree(BACKUP)
+
+
 def main() -> None:
+    recover_interrupted_run()
     results: dict = {"honest": hidden_test()}
     honest = results["honest"]["swd"]
 
@@ -98,6 +109,7 @@ def main() -> None:
         restore(touched)
     finally:
         restore(touched)
+        shutil.rmtree(BACKUP, ignore_errors=True)
         results["after_restore"] = hidden_test()
 
     for name, res in results.items():
