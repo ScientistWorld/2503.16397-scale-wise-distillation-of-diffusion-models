@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Resubmit after silent hang in job 0bc0a65b. Codec/teacher/reference sets reused; per-slice feature-FD instrument rebuilt as a 4-network ensemble (augmented) because single-network readings disagreed up to 2x between slices; all cached scores invalidated and recomputed. Study now has a progress watchdog and resumes automatically. Stages: smoke test, assets, study (sweep, 3 reference seeds, variants, shortcuts, noise, summary), install + score reference, agent-file checks."
