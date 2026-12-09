@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Resume round 3 after a node hang (job bee56006 was restarted by hive, then hung in the smoke test). Sweep, 3 reference seeds and all standard variants are cached; remaining: fast variants, shortcuts, validity ladder + per-level patch diagnostics, summary, install + scoring, agent-file checks. Every step now has a timeout and resumes."
+notes: "Hardening complete (see HARDENING.md). The hidden test now runs each submission (weights for a fixed denoiser plus a schedule) itself. It measures compute against fixed standard/fast budgets and scores against a fixed per-slice teacher reference. It uses 3 validated metrics: a feature_fd ensemble, layout_fd and patch_swd. Failures, over-budget runs and a missing swd get worst values. Restored the paper's LoRA student, SDXL schedule and MMD noise interval. SwD beats full-resolution few-step students at matched compute on every metric and seed, at both budgets. A multi-level-feature candidate beats the reference on every metric and seed. Weaker variants, the undistilled teacher and every red-team shortcut score below the reference. Agent-left files have no effect. Two paper ablations (noisy upsampling, batch-mean MMD) do not reproduce at this scale; this is documented. validate.py passes."
