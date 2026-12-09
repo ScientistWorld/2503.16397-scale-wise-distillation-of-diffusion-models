@@ -47,3 +47,9 @@
 ### [2026-06-04 03:50] - core_claim_plus
 - Conservative latent schedule job `eb2e4719-486` completed and passed both post-reproducer and post-design validators.
 - SwD improved its scaled distribution proxy while retaining a substantial machine-independent compute reduction, and the gym is ready with documented scaled-benchmark limitations.
+
+### [2026-12-09] - core_claim_plus
+- Hardening iteration (see `HARDENING.md`). The hidden test now scores evaluator-run submissions: weights for a fixed denoiser plus a schedule. The evaluator uses a fixed per-slice teacher reference set, measures compute itself under two hard budgets, and fills failures with worst values. The quality metrics see content (`feature_fd`), composition (`layout_fd`) and local detail (`patch_swd`), and are validated on a ladder of known-quality image sets.
+- Restored the paper's SDXL timestep/scale schedule, the LoRA student and the MMD noise interval. With these, SwD beats full-resolution few-step students at matched compute on every metric and every seed (3 seeds), at both budgets.
+- The weaker variants, the paper's clean-feature ablation and the undistilled teacher all score below the reference. A multi-level-feature MMD candidate beats the reference on every metric and seed.
+

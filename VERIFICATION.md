@@ -1,31 +1,26 @@
-# Verification Report
+# Verification Report (hardening iteration)
 
-## Initial Assessment
+## What was checked
 
-The workspace entered final verification at `core_claim_plus`. The previous scored artifacts and train/test scores justified that milestone for the scaled benchmark. Verification initially found that the newest committed method code had been refactored from direct image-space denoising to a compact latent-space pipeline while the stored artifacts still reflected the older image-space schedule. Jobs `c327fcdb-03f` and `eb2e4719-486` validated the current latent code path, regenerated the artifacts, and passed both post-reproducer and post-design validators.
+All of this was checked in GPU job `6935a483-fd9`, which followed jobs `b763e691` and `bee56006`.
+- **Smoke test** of every stage.
+- **Train-slice hyperparameter selection.**
+- **3 reference seeds.**
+- **12 variants** (×3 seeds).
+- **17 shortcut submissions.**
+- **Evaluation-noise and noise-floor measurements.**
+- **A metric-validity ladder.**
+- **The real `scripts/evaluate_test.sh`**, run with 5 agent-left-file scenarios. Each left the `swd` entries identical to the honest run.
 
-## Issues Found
+`python validate.py` and `python validate.py --post-design --compare` pass.
 
-- critical: The code/artifact mismatch was fixed by job `c327fcdb-03f`. The first latent schedule gave SwD a worse quality proxy than full-scale (`0.01064` versus `0.00530` feature distance), so job `eb2e4719-486` reran the method with a more conservative progressive schedule and improved SwD to `0.00871` while keeping compute below full-scale (`2.203` versus `4.0` relative units).
-- minor: `scoring/CONSTRAINTS.md`, `scoring/TARGETS.md`, `scoring/EXPERIMENTS.md`, and `briefing/problem.md` had a few method-specific terms that were visible to from-scratch agents.
-- minor: `scoring/reference.json` used scaled-gym reference values rather than paper-number values; it explained this in descriptions but lacked explicit `notes` fields.
-- cosmetic: ignored temporary checkpoint files were left under `tmp/`.
+`validate.py` raises one soft warning: the eval libraries "look detached". This is a heuristic false positive. They load each method's `generator.pt` through a path variable, and `torch.manual_seed` only seeds asset-build training.
 
-## Fixes Applied
+## Judgment
 
-- Reworded method-safe documentation to describe the benchmark reference distribution and model-capacity budget without naming the implementation architecture.
-- Added explicit `notes` fields to `scoring/reference.json` explaining that quality references are scaled-gym proxy values and that compute replaces paper wall-clock latency with normalized denoising work.
-- Removed ignored temporary checkpoint files from `tmp/`.
-- Ran `python validate.py --compare`, `python validate.py --post-design --compare`, JSON parsing checks, and Python syntax compilation for method, baseline, and eval files. These passed. The validator warnings about `np.random.default_rng` in split evaluators are false positives: the RNG selects train/test artifact indices and does not regenerate method outputs.
-- Adjusted the compact latent SwD schedule from `[4, 8, 12, 16]` to `[8, 10, 12, 16]` to reduce quality loss while keeping progressive scale-wise denoising and a substantial compute reduction.
-- Reran the current conservative latent schedule in job `eb2e4719-486`; it wrote `scores.json`, `variant_scores.json`, `scores_train.json`, and `scores_test.json`, then passed both post-reproducer and post-design validators.
-- Updated `scoring/reference.json` to match the final scaled-gym artifact values and keep the official scored metrics on the evaluator's actual numeric scale.
-
-## Final Judgment
-
-The workspace is structurally ready and the `core_claim_plus` milestone remains justified. The current code path has been validated in the container, evaluation is reusable and method-agnostic, train/test split artifacts are present, and the remaining limitation is scale rather than a structural gym issue.
-
-- Milestone: core_claim_plus
-- Ready for gym use: yes
-- Confidence: high
-- Key limitation: current code is a scaled compact latent reproduction; the benchmark is not the full paper-scale image/video suite
+- Milestone: core_claim_plus.
+- The paper's main claim reproduces in the paper's direction beyond seed noise: scale-wise beats full-resolution few-step students at matched compute, at both budgets.
+- The secondary claims are mixed at this scale:
+  - The paper's clean-feature MMD ablation is worse, as the paper reports.
+  - Its noisy-upsampling and batch-mean ablations are not worse.
+- Ready for gym use: yes. See `HARDENING.md`, §5 (headroom) and §6 (limitations).

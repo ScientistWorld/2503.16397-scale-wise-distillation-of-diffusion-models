@@ -1,9 +1,14 @@
 # Experiment Overview
 
-## scaled_t2i_distribution
-Tests whether generated samples have aggregate visual statistics close to the benchmark reference distribution under the standard sample format.
+## standard_budget_quality
 
-## scale_compute_constraint
-Tests whether the reproduced generator uses fewer machine-independent denoising compute units per sample than a constant full-resolution few-step baseline.
+Tests whether a few-step generator can reproduce the teacher's sample distribution while spending at most about two full-resolution denoising passes. Quality is judged on three complementary aspects:
+- **content** (`feature_fd`);
+- **global composition and colour diversity** (`layout_fd`);
+- **local detail at several scales** (`patch_swd`).
 
-Additional result variants are any method artifacts beyond the official reference method names in `scoring/reference.json`. They are discovered automatically from `.npz` files and written to `scoring/variant_scores.json` because `scoring/scores.json` is reserved for methods that have comparable reference entries.
+Exceeding the budget, or submitting something invalid, scores the worst value on all of them.
+
+## fast_budget_quality
+
+The same question under a much tighter budget: about one full-resolution pass plus a little extra work. This is where few-step generators degrade most. The reference result leaves clear room for improvement here.

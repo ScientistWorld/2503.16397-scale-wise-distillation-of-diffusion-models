@@ -7,7 +7,7 @@
 # This benchmark has no external data or pretrained-model dependencies:
 #   - the image distribution is generated procedurally by data/procedural.py;
 #   - the frozen codec and teacher (data/assets/) and each evaluation slice's
-#     fixed reference images and feature network (eval/*/assets/) are tracked
+#     fixed reference images and feature networks (eval/*/assets/) are tracked
 #     in git and are rebuilt deterministically by data/build_assets.py and
 #     eval/*/build_assets.py if they are ever deleted.
 # Idempotent: safe to run any number of times.

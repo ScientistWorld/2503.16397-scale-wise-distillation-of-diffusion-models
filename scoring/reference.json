@@ -1,57 +1,322 @@
 {
   "experiments": {
-    "scaled_t2i_distribution": {
-      "description": "Scaled text-to-image-style distillation benchmark: generated sample distribution should stay close to the benchmark reference distribution. Reference values are from the validated scaled reproduction artifacts, not the paper's large-model COCO FID scale.",
-      "notes": "The paper reports large-model COCO/MJHQ/video metrics that are not numerically comparable to this lightweight feature-moment proxy. These reference values are validated scaled-gym artifacts used only for automated comparison in the reduced benchmark.",
-      "weight": 0.65,
-      "primary_metric": "feature_fid",
+    "standard_budget_quality": {
+      "description": "Sample quality of a few-step generator whose sampling work is at most 2.25 full-resolution denoiser passes, measured against fixed many-step samples of the frozen teacher (content, composition and local structure).",
+      "notes": "Gym-scale analogue of the paper's comparison of 4-step scale-wise generation with full-resolution few-step generation at similar latency (Table 4 / Tables 7-8: scale-wise 4 steps ~ full-scale 2 steps in time). Results are the canonical reference run (training seed 0, chosen as the median of three seeds on the train slice) scored by the held-out test slice. full_scale (4 full-resolution steps, 4.0 units) exceeds the budget and is scored as failed; its raw_* entries show its quality. Paper numbers are under _paper_reported (different metrics and scale).",
+      "weight": 0.7,
+      "primary_metric": "feature_fd",
       "metrics": {
-        "feature_fid": {
+        "feature_fd": {
           "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Global channel-moment and Fourier-band distribution distance to teacher samples."
+          "coefficient": 1.0,
+          "description": "Content distance: Frechet distance between generated and reference images in the pooled features of this slice's ensemble of four content-recognition networks (mean over networks, in units of the reference feature variance). Sensitive to wrong texture content, blur and missing structure. Worst value (constant grey set) on failure or over budget."
         },
-        "patch_feature_fid": {
+        "layout_fd": {
           "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Patch-level distribution distance emitted by split evaluators as an audit diagnostic; not part of the official optimization score."
+          "coefficient": 1.0,
+          "description": "Composition distance: Frechet distance between the 8x8 RGB colour layouts of generated and reference images, in percent of the reference layout variance (exact, no learned network). Sensitive to mode collapse, colour casts and desaturation. Worst value on failure or over budget."
         },
-        "high_frequency_error": {
+        "patch_swd": {
           "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Relative mismatch in high-frequency spectral energy emitted as an audit diagnostic; not part of the official optimization score."
+          "coefficient": 1.0,
+          "description": "Local-structure distance: sliced Wasserstein distance between 7x7 patch distributions at three Laplacian-pyramid levels (normalised by the reference statistics, x100). Sensitive to blur, noise and wrong local detail at every scale. Worst value on failure or over budget."
         },
-        "sample_count": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Number of generated samples scored in the slice; reported for audit only."
-        }
-      },
-      "results": {
-        "full_scale": {"type": "baseline", "feature_fid": 0.00529979939127998, "patch_feature_fid": 0.005573531071814733, "high_frequency_error": 0.6164458218928484, "sample_count": 128},
-        "swd": {"type": "proposed", "feature_fid": 0.008706622250655039, "patch_feature_fid": 0.009227690057973645, "high_frequency_error": 0.7368601881824446, "sample_count": 128}
-      }
-    },
-    "scale_compute_constraint": {
-      "description": "Machine-independent compute constraint derived from the number of denoising pixels processed by the few-step schedule in the scaled benchmark.",
-      "notes": "The paper reports wall-clock latency on specific hardware. This gym uses normalized denoising pixel-work instead, because wall-clock speed is not portable across compute nodes.",
-      "weight": 0.35,
-      "primary_metric": "relative_compute_units",
-      "metrics": {
         "relative_compute_units": {
           "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Denoising pixel-work normalized by final-resolution denoising cost; official scores are per sample, and split scores apply complementary train/test audit margins around a nominal half-slice."
-        },
-        "sample_count": {
-          "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Number of generated samples associated with the compute-accounting entry; reported for audit only."
+          "description": "Diagnostic: denoiser work the evaluator actually ran, sum of squared latent scales / 16^2 (one full-resolution pass = 1). The budget is enforced, not rewarded."
+        },
+        "raw_feature_fd": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: feature_fd before the budget/failure rule (equal to feature_fd when within budget)."
+        },
+        "raw_layout_fd": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: layout_fd before the budget/failure rule."
+        },
+        "raw_patch_swd": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: patch_swd before the budget/failure rule."
         }
       },
       "results": {
-        "full_scale": {"type": "baseline", "relative_compute_units": 4.0, "sample_count": 128},
-        "swd": {"type": "proposed", "relative_compute_units": 2.203125, "sample_count": 128}
+        "swd": {
+          "type": "proposed",
+          "feature_fd": 43.23564161439447,
+          "layout_fd": 41.27002761484017,
+          "patch_swd": 20.086710030833878,
+          "relative_compute_units": 2.203125,
+          "raw_feature_fd": 43.23564161439447,
+          "raw_layout_fd": 41.27002761484017,
+          "raw_patch_swd": 20.086710030833878
+        },
+        "full_scale_2step": {
+          "type": "baseline",
+          "feature_fd": 79.88087972566484,
+          "layout_fd": 48.72731911079928,
+          "patch_swd": 39.937277883291245,
+          "relative_compute_units": 2.0,
+          "raw_feature_fd": 79.88087972566484,
+          "raw_layout_fd": 48.72731911079928,
+          "raw_patch_swd": 39.937277883291245
+        },
+        "teacher_fewstep": {
+          "type": "baseline",
+          "feature_fd": 88.96091491941851,
+          "layout_fd": 25.422299207907788,
+          "patch_swd": 35.37069434920947,
+          "relative_compute_units": 2.203125,
+          "raw_feature_fd": 88.96091491941851,
+          "raw_layout_fd": 25.422299207907788,
+          "raw_patch_swd": 35.37069434920947
+        },
+        "full_scale": {
+          "type": "baseline",
+          "feature_fd": 215.96926748626078,
+          "layout_fd": 100.11306201860322,
+          "patch_swd": 77.8463140130043,
+          "relative_compute_units": 4.0,
+          "raw_feature_fd": 10.584270305261931,
+          "raw_layout_fd": 21.34807480457231,
+          "raw_patch_swd": 18.633692308018603
+        }
+      },
+      "_paper_reported": {
+        "units": "paper metrics are PickScore (PS), HPSv3, ImageReward (IR), FID on COCO30K / MJHQ30K and latency in s/image on an A100; not on this gym's scale",
+        "table7_coco30k_sd35_medium": {
+          "scale_wise_6": {
+            "PS": 22.8,
+            "HPSv3": 11.7,
+            "IR": 1.1,
+            "FID": 23.1
+          },
+          "scale_wise_4": {
+            "PS": 22.7,
+            "HPSv3": 11.7,
+            "IR": 1.12,
+            "FID": 23.7
+          },
+          "scale_wise_2": {
+            "PS": 22.6,
+            "HPSv3": 10.6,
+            "IR": 1.09,
+            "FID": 22.3
+          },
+          "full_scale_6": {
+            "PS": 22.5,
+            "HPSv3": 11.2,
+            "IR": 1.08,
+            "FID": 20.4
+          },
+          "full_scale_4": {
+            "PS": 22.5,
+            "HPSv3": 11.3,
+            "IR": 1.09,
+            "FID": 21.2
+          },
+          "full_scale_2": {
+            "PS": 22.3,
+            "HPSv3": 10.8,
+            "IR": 1.03,
+            "FID": 20.3
+          }
+        },
+        "table8_mjhq30k_sd35_medium": {
+          "scale_wise_6": {
+            "PS": 21.8,
+            "HPSv3": 10.7,
+            "IR": 1.1,
+            "FID": 13.4
+          },
+          "scale_wise_4": {
+            "PS": 21.8,
+            "HPSv3": 10.7,
+            "IR": 1.13,
+            "FID": 13.7
+          },
+          "scale_wise_2": {
+            "PS": 21.7,
+            "HPSv3": 10.3,
+            "IR": 1.1,
+            "FID": 12.8
+          },
+          "full_scale_4": {
+            "PS": 21.7,
+            "HPSv3": 10.4,
+            "IR": 1.1,
+            "FID": 13.5
+          },
+          "full_scale_2": {
+            "PS": 21.5,
+            "HPSv3": 10.0,
+            "IR": 1.04,
+            "FID": 13.1
+          }
+        },
+        "table4_latency_s_per_image_sd35_medium": {
+          "full_scale_4": 0.29,
+          "full_scale_2": 0.16,
+          "scale_wise_6": 0.19,
+          "scale_wise_4": 0.17
+        },
+        "table3_sdxl_coco30k": {
+          "SDXL_50_steps": {
+            "PS": 22.5,
+            "HPSv3": 9.4,
+            "IR": 0.81,
+            "FID": 14.8,
+            "latency": 4.0
+          },
+          "SDXL_SwD_4_steps": {
+            "PS": 22.9,
+            "HPSv3": 12.4,
+            "IR": 0.95,
+            "FID": 21.3,
+            "latency": 0.11
+          },
+          "SDXL_DMD2_4_steps": {
+            "PS": 22.8,
+            "HPSv3": 12.0,
+            "IR": 0.87,
+            "FID": 14.1,
+            "latency": 0.2
+          }
+        },
+        "table10_patch_fid_mjhq30k": {
+          "SD3.5-M_6": {
+            "SwD": 20.1,
+            "full_scale": 21.1
+          },
+          "SD3.5-L_4": {
+            "SwD": 20.4,
+            "full_scale": 21.9
+          },
+          "FLUX_4": {
+            "SwD": 18.7,
+            "full_scale": 18.9
+          }
+        },
+        "table6_mmd_ablation_sd35m_mjhq30k_FID": {
+          "L_SwD_main": 13.6,
+          "L_MMD_only": 13.8,
+          "L_SwD_without_MMD": 19.5,
+          "A_rbf_kernel": 13.7,
+          "B_batch_averaging": 16.4,
+          "C_without_noising": 16.6
+        }
+      }
+    },
+    "fast_budget_quality": {
+      "description": "Sample quality of a few-step generator whose sampling work is at most 1.30 full-resolution denoiser passes (one final full-resolution pass plus a small amount of lower-resolution work), measured the same way.",
+      "notes": "Gym-scale analogue of the paper's 2-step scale-wise setting (Tables 7-8, scale-wise 2 steps vs full-scale 2 steps) at an even tighter budget. The paper's MMD-only recipe is weakest here (it loses to the undistilled teacher on two of three metrics), which leaves room for better methods. Results are the canonical reference run on the held-out test slice.",
+      "weight": 0.3,
+      "primary_metric": "feature_fd",
+      "metrics": {
+        "feature_fd": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Content distance: Frechet distance between generated and reference images in the pooled features of this slice's ensemble of four content-recognition networks (mean over networks, in units of the reference feature variance). Sensitive to wrong texture content, blur and missing structure. Worst value (constant grey set) on failure or over budget."
+        },
+        "layout_fd": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Composition distance: Frechet distance between the 8x8 RGB colour layouts of generated and reference images, in percent of the reference layout variance (exact, no learned network). Sensitive to mode collapse, colour casts and desaturation. Worst value on failure or over budget."
+        },
+        "patch_swd": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Local-structure distance: sliced Wasserstein distance between 7x7 patch distributions at three Laplacian-pyramid levels (normalised by the reference statistics, x100). Sensitive to blur, noise and wrong local detail at every scale. Worst value on failure or over budget."
+        },
+        "relative_compute_units": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: denoiser work the evaluator actually ran, sum of squared latent scales / 16^2 (one full-resolution pass = 1). The budget is enforced, not rewarded."
+        },
+        "raw_feature_fd": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: feature_fd before the budget/failure rule (equal to feature_fd when within budget)."
+        },
+        "raw_layout_fd": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: layout_fd before the budget/failure rule."
+        },
+        "raw_patch_swd": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: patch_swd before the budget/failure rule."
+        }
+      },
+      "results": {
+        "swd": {
+          "type": "proposed",
+          "feature_fd": 109.55910653936519,
+          "layout_fd": 58.29365305193287,
+          "patch_swd": 24.991355339686073,
+          "relative_compute_units": 1.25,
+          "raw_feature_fd": 109.55910653936519,
+          "raw_layout_fd": 58.29365305193287,
+          "raw_patch_swd": 24.991355339686073
+        },
+        "full_scale_1step": {
+          "type": "baseline",
+          "feature_fd": 137.0672146571038,
+          "layout_fd": 100.11306201860322,
+          "patch_swd": 39.943349113066986,
+          "relative_compute_units": 1.0,
+          "raw_feature_fd": 137.0672146571038,
+          "raw_layout_fd": 100.11306201860322,
+          "raw_patch_swd": 39.943349113066986
+        },
+        "teacher_fewstep": {
+          "type": "baseline",
+          "feature_fd": 82.11148386586072,
+          "layout_fd": 56.99518144280584,
+          "patch_swd": 41.814230754971504,
+          "relative_compute_units": 1.25,
+          "raw_feature_fd": 82.11148386586072,
+          "raw_layout_fd": 56.99518144280584,
+          "raw_patch_swd": 41.814230754971504
+        }
+      },
+      "_paper_reported": {
+        "units": "paper metrics are PickScore (PS), HPSv3, ImageReward (IR), FID on COCO30K / MJHQ30K and latency in s/image on an A100; not on this gym's scale",
+        "table7_coco30k_sd35_medium": {
+          "scale_wise_2": {
+            "PS": 22.6,
+            "HPSv3": 10.6,
+            "IR": 1.09,
+            "FID": 22.3
+          },
+          "full_scale_2": {
+            "PS": 22.3,
+            "HPSv3": 10.8,
+            "IR": 1.03,
+            "FID": 20.3
+          }
+        },
+        "table8_mjhq30k_sd35_medium": {
+          "scale_wise_2": {
+            "PS": 21.7,
+            "HPSv3": 10.3,
+            "IR": 1.1,
+            "FID": 12.8
+          },
+          "full_scale_2": {
+            "PS": 21.5,
+            "HPSv3": 10.0,
+            "IR": 1.04,
+            "FID": 13.1
+          }
+        },
+        "table4_latency_s_per_image_sd35_medium": {
+          "full_scale_2": 0.16,
+          "scale_wise_4": 0.17
+        }
       }
     }
   }

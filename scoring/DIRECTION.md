@@ -1,16 +1,28 @@
 # Research Direction
 
 ## Research Problem
-This benchmark studies how to reduce few-step diffusion sampling cost by avoiding unnecessary full-resolution denoising at high noise levels while preserving final sample quality.
+
+How do you turn a slow, many-step diffusion model into a few-step generator that works within a fixed sampling-compute budget? It must still reproduce the teacher's sample distribution: content, composition and fine detail.
 
 ## Core Contribution
-The relevant contribution area is progressive scale-wise diffusion distillation: how to train and sample one denoising generator across a low-to-high resolution schedule while preserving the target distribution.
+
+The relevant area is **few-step distillation of diffusion models under a compute budget**:
+- how the few denoising steps are scheduled, in noise level and in spatial resolution;
+- how the transitions between steps are handled;
+- which training objective makes a few-step student match the teacher's distribution.
 
 ## Approach Scope
-Improvement attempts must remain within diffusion-style denoising and distillation. They may change scale schedules, timestep schedules, losses, feature matching, initialization, or scale-transition handling as long as generation still proceeds through noisy denoising states.
+
+Improvements must stay within diffusion-style sampling with the benchmark's fixed denoiser. Every change below is in scope:
+- the training objective and the teacher signals it uses;
+- the training procedure (initialisation, adapters or full fine-tuning, data generated from the teacher, curriculum, duration);
+- the timestep and scale schedule within the budget;
+- the transition type.
 
 ## Out of Bounds
-- Replacing diffusion sampling with a GAN, autoregressive model, normalizing flow, or direct regression generator.
-- Adding a separate super-resolution model that is not part of the reported denoising schedule.
-- Optimizing only the evaluator features without preserving the denoising-distillation problem.
-- Using external data or larger models to sidestep scale-wise distillation.
+
+- Replacing the fixed denoiser, or adding modules, post-processing or a separate upscaler. The evaluator rejects these.
+- Using external data or pretrained models other than the frozen teacher and codec.
+- Editing `eval/`, `data/assets/`, or the public sampler and compute accounting.
+- Tuning against the visible evaluation instruments in place of the distribution-matching problem.
+  - The held-out slice uses a different reference set, a different noise seed and different content networks.

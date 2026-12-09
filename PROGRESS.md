@@ -1,5 +1,31 @@
 # Progress
 
+## Current state (hardening iteration, 2026-12-09)
+
+The gym was redesigned so that the hidden test rewards scientific quality. The full report is `HARDENING.md`; the auto-generated study is `notes/hardening/summary.md`.
+
+**Submission format.** Each method writes `checkpoints/outputs/<method>/<standard|fast>/` containing `generator.pt` (weights for the fixed denoiser) and `schedule.json`.
+
+**What the evaluator does with a submission.**
+- It runs the submission itself.
+- It counts compute itself, against budgets of 2.25 and 1.30 full-resolution passes.
+- It measures `feature_fd`, `layout_fd` and `patch_swd` against its slice's fixed teacher reference set.
+
+**Reference (canonical seed 0, held-out slice).**
+
+| budget | `feature_fd` | `layout_fd` | `patch_swd` | compute (units) |
+|---|---|---|---|---|
+| standard | 43.2 | 41.3 | 20.1 | 2.20 |
+| fast | 109.6 | 58.3 | 25.0 | 1.25 |
+
+**Baselines.** The full-scale 2-step and 1-step students and the undistilled teacher all rank clearly below the reference.
+
+**To reproduce:** `bash scripts/run.sh`.
+
+---
+
+## Earlier notes (pre-hardening design; superseded)
+
 ## What Works
 
 Implemented a scaled SwD reproduction environment. The method code includes a tiny teacher diffusion model, teacher-generated synthetic data, scale-wise student distillation on adjacent scale pairs, clean-prediction upsampling and re-noising at every sampling transition, and the paper's linear patch-MMD feature loss.
