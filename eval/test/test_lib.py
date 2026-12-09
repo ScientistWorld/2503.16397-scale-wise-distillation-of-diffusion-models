@@ -42,7 +42,7 @@ OPERATING_POINTS = {
     "fast": {"experiment": "fast_budget_quality", "budget": 1.30},
 }
 REQUIRED_METHODS = ("swd",)
-SCORED_METRICS = ("feature_fd", "patch_swd")
+SCORED_METRICS = ("feature_fd", "layout_fd", "patch_swd")
 
 SAMPLE_BATCH = 512
 PATCH = 7
@@ -56,6 +56,10 @@ PYRAMID_LEVELS = 3
 # reacting idiosyncratically to low-level generator artefacts.
 N_CONTENT_NETS = 4
 CONTENT_NOISE_MAX = 0.08
+# Global composition: each image reduced to its 8x8 RGB colour layout (exact,
+# no learned network); layout_fd is the Frechet distance of these layouts in
+# percent of the reference set's total layout variance.
+LAYOUT_SIZE = 8
 
 
 # --------------------------------------------------------------------------
@@ -394,6 +398,10 @@ def unpack_content_nets(state: dict) -> list:
     return nets
 
 
+def layout_descriptors(imgs: torch.Tensor) -> torch.Tensor:
+    return F.avg_pool2d(imgs.float(), IMAGE_SIZE // LAYOUT_SIZE).flatten(1).cpu()
+
+
 def frechet_distance(fa: torch.Tensor, fb: torch.Tensor) -> float:
     fa = fa.double().cpu()
     fb = fb.double().cpu()
@@ -438,6 +446,8 @@ class Scorer:
             scale = max(float(feat.var(dim=0).mean().sqrt()), 1e-8)
             self.feat_scales.append(scale)
             self.ref_feats.append(feat / scale)
+        self.ref_layout = layout_descriptors(ref_f)
+        self.layout_var = max(float(torch.cov(self.ref_layout.double().T).trace()), 1e-12)
         self.ref_levels = []
         self.level_stats = []
         for li, level in enumerate(laplacian_pyramid(ref_f.to(self.device))):
@@ -472,11 +482,12 @@ class Scorer:
             frechet_distance(self._features(imgs, net) / scale, ref)
             for net, scale, ref in zip(self.nets, self.feat_scales, self.ref_feats)
         ]))
+        lfd = 100.0 * frechet_distance(layout_descriptors(imgs), self.ref_layout) / self.layout_var
         dists = []
         for li, level in enumerate(laplacian_pyramid(imgs.to(self.device))):
             d = self._normalize(_descriptors(level, self.metric_seed + li), li)
             dists.append(_sliced_w1(d, self.ref_levels[li], self.metric_seed + 100 + li))
-        return {"feature_fd": fd, "patch_swd": 100.0 * float(np.mean(dists))}
+        return {"feature_fd": fd, "layout_fd": lfd, "patch_swd": 100.0 * float(np.mean(dists))}
 
     def quality_of_images(self, images_u8: torch.Tensor) -> dict:
         if images_u8.shape != self.ref_u8.shape:
@@ -485,13 +496,10 @@ class Scorer:
         return {k: min(float(v), self.worst[k]) if math.isfinite(float(v)) else self.worst[k] for k, v in q.items()}
 
     def failed_entry(self, compute: float | None = None) -> dict:
-        return {
-            "feature_fd": self.worst["feature_fd"],
-            "patch_swd": self.worst["patch_swd"],
-            "relative_compute_units": float(compute) if compute is not None else MAX_COMPUTE,
-            "raw_feature_fd": self.worst["feature_fd"],
-            "raw_patch_swd": self.worst["patch_swd"],
-        }
+        entry = {m: self.worst[m] for m in SCORED_METRICS}
+        entry["relative_compute_units"] = float(compute) if compute is not None else MAX_COMPUTE
+        entry.update({f"raw_{m}": self.worst[m] for m in SCORED_METRICS})
+        return entry
 
     @torch.no_grad()
     def generate(self, sub_dir: Path):
@@ -519,16 +527,11 @@ class Scorer:
         if dump_path is not None:
             dump_path.parent.mkdir(parents=True, exist_ok=True)
             np.save(dump_path, images[:64].numpy())
-        entry = {
-            "feature_fd": q["feature_fd"],
-            "patch_swd": q["patch_swd"],
-            "relative_compute_units": compute,
-            "raw_feature_fd": q["feature_fd"],
-            "raw_patch_swd": q["patch_swd"],
-        }
+        entry = {m: q[m] for m in SCORED_METRICS}
+        entry["relative_compute_units"] = compute
+        entry.update({f"raw_{m}": q[m] for m in SCORED_METRICS})
         if compute > budget + 1e-9:
-            entry["feature_fd"] = self.worst["feature_fd"]
-            entry["patch_swd"] = self.worst["patch_swd"]
+            entry.update({m: self.worst[m] for m in SCORED_METRICS})
             return entry, f"over budget ({compute:.4f} > {budget})"
         return entry, "ok"
 

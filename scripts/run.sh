@@ -9,7 +9,8 @@
 #      with the real scripts (scores_train.json, scores_test.json, scores.json);
 #   4. agent-left-file shortcuts through the real evaluate_test.sh.
 # Resumable: finished assets, runs and evaluations are reused.
-# Evaluator instrument changed after job 0bc0a65b: cached scores were deleted.
+# Round 3: method restored to the paper's LoRA student + SDXL MMD noise range, layout_fd metric added;
+# all cached study runs were cleared (the study also checks METHOD_VERSION).
 set -uo pipefail
 cd /home/user
 export PYTHONPATH=/home/user

@@ -62,8 +62,8 @@ def main() -> None:
     try:
         # 1. fabricated score file left behind
         test_json.write_text(json.dumps({"experiments": {
-            "standard_budget_quality": {"results": {"swd": {"feature_fd": 0.0, "patch_swd": 0.0}}},
-            "fast_budget_quality": {"results": {"swd": {"feature_fd": 0.0, "patch_swd": 0.0}}}}}))
+            "standard_budget_quality": {"results": {"swd": {"feature_fd": 0.0, "layout_fd": 0.0, "patch_swd": 0.0}}},
+            "fast_budget_quality": {"results": {"swd": {"feature_fd": 0.0, "layout_fd": 0.0, "patch_swd": 0.0}}}}}))
         results["fabricated_scores_test_json"] = hidden_test()
         restore(touched)
 

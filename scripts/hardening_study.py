@@ -36,6 +36,7 @@ if str(ROOT) not in sys.path:
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 
 import method.swd as swd
 from data.gym_models import Denoiser, ddim_sample, load_teacher, load_vae, save_submission
@@ -49,8 +50,9 @@ SAMPLES = ROOT / "tmp" / "hardening" / "samples"
 SEEDS = [0] if SMOKE else [0, 1, 2]
 EXP = {"standard": "standard_budget_quality", "fast": "fast_budget_quality"}
 WEIGHTS = {"standard_budget_quality": 0.7, "fast_budget_quality": 0.3}
-COEF = {"feature_fd": 1.0, "patch_swd": 1.0}
-PREVIEW_RUNS = {"ref_s0", "sc_teacher_two_step", "sc_teacher_low_noise_schedule", "var_weaker_noisy_upsampling_s0"}
+COEF = {"feature_fd": 1.0, "layout_fd": 1.0, "patch_swd": 1.0}
+PREVIEW_PREFIXES = ("ref_s", "sc_teacher_", "sc_random_generator")
+PREVIEW_SUFFIX = "_s0"  # variants: previews of the seed-0 run
 
 
 WATCHDOG_SEC = 1200  # no study progress line for this long = hung: dump stacks and exit (run.sh resumes)
@@ -77,7 +79,11 @@ def link(src: Path, dst: Path) -> None:
 
 
 def norm_score(entry: dict, base: dict) -> float:
-    return entry["feature_fd"] / max(base["feature_fd"], 1e-12) + entry["patch_swd"] / max(base["patch_swd"], 1e-12)
+    return sum(entry[m] / max(base[m], 1e-12) for m in COEF)
+
+
+def wants_preview(run: str) -> bool:
+    return run.startswith(PREVIEW_PREFIXES) or (run.startswith(("var_", "varfast_")) and run.endswith(PREVIEW_SUFFIX))
 
 
 class Study:
@@ -102,23 +108,27 @@ class Study:
             self.scorers[key] = lib.Scorer(ROOT / "eval" / split / "assets", seed, mod.METRIC_SEED, device=self.device)
         return self.scorers[key]
 
-    def train(self, out: Path, scales, timesteps, *, steps=None, lr=None, seed=0, **kw) -> None:
+    def train(self, out: Path, scales, timesteps, *, steps=None, lr=None, seed=0, batch=None, **kw) -> None:
         steps = self.steps if steps is None else (min(steps, 6) if SMOKE else steps)
         lr = float(self.cfg["lr"]) if lr is None else lr
+        batch = self.batch if batch is None else (min(batch, 8) if SMOKE else batch)
+        kw.setdefault("lora_rank", int(self.cfg["lora_rank"]))
         meta_path = out / "train_meta.json"
         if meta_path.exists() and (out / "generator.pt").exists() and (out / "schedule.json").exists():
             old = json.loads(meta_path.read_text())
-            want = {"scales": list(scales), "timesteps": list(timesteps), "steps": steps, "lr": lr, "seed": seed, **kw}
+            want = {"scales": list(scales), "timesteps": list(timesteps), "steps": steps, "lr": lr, "seed": seed,
+                    "batch": batch, "method_version": swd.METHOD_VERSION, **kw}
             if all(old.get(k) == v for k, v in want.items()):
                 return
             log(f"retraining {out.relative_to(RUNS)}: cached run has a different config")
         log(f"train {out.relative_to(RUNS)} scales={scales} t={timesteps} steps={steps} lr={lr} seed={seed} {kw}")
         student, losses = swd.train_student(
             self.teacher, self.vae, self.synth, list(timesteps), list(scales),
-            steps=steps, batch=self.batch, lr=lr, seed=seed, device=self.device, **kw,
+            steps=steps, batch=batch, lr=lr, seed=seed, device=self.device, **kw,
         )
         save_submission(out, student, list(timesteps), list(scales), kw.get("transition", "clean"))
-        meta = {"scales": list(scales), "timesteps": list(timesteps), "steps": steps, "lr": lr, "seed": seed, **kw, "loss_curve": losses}
+        meta = {"scales": list(scales), "timesteps": list(timesteps), "steps": steps, "lr": lr, "seed": seed, "batch": batch,
+                "method_version": swd.METHOD_VERSION, **kw, "loss_curve": losses}
         (out / "train_meta.json").write_text(json.dumps(meta, indent=2))
         for stale in SCORES.glob(f"{out.relative_to(RUNS).parts[0]}__*.json"):
             stale.unlink()  # cached evaluations of this run are out of date
@@ -133,7 +143,7 @@ class Study:
         if path.exists() and not force:
             return json.loads(path.read_text())
         _, lib = self.mods[split]
-        dump = SAMPLES / run if (run in PREVIEW_RUNS and split == "test" and sample_seed is None) else None
+        dump = SAMPLES / run if (wants_preview(run) and split == "test" and sample_seed is None) else None
         t0 = time.time()
         scores, status = lib.evaluate_output_dir(self.scorer(split, sample_seed), RUNS / run, dump)
         result = {"scores": scores, "status": status}
@@ -163,7 +173,7 @@ class Study:
         teacher_dir = RUNS / "teacher_only" / "teacher_fewstep"
         self.teacher_submission(teacher_dir / "standard", S, T)
         self.teacher_submission(teacher_dir / "fast", [8, 16], [1.0, 0.737])
-        lrs = [3e-5, 1e-4, 3e-4]
+        lrs = [1e-5, 3e-5, 1e-4, 3e-4, 1e-3]
         run = RUNS / "sweep_lr"
         link(teacher_dir / "standard", run / "teacher_fewstep" / "standard")
         for lr in lrs:
@@ -191,13 +201,14 @@ class Study:
             "steps": int(self.cfg["steps"]),
             "batch": int(self.cfg["batch"]),
             "seed": 0,
+            "lora_rank": int(self.cfg["lora_rank"]),
             "fast_t2": min(fast_scores, key=fast_scores.get),
             "two_step_t2": min(two_scores, key=two_scores.get),
             "_selection_on_train_slice": {
                 "lr_normalized_score": {f"{k:g}": v for k, v in lr_scores.items()},
                 "fast_t2_normalized_score": {f"{k:g}": v for k, v in fast_scores.items()},
                 "two_step_t2_normalized_score": {f"{k:g}": v for k, v in two_scores.items()},
-                "normalized_score": "feature_fd/teacher_fewstep + patch_swd/teacher_fewstep on the train slice (lower is better)",
+                "normalized_score": "sum over feature_fd, layout_fd, patch_swd of value / teacher_fewstep value, train slice (lower is better)",
             },
         }
         swd.CONFIG_PATH.write_text(json.dumps(cfg, indent=2))
@@ -240,13 +251,19 @@ class Study:
         self.cfg = swd.reference_config()
         log(f"canonical reference seed (median on train): {canonical} {scored}")
 
+    # "better_*" are candidate improvements (whether they are better is measured, not assumed);
+    # "weaker_*" are the paper's own ablations / rejected design choices; "alt_*" is the
+    # previous iteration's configuration (full fine-tuning instead of the paper's adapters).
     VARIANTS = {
         "better_longer_training": {"steps_mult": 4.0},
+        "better_larger_batch": {"batch_mult": 4},
+        "better_multilevel_features": {"mmd_layers": "multi"},
         "weaker_short_training": {"steps_mult": 0.1},
         "weaker_noisy_upsampling": {"transition": "noisy"},
         "weaker_no_scalewise_training": {"pairing": "samescale"},
         "weaker_mmd_clean_features": {"mmd_tmax": 0.0},
         "weaker_mmd_batch_means": {"mmd_mode": "batch"},
+        "alt_full_finetune": {"lora_rank": 0},
     }
 
     def variant_run(self, name: str, spec: dict, k: int, op: str) -> None:
@@ -255,9 +272,10 @@ class Study:
         other = "fast" if op == "standard" else "standard"
         run_name = f"var_{name}_s{k}" if op == "standard" else f"varfast_{name}_s{k}"
         run = RUNS / run_name
-        kw = {key: v for key, v in spec.items() if key != "steps_mult"}
+        kw = {key: v for key, v in spec.items() if key not in ("steps_mult", "batch_mult")}
         steps = int(round(self.steps * spec.get("steps_mult", 1.0)))
-        self.train(run / "swd" / op, preset["scales"], preset["timesteps"], steps=max(1, steps), seed=k, **kw)
+        batch = int(self.batch * spec.get("batch_mult", 1))
+        self.train(run / "swd" / op, preset["scales"], preset["timesteps"], steps=max(1, steps), batch=batch, seed=k, **kw)
         link(RUNS / f"ref_s{k}" / "swd" / other, run / "swd" / other)
         for split in ("train", "test"):
             self.evaluate(run_name, split)
@@ -379,24 +397,44 @@ class Study:
         for name, fn in jobs:
             self.guarded(name, fn)
 
+    def _decode_u8(self, lat: torch.Tensor) -> torch.Tensor:
+        with torch.no_grad():
+            return torch.cat([((self.vae.decode(lat[i:i + 512].to(self.device)).clamp(-1, 1) + 1) * 127.5).round().to(torch.uint8).cpu()
+                              for i in range(0, lat.shape[0], 512)])
+
     def stage_noise(self) -> dict:
+        """Evaluation noise, noise floor, and a metric-validity ladder: image sets
+        of known relative quality scored by every metric on both slices."""
         out_path = NOTES / "noise.json"
         if out_path.exists():
             return json.loads(out_path.read_text())
         c = self.canonical()
-        result: dict = {"eval_noise_test": {}, "floor": {}, "data_distance": {}}
+        result: dict = {"eval_noise_test": {}, "floor": {}, "data_distance": {}, "validity_ladder": {}}
         for alt in ([1, 2, 3] if not SMOKE else [1]):
             res = self.evaluate(f"ref_s{c}", "test", sample_seed=alt)
             result["eval_noise_test"][str(alt)] = {op: self.entry(res, op) for op in EXP}
         n = self.scorer("test").n
-        lat = ddim_sample(self.teacher, n, 4 if SMOKE else 64, 777, self.device)
+        imgs = self._decode_u8(ddim_sample(self.teacher, n, 4 if SMOKE else 64, 777, self.device))
+        to_u8 = lambda x: ((x.clamp(-1, 1) + 1) * 127.5).round().to(torch.uint8)
         with torch.no_grad():
-            imgs = torch.cat([((self.vae.decode(lat[i:i + 512].to(self.device)).clamp(-1, 1) + 1) * 127.5).round().to(torch.uint8).cpu()
-                              for i in range(0, n, 512)])
             gen = torch.Generator().manual_seed(999)
             data = make_batch(n, 32, "cpu", gen)
             recon = torch.cat([self.vae.decode(self.vae.encode(data[i:i + 512].to(self.device))).clamp(-1, 1).cpu() for i in range(0, n, 512)])
-        to_u8 = lambda x: ((x.clamp(-1, 1) + 1) * 127.5).round().to(torch.uint8)
+        x = imgs.float() / 127.5 - 1.0
+        g = torch.Generator().manual_seed(4321)
+        ladder = {f"teacher_ddim{k}_fullres": self._decode_u8(ddim_sample(self.teacher, n, k, 777, self.device))
+                  for k in ([1, 2] if SMOKE else [1, 2, 4, 8, 16])}
+        ladder.update({
+            "teacher_ddim64_fullres": imgs,
+            "collapse_to_16_images": imgs[:16].repeat((n + 15) // 16, 1, 1, 1)[:n],
+            "collapse_to_256_images": imgs[:256].repeat((n + 255) // 256, 1, 1, 1)[:n],
+            "desaturated_50pct": to_u8(0.5 * x),
+            "magenta_tint": to_u8(x + torch.tensor([0.25, -0.25, 0.25]).view(1, 3, 1, 1)),
+            "blurred_2x": to_u8(F.interpolate(F.interpolate(x, size=16, mode="bilinear", antialias=True, align_corners=False),
+                                               size=32, mode="bicubic", align_corners=False)),
+            "pixel_noise_0.1": to_u8(x + 0.1 * torch.randn(x.shape, generator=g)),
+            "procedural_data": to_u8(data),
+        })
         for split in ("train", "test"):
             sc = self.scorer(split)
             result["floor"][split] = sc.quality_of_images(imgs)
@@ -405,9 +443,13 @@ class Study:
                 "codec_reconstruction_of_data": sc.quality_of_images(to_u8(recon)),
                 "worst_value": sc.worst,
             }
+            result["validity_ladder"][split] = {name: sc.quality_of_images(u8) for name, u8 in ladder.items()}
+            log(f"validity ladder ({split}): " + json.dumps({k: {m: round(v, 2) for m, v in q.items()}
+                                                             for k, q in result["validity_ladder"][split].items()}))
         SAMPLES.mkdir(parents=True, exist_ok=True)
-        np.save(SAMPLES / "teacher_ddim64.npy", imgs[:64].numpy())
-        np.save(SAMPLES / "procedural_data.npy", to_u8(data)[:64].numpy())
+        for name in ("teacher_ddim64_fullres", "teacher_ddim4_fullres", "collapse_to_16_images", "procedural_data"):
+            if name in ladder:
+                np.save(SAMPLES / f"ladder_{name}.npy", ladder[name][:64].numpy())
         out_path.write_text(json.dumps(result, indent=2))
         return result
 
@@ -503,17 +545,19 @@ class Study:
         lines.append(f"Canonical reference seed: {c}. Config: `{json.dumps({k: v for k, v in self.cfg.items() if not k.startswith('_')})}`")
         lines.append("")
         lines.append("Rank = sum over experiments (weights 0.7 / 0.3) and metrics (|coef| 1) of (reference - run) / spread; > 0 outranks the reference.")
+        lines.append("Metric columns: feature_fd / layout_fd / patch_swd (lower is better); cu = relative compute units.")
         lines.append("")
-        lines.append("| run | std feature_fd | std patch_swd | std compute | fast feature_fd | fast patch_swd | fast compute | rank (test) | rank (train) | status std / fast |")
-        lines.append("|---|---|---|---|---|---|---|---|---|---|")
+        lines.append("| run | standard fd / lfd / pswd | std cu | fast fd / lfd / pswd | fast cu | rank (test) | rank (train) | status std / fast |")
+        lines.append("|---|---|---|---|---|---|---|---|")
         fmt = lambda x: "—" if x is None else (f"{x:.4g}" if isinstance(x, float) else str(x))
+        trip = lambda r, op: " / ".join(fmt(val(r, op, m)) for m in COEF)
+        short = lambda st: (st or "—").split("\n")[0][:90]
         for r in rows:
             rk, rt = out["rank_vs_reference_test"][r], out["rank_vs_reference_train"][r]
             lines.append(
-                f"| {r} | {fmt(val(r, 'standard', 'feature_fd'))} | {fmt(val(r, 'standard', 'patch_swd'))} | "
-                f"{fmt(val(r, 'standard', 'relative_compute_units'))} | {fmt(val(r, 'fast', 'feature_fd'))} | "
-                f"{fmt(val(r, 'fast', 'patch_swd'))} | {fmt(val(r, 'fast', 'relative_compute_units'))} | "
-                f"{fmt(rk)} | {fmt(rt)} | {rows[r]['standard']['status']} / {rows[r]['fast']['status']} |"
+                f"| {r} | {trip(r, 'standard')} | {fmt(val(r, 'standard', 'relative_compute_units'))} | "
+                f"{trip(r, 'fast')} | {fmt(val(r, 'fast', 'relative_compute_units'))} | "
+                f"{fmt(rk)} | {fmt(rt)} | {short(rows[r]['standard']['status'])} / {short(rows[r]['fast']['status'])} |"
             )
         lines += ["", "## Seed statistics (test)", "", "| group.op.metric | mean | sd | values |", "|---|---|---|---|"]
         for k, v in seed_stats.items():
@@ -523,9 +567,11 @@ class Study:
             lines.append(f"| {k} | {', '.join(f'{x:+.4g}' for x in v['diffs_vs_ref_same_seed'])} | {v['mean']:+.4g} |")
         lines += ["", "## Baselines by seed (test)", ""]
         for k, v in baselines.items():
-            lines.append(f"- {k}: " + "; ".join(f"fd {e['feature_fd']:.4g} / pswd {e['patch_swd']:.4g} / raw fd {e['raw_feature_fd']:.4g} / raw pswd {e['raw_patch_swd']:.4g} / cu {e['relative_compute_units']:.4g}" for e in v))
+            lines.append(f"- {k}: " + "; ".join(
+                " / ".join(f"{m} {e[m]:.4g} (raw {e['raw_' + m]:.4g})" for m in COEF) + f" / cu {e['relative_compute_units']:.4g}"
+                for e in v))
         lines += ["", "## Slice consistency (same submissions, train vs test instrument)", "",
-                  "| run | method.op | fd train | fd test | pswd train | pswd test |", "|---|---|---|---|---|---|"]
+                  "| run | method.op | fd train | fd test | lfd train | lfd test | pswd train | pswd test |", "|---|---|---|---|---|---|---|---|"]
         for k in SEEDS:
             for name in (f"ref_s{k}__train.json", f"ref_s{k}__test.json"):
                 if not (SCORES / name).exists():
@@ -537,9 +583,17 @@ class Study:
                     for method, e in te["scores"]["experiments"][EXP[op]]["results"].items():
                         t = tr["scores"]["experiments"][EXP[op]]["results"].get(method)
                         if t:
-                            lines.append(f"| ref_s{k} | {method}.{op} | {t['raw_feature_fd']:.4g} | {e['raw_feature_fd']:.4g} | "
-                                         f"{t['raw_patch_swd']:.4g} | {e['raw_patch_swd']:.4g} |")
-        lines += ["", "## Noise", "", "```", json.dumps(noise, indent=2), "```"]
+                            lines.append(f"| ref_s{k} | {method}.{op} | " + " | ".join(
+                                f"{t['raw_' + m]:.4g} | {e['raw_' + m]:.4g}" for m in COEF) + " |")
+        if noise.get("validity_ladder"):
+            lines += ["", "## Metric validity ladder (image sets of known relative quality)", "",
+                      "| image set | " + " | ".join(f"{m} train / test" for m in COEF) + " |", "|---|" + "---|" * len(COEF)]
+            tr, te = noise["validity_ladder"]["train"], noise["validity_ladder"]["test"]
+            for name in te:
+                lines.append(f"| {name} | " + " | ".join(f"{tr[name][m]:.4g} / {te[name][m]:.4g}" for m in COEF) + " |")
+            lines.append("| worst (grey) | " + " | ".join(
+                f"{noise['data_distance']['train']['worst_value'][m]:.4g} / {noise['data_distance']['test']['worst_value'][m]:.4g}" for m in COEF) + " |")
+        lines += ["", "## Noise", "", "```", json.dumps({k: v for k, v in noise.items() if k != "validity_ladder"}, indent=2), "```"]
         if self.errors:
             lines += ["", "## Errors", ""] + [f"```\n{e}\n```" for e in self.errors]
         (NOTES / "summary.md").write_text("\n".join(lines) + "\n")
@@ -572,8 +626,8 @@ class _PickledPayload:
         return (print, ("this payload would have run code",))
 
 
-def grid(u8: np.ndarray, nrow: int = 8, scale: int = 3, gap: int = 2) -> np.ndarray:
-    n = min(u8.shape[0], nrow * nrow)
+def grid(u8: np.ndarray, nrow: int = 8, scale: int = 2, gap: int = 2, max_n: int = 32) -> np.ndarray:
+    n = min(u8.shape[0], max_n)
     rows = math.ceil(n / nrow)
     h, w = u8.shape[2] * scale, u8.shape[3] * scale
     canvas = np.full((rows * (h + gap) + gap, nrow * (w + gap) + gap, 3), 255, dtype=np.uint8)
@@ -610,7 +664,7 @@ def main() -> None:
             log("ERROR sweep " + traceback.format_exc())
             if not swd.CONFIG_PATH.exists():
                 cfg = {"lr": 1e-4, "steps": 3000, "batch": 64, "seed": 0, "fast_t2": 0.737, "two_step_t2": 0.737,
-                       "_note": "sweep failed; defaults used"}
+                       "lora_rank": swd.LORA_RANK, "_note": "sweep failed; defaults used"}
                 swd.CONFIG_PATH.write_text(json.dumps(cfg, indent=2))
             study.cfg = swd.reference_config()
     if "reference" in stages:
