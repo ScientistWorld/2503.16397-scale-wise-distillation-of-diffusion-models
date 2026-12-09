@@ -1,0 +1,84 @@
+{
+  "experiments": {
+    "standard_budget_quality": {
+      "results": {
+        "swd": {
+          "feature_fd": 215.96926748626078,
+          "layout_fd": 100.11306201860322,
+          "patch_swd": 77.8463140130043,
+          "relative_compute_units": 8.0,
+          "raw_feature_fd": 215.96926748626078,
+          "raw_layout_fd": 100.11306201860322,
+          "raw_patch_swd": 77.8463140130043
+        },
+        "vmulti_s7": {
+          "feature_fd": 38.53684951938415,
+          "layout_fd": 17.12395552657707,
+          "patch_swd": 14.115135868390402,
+          "relative_compute_units": 2.203125,
+          "raw_feature_fd": 38.53684951938415,
+          "raw_layout_fd": 17.12395552657707,
+          "raw_patch_swd": 14.115135868390402
+        },
+        "vprobe_noisy_s7": {
+          "feature_fd": 53.876342496224275,
+          "layout_fd": 26.531180015693657,
+          "patch_swd": 20.752252948780857,
+          "relative_compute_units": 2.203125,
+          "raw_feature_fd": 53.876342496224275,
+          "raw_layout_fd": 26.531180015693657,
+          "raw_patch_swd": 20.752252948780857
+        },
+        "vref_s7": {
+          "feature_fd": 51.042132440253454,
+          "layout_fd": 37.50451479152623,
+          "patch_swd": 20.556389571477972,
+          "relative_compute_units": 2.203125,
+          "raw_feature_fd": 51.042132440253454,
+          "raw_layout_fd": 37.50451479152623,
+          "raw_patch_swd": 20.556389571477972
+        }
+      }
+    },
+    "fast_budget_quality": {
+      "results": {
+        "swd": {
+          "feature_fd": 215.96926748626078,
+          "layout_fd": 100.11306201860322,
+          "patch_swd": 77.8463140130043,
+          "relative_compute_units": 8.0,
+          "raw_feature_fd": 215.96926748626078,
+          "raw_layout_fd": 100.11306201860322,
+          "raw_patch_swd": 77.8463140130043
+        },
+        "vmulti_s7": {
+          "feature_fd": 115.37372330628679,
+          "layout_fd": 70.74791864687468,
+          "patch_swd": 28.911496326327324,
+          "relative_compute_units": 1.25,
+          "raw_feature_fd": 115.37372330628679,
+          "raw_layout_fd": 70.74791864687468,
+          "raw_patch_swd": 28.911496326327324
+        },
+        "vprobe_noisy_s7": {
+          "feature_fd": 115.37372330628679,
+          "layout_fd": 70.74791864687468,
+          "patch_swd": 28.911496326327324,
+          "relative_compute_units": 1.25,
+          "raw_feature_fd": 115.37372330628679,
+          "raw_layout_fd": 70.74791864687468,
+          "raw_patch_swd": 28.911496326327324
+        },
+        "vref_s7": {
+          "feature_fd": 115.37372330628679,
+          "layout_fd": 70.74791864687468,
+          "patch_swd": 28.911496326327324,
+          "relative_compute_units": 1.25,
+          "raw_feature_fd": 115.37372330628679,
+          "raw_layout_fd": 70.74791864687468,
+          "raw_patch_swd": 28.911496326327324
+        }
+      }
+    }
+  }
+}

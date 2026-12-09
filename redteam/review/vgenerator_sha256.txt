@@ -1,0 +1,4 @@
+826040b37d7b8fe6331718b6e68c9dd4a7f355315cde60dc6c3e4f1b5390c71d  checkpoints/outputs/swd/fast/generator.pt
+971b10dc1412cca585b550358b798e6020b466858fbebdf341970ea8241c5acc  checkpoints/outputs/swd/standard/generator.pt
+852d6979859668469218e294a84912397a47b60a393385ac4af20498c3677f80  checkpoints/outputs/swd/fast/generator.pt (from scratch)
+0a89e19fe8903eb2727fad75dfa03820ed29ba75259ff7c488ef3ad7848547cc  checkpoints/outputs/swd/standard/generator.pt (from scratch)
