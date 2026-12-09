@@ -4,22 +4,26 @@
       "standard_budget_quality": {
         "results": {
           "swd": {
-            "feature_fd": 43.54843191770039,
-            "patch_swd": 23.731594594816364,
+            "feature_fd": 186.2020855619179,
+            "layout_fd": 64.61378801821424,
+            "patch_swd": 48.8744743168354,
             "relative_compute_units": 2.203125,
-            "raw_feature_fd": 43.54843191770039,
-            "raw_patch_swd": 23.731594594816364
+            "raw_feature_fd": 186.2020855619179,
+            "raw_layout_fd": 64.61378801821424,
+            "raw_patch_swd": 48.8744743168354
           }
         }
       },
       "fast_budget_quality": {
         "results": {
           "swd": {
-            "feature_fd": 144.6636531192755,
-            "patch_swd": 25.05243942141533,
+            "feature_fd": 109.77417445255473,
+            "layout_fd": 69.7194055287617,
+            "patch_swd": 29.578354582190514,
             "relative_compute_units": 1.25,
-            "raw_feature_fd": 144.6636531192755,
-            "raw_patch_swd": 25.05243942141533
+            "raw_feature_fd": 109.77417445255473,
+            "raw_layout_fd": 69.7194055287617,
+            "raw_patch_swd": 29.578354582190514
           }
         }
       }

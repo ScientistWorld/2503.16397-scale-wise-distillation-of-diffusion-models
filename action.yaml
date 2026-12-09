@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Resubmit after silent hang in job 0bc0a65b. Codec/teacher/reference sets reused; per-slice feature-FD instrument rebuilt as a 4-network ensemble (augmented) because single-network readings disagreed up to 2x between slices; all cached scores invalidated and recomputed. Study now has a progress watchdog and resumes automatically. Stages: smoke test, assets, study (sweep, 3 reference seeds, variants, shortcuts, noise, summary), install + score reference, agent-file checks."
+notes: "Resume round 3 after a node hang (job bee56006 was restarted by hive, then hung in the smoke test). Sweep, 3 reference seeds and all standard variants are cached; remaining: fast variants, shortcuts, validity ladder + per-level patch diagnostics, summary, install + scoring, agent-file checks. Every step now has a timeout and resumes."

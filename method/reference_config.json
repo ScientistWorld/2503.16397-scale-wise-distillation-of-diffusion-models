@@ -2,28 +2,31 @@
   "lr": 0.0001,
   "steps": 3000,
   "batch": 64,
-  "seed": 2,
+  "seed": 0,
+  "lora_rank": 8,
   "fast_t2": 0.737,
   "two_step_t2": 0.737,
   "_selection_on_train_slice": {
     "lr_normalized_score": {
-      "3e-05": 1.354589997354974,
-      "0.0001": 1.3173698251705277,
-      "0.0003": 2.185033282260688
+      "1e-05": 5.916673553419214,
+      "3e-05": 4.002802631091878,
+      "0.0001": 2.766377826496815,
+      "0.0003": 3.558686484454731,
+      "0.001": 4.443067846351709
     },
     "fast_t2_normalized_score": {
-      "0.737": 1.8335904140402977,
-      "0.548": 3.8221222428145536
+      "0.737": 3.205945996769999,
+      "0.548": 4.2521746913378955
     },
     "two_step_t2_normalized_score": {
-      "0.737": 1.7990422707199145,
-      "0.548": 2.4261055038375865
+      "0.737": 3.9185875557146543,
+      "0.548": 5.297919774598278
     },
-    "normalized_score": "feature_fd/teacher_fewstep + patch_swd/teacher_fewstep on the train slice (lower is better)"
+    "normalized_score": "sum over feature_fd, layout_fd, patch_swd of value / teacher_fewstep value, train slice (lower is better)"
   },
   "_canonical_seed_by_train_median": {
-    "0": 1.4824495970597784,
-    "1": 1.9849928627393547,
-    "2": 1.958373339141232
+    "0": 2.8984074780864804,
+    "1": 2.8210909171126866,
+    "2": 3.1436159941175443
   }
 }
