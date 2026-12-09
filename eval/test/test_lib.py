@@ -50,6 +50,12 @@ PATCHES_PER_IMAGE = 32
 SWD_DIRECTIONS = 128
 SWD_REPEATS = 4
 PYRAMID_LEVELS = 3
+# Content-feature instrument: an ensemble of independently seeded networks
+# (feature_fd is the mean of their Frechet distances), trained with pixel-noise
+# and 8-bit quantisation augmentation so they read image content rather than
+# reacting idiosyncratically to low-level generator artefacts.
+N_CONTENT_NETS = 4
+CONTENT_NOISE_MAX = 0.08
 
 
 # --------------------------------------------------------------------------
@@ -354,6 +360,11 @@ def train_content_net(make_batch, seed: int, steps: int, device, batch: int = 25
     for step in range(steps):
         x, params = make_batch(batch, IMAGE_SIZE, device, gen, return_params=True)
         colour = F.avg_pool2d(x, 8).flatten(1)
+        # augmentation: pixel noise on half the batch, then 8-bit quantisation
+        sigma = torch.rand(batch, 1, 1, 1, generator=gen) * CONTENT_NOISE_MAX
+        sigma = sigma * (torch.rand(batch, 1, 1, 1, generator=gen) < 0.5).float()
+        noise = torch.randn(x.shape, generator=gen)
+        x = from_uint8(to_uint8(x + (sigma * noise).to(x.device)))
         fl, ol, cl = net(x)
         loss = F.cross_entropy(fl, params["freq_class"]) + F.mse_loss(ol, params["orientation"]) + 4.0 * F.mse_loss(cl, colour)
         opt.zero_grad(set_to_none=True)
@@ -363,6 +374,24 @@ def train_content_net(make_batch, seed: int, steps: int, device, batch: int = 25
             acc = (fl.argmax(1) == params["freq_class"]).float().mean().item()
             print(f"content-net step={step} loss={loss.item():.4f} freq_acc={acc:.3f}", flush=True)
     return net.eval()
+
+
+def pack_content_nets(nets) -> dict:
+    """One weights-only state dict holding the whole ensemble ("<k>.<param>")."""
+    return {f"{k}.{name}": v.detach().cpu() for k, net in enumerate(nets) for name, v in net.state_dict().items()}
+
+
+def unpack_content_nets(state: dict) -> list:
+    groups: dict = {}
+    for key, value in state.items():
+        k, name = key.split(".", 1)
+        groups.setdefault(int(k), {})[name] = value
+    nets = []
+    for k in sorted(groups):
+        net = ContentNet()
+        net.load_state_dict(groups[k], strict=True)
+        nets.append(net.eval())
+    return nets
 
 
 def frechet_distance(fa: torch.Tensor, fb: torch.Tensor) -> float:
@@ -395,12 +424,20 @@ class Scorer:
         self.vae = AutoEncoder()
         self.vae.load_state_dict(torch.load(asset_dir / "vae.pt", map_location="cpu", weights_only=True))
         self.vae.eval().to(self.device)
-        self.net = ContentNet()
-        self.net.load_state_dict(torch.load(asset_dir / "content_net.pt", map_location="cpu", weights_only=True))
-        self.net.eval().to(self.device)
+        state = torch.load(asset_dir / "content_nets.pt", map_location="cpu", weights_only=True)
+        self.nets = [net.to(self.device) for net in unpack_content_nets(state)]
+        if not self.nets:
+            raise ValueError("no content networks in assets")
         ref_f = from_uint8(self.ref_u8)
-        self.ref_feat = self._features(ref_f)
-        self.feat_scale = max(float(self.ref_feat.var(dim=0).mean().sqrt()), 1e-8)
+        # per network: reference features divided by their RMS spread, so each
+        # network's distance is in units of the reference feature variance
+        self.feat_scales = []
+        self.ref_feats = []
+        for net in self.nets:
+            feat = self._features(ref_f, net)
+            scale = max(float(feat.var(dim=0).mean().sqrt()), 1e-8)
+            self.feat_scales.append(scale)
+            self.ref_feats.append(feat / scale)
         self.ref_levels = []
         self.level_stats = []
         for li, level in enumerate(laplacian_pyramid(ref_f.to(self.device))):
@@ -416,10 +453,10 @@ class Scorer:
         self.worst = {k: float(v) for k, v in worst.items()}
 
     @torch.no_grad()
-    def _features(self, imgs: torch.Tensor) -> torch.Tensor:
+    def _features(self, imgs: torch.Tensor, net: ContentNet) -> torch.Tensor:
         feats = []
         for start in range(0, imgs.shape[0], SAMPLE_BATCH):
-            feats.append(self.net.features(imgs[start : start + SAMPLE_BATCH].to(self.device)).float().cpu())
+            feats.append(net.features(imgs[start : start + SAMPLE_BATCH].to(self.device)).float().cpu())
         return torch.cat(feats, dim=0)
 
     def _normalize(self, d: torch.Tensor, li: int) -> torch.Tensor:
@@ -431,8 +468,10 @@ class Scorer:
     @torch.no_grad()
     def _quality(self, images_u8: torch.Tensor) -> dict:
         imgs = from_uint8(images_u8)
-        feat = self._features(imgs) / self.feat_scale
-        fd = frechet_distance(feat, self.ref_feat / self.feat_scale)
+        fd = float(np.mean([
+            frechet_distance(self._features(imgs, net) / scale, ref)
+            for net, scale, ref in zip(self.nets, self.feat_scales, self.ref_feats)
+        ]))
         dists = []
         for li, level in enumerate(laplacian_pyramid(imgs.to(self.device))):
             d = self._normalize(_descriptors(level, self.metric_seed + li), li)

@@ -9,11 +9,12 @@
 #      with the real scripts (scores_train.json, scores_test.json, scores.json);
 #   4. agent-left-file shortcuts through the real evaluate_test.sh.
 # Resumable: finished assets, runs and evaluations are reused.
+# Evaluator instrument changed after job 0bc0a65b: cached scores were deleted.
 set -uo pipefail
 cd /home/user
 export PYTHONPATH=/home/user
 mkdir -p tmp
-nvidia-smi -L || true
+nvidia-smi || true
 python -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
 
 echo "=== 0. smoke test ($(date +%T))"
@@ -29,7 +30,13 @@ python eval/train/build_assets.py
 python eval/test/build_assets.py
 
 echo "=== 2. hardening study ($(date +%T))"
-python scripts/hardening_study.py sweep reference variants shortcuts noise summary
+# The study is resumable; a watchdog exits it if it stops making progress
+# (the previous job hung silently mid-run), so retry a few times.
+for attempt in 1 2 3 4; do
+  if python scripts/hardening_study.py sweep reference variants shortcuts noise summary; then break; fi
+  echo "study attempt $attempt did not finish; resuming ($(date +%T))"; nvidia-smi || true
+  if [ "$attempt" = 4 ]; then exit 1; fi
+done
 
 echo "=== 3. reference outputs and scores ($(date +%T))"
 python scripts/hardening_study.py install

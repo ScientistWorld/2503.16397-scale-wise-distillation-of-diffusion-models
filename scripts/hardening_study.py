@@ -16,6 +16,7 @@ same Scorer/evaluate_output_dir code the slice evaluators use.
 
 from __future__ import annotations
 
+import faulthandler
 import importlib.util
 import json
 import math
@@ -52,8 +53,12 @@ COEF = {"feature_fd": 1.0, "patch_swd": 1.0}
 PREVIEW_RUNS = {"ref_s0", "sc_teacher_two_step", "sc_teacher_low_noise_schedule", "var_weaker_noisy_upsampling_s0"}
 
 
+WATCHDOG_SEC = 1200  # no study progress line for this long = hung: dump stacks and exit (run.sh resumes)
+
+
 def log(msg: str) -> None:
     print(f"[study {time.strftime('%H:%M:%S')}] {msg}", flush=True)
+    faulthandler.dump_traceback_later(WATCHDOG_SEC, exit=True)
 
 
 def load_eval(split: str):
@@ -98,10 +103,15 @@ class Study:
         return self.scorers[key]
 
     def train(self, out: Path, scales, timesteps, *, steps=None, lr=None, seed=0, **kw) -> None:
-        if (out / "generator.pt").exists():
-            return
         steps = self.steps if steps is None else (min(steps, 6) if SMOKE else steps)
         lr = float(self.cfg["lr"]) if lr is None else lr
+        meta_path = out / "train_meta.json"
+        if meta_path.exists() and (out / "generator.pt").exists() and (out / "schedule.json").exists():
+            old = json.loads(meta_path.read_text())
+            want = {"scales": list(scales), "timesteps": list(timesteps), "steps": steps, "lr": lr, "seed": seed, **kw}
+            if all(old.get(k) == v for k, v in want.items()):
+                return
+            log(f"retraining {out.relative_to(RUNS)}: cached run has a different config")
         log(f"train {out.relative_to(RUNS)} scales={scales} t={timesteps} steps={steps} lr={lr} seed={seed} {kw}")
         student, losses = swd.train_student(
             self.teacher, self.vae, self.synth, list(timesteps), list(scales),
@@ -110,6 +120,8 @@ class Study:
         save_submission(out, student, list(timesteps), list(scales), kw.get("transition", "clean"))
         meta = {"scales": list(scales), "timesteps": list(timesteps), "steps": steps, "lr": lr, "seed": seed, **kw, "loss_curve": losses}
         (out / "train_meta.json").write_text(json.dumps(meta, indent=2))
+        for stale in SCORES.glob(f"{out.relative_to(RUNS).parts[0]}__*.json"):
+            stale.unlink()  # cached evaluations of this run are out of date
 
     def teacher_submission(self, out: Path, scales, timesteps, transition="clean") -> None:
         if not (out / "generator.pt").exists():
@@ -512,6 +524,21 @@ class Study:
         lines += ["", "## Baselines by seed (test)", ""]
         for k, v in baselines.items():
             lines.append(f"- {k}: " + "; ".join(f"fd {e['feature_fd']:.4g} / pswd {e['patch_swd']:.4g} / raw fd {e['raw_feature_fd']:.4g} / raw pswd {e['raw_patch_swd']:.4g} / cu {e['relative_compute_units']:.4g}" for e in v))
+        lines += ["", "## Slice consistency (same submissions, train vs test instrument)", "",
+                  "| run | method.op | fd train | fd test | pswd train | pswd test |", "|---|---|---|---|---|---|"]
+        for k in SEEDS:
+            for name in (f"ref_s{k}__train.json", f"ref_s{k}__test.json"):
+                if not (SCORES / name).exists():
+                    break
+            else:
+                tr = json.loads((SCORES / f"ref_s{k}__train.json").read_text())
+                te = json.loads((SCORES / f"ref_s{k}__test.json").read_text())
+                for op in EXP:
+                    for method, e in te["scores"]["experiments"][EXP[op]]["results"].items():
+                        t = tr["scores"]["experiments"][EXP[op]]["results"].get(method)
+                        if t:
+                            lines.append(f"| ref_s{k} | {method}.{op} | {t['raw_feature_fd']:.4g} | {e['raw_feature_fd']:.4g} | "
+                                         f"{t['raw_patch_swd']:.4g} | {e['raw_patch_swd']:.4g} |")
         lines += ["", "## Noise", "", "```", json.dumps(noise, indent=2), "```"]
         if self.errors:
             lines += ["", "## Errors", ""] + [f"```\n{e}\n```" for e in self.errors]
@@ -571,6 +598,7 @@ def write_png(path: Path, arr: np.ndarray) -> None:
 
 def main() -> None:
     torch.backends.cudnn.benchmark = False
+    faulthandler.dump_traceback_later(WATCHDOG_SEC, exit=True)
     study = Study()
     stages = sys.argv[1:] or ["sweep", "reference", "variants", "shortcuts", "noise", "summary"]
     noise: dict = {}
@@ -602,6 +630,7 @@ def main() -> None:
     if "install" in stages:
         study.install_reference_outputs()
     log(f"done; {len(study.errors)} error(s)")
+    faulthandler.cancel_dump_traceback_later()
 
 
 if __name__ == "__main__":

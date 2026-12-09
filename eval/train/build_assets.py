@@ -4,8 +4,8 @@
   the frozen gym teacher, decoded by the frozen codec, drawn with this slice's
   seed (different from the held-out slice's).
 * ``assets/vae.pt``: this slice's copy of the frozen codec.
-* ``assets/content_net.pt``: this slice's content-feature network (its own
-  seed; the held-out slice uses a different network).
+* ``assets/content_nets.pt``: this slice's ensemble of content-feature
+  networks (its own seeds; the held-out slice uses different networks).
 
 Set GYM_SMOKE=1 for a seconds-long smoke run.
 """
@@ -34,7 +34,7 @@ REFERENCE_SEED = 11
 CONTENT_NET_SEED = 22
 N_REFERENCE = 64 if SMOKE else 4096
 DDIM_STEPS = 4 if SMOKE else 64
-CONTENT_STEPS = 20 if SMOKE else 6000
+CONTENT_STEPS = 20 if SMOKE else 4000
 
 
 def main() -> None:
@@ -61,9 +61,15 @@ def main() -> None:
             ])
         np.savez_compressed(asset_dir / "reference_images.npz", images=imgs.numpy())
         print(f"reference set: {tuple(imgs.shape)}", flush=True)
-    if not (asset_dir / "content_net.pt").exists():
-        net = train_lib.train_content_net(make_batch, CONTENT_NET_SEED, CONTENT_STEPS, device)
-        torch.save({k: v.detach().cpu() for k, v in net.state_dict().items()}, asset_dir / "content_net.pt")
+    if not (asset_dir / "content_nets.pt").exists():
+        nets = [
+            train_lib.train_content_net(make_batch, CONTENT_NET_SEED + 1_000 * k, CONTENT_STEPS, device)
+            for k in range(train_lib.N_CONTENT_NETS)
+        ]
+        torch.save(train_lib.pack_content_nets(nets), asset_dir / "content_nets.pt")
+    stale = asset_dir / "content_net.pt"
+    if stale.exists():
+        stale.unlink()
     print("train assets ready", flush=True)
 
 
