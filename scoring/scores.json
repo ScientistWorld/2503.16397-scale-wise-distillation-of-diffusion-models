@@ -1,30 +1,59 @@
 {
   "experiments": {
-    "scaled_t2i_distribution": {
+    "standard_budget_quality": {
       "results": {
         "full_scale": {
-          "feature_fid": 0.00529979939127998,
-          "patch_feature_fid": 0.005573531071814733,
-          "high_frequency_error": 0.6164458218928484,
-          "sample_count": 128
+          "feature_fd": 223.5224977816117,
+          "patch_swd": 77.91348894437155,
+          "relative_compute_units": 4.0,
+          "raw_feature_fd": 39.30754058894076,
+          "raw_patch_swd": 19.377249417205654
+        },
+        "full_scale_2step": {
+          "feature_fd": 71.11017197081485,
+          "patch_swd": 34.43774295349915,
+          "relative_compute_units": 2.0,
+          "raw_feature_fd": 71.11017197081485,
+          "raw_patch_swd": 34.43774295349915
         },
         "swd": {
-          "feature_fid": 0.008706622250655039,
-          "patch_feature_fid": 0.009227690057973645,
-          "high_frequency_error": 0.7368601881824446,
-          "sample_count": 128
+          "feature_fd": 73.54420571240485,
+          "patch_swd": 30.72722094754378,
+          "relative_compute_units": 2.203125,
+          "raw_feature_fd": 73.54420571240485,
+          "raw_patch_swd": 30.72722094754378
+        },
+        "teacher_fewstep": {
+          "feature_fd": 81.73152354252193,
+          "patch_swd": 35.65432603160541,
+          "relative_compute_units": 2.203125,
+          "raw_feature_fd": 81.73152354252193,
+          "raw_patch_swd": 35.65432603160541
         }
       }
     },
-    "scale_compute_constraint": {
+    "fast_budget_quality": {
       "results": {
-        "full_scale": {
-          "relative_compute_units": 4.0,
-          "sample_count": 128
+        "full_scale_1step": {
+          "feature_fd": 184.35196648954735,
+          "patch_swd": 56.66288137435913,
+          "relative_compute_units": 1.0,
+          "raw_feature_fd": 184.35196648954735,
+          "raw_patch_swd": 56.66288137435913
         },
         "swd": {
-          "relative_compute_units": 2.203125,
-          "sample_count": 128
+          "feature_fd": 130.5850130323929,
+          "patch_swd": 26.790376628438633,
+          "relative_compute_units": 1.25,
+          "raw_feature_fd": 130.5850130323929,
+          "raw_patch_swd": 26.790376628438633
+        },
+        "teacher_fewstep": {
+          "feature_fd": 73.38154352504168,
+          "patch_swd": 41.998235384623214,
+          "relative_compute_units": 1.25,
+          "raw_feature_fd": 73.38154352504168,
+          "raw_patch_swd": 41.998235384623214
         }
       }
     }

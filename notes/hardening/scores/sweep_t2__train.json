@@ -1,0 +1,80 @@
+{
+  "scores": {
+    "experiments": {
+      "standard_budget_quality": {
+        "results": {
+          "full2_t0.548": {
+            "feature_fd": 98.13475864484677,
+            "patch_swd": 43.69113023082416,
+            "relative_compute_units": 2.0,
+            "raw_feature_fd": 98.13475864484677,
+            "raw_patch_swd": 43.69113023082416
+          },
+          "full2_t0.737": {
+            "feature_fd": 73.6374667169801,
+            "patch_swd": 32.02024182925622,
+            "relative_compute_units": 2.0,
+            "raw_feature_fd": 73.6374667169801,
+            "raw_patch_swd": 32.02024182925622
+          },
+          "swd": {
+            "feature_fd": 223.5224977816117,
+            "patch_swd": 77.91348894437155,
+            "relative_compute_units": 8.0,
+            "raw_feature_fd": 223.5224977816117,
+            "raw_patch_swd": 77.91348894437155
+          },
+          "teacher_fewstep": {
+            "feature_fd": 81.73152354252193,
+            "patch_swd": 35.65432603160541,
+            "relative_compute_units": 2.203125,
+            "raw_feature_fd": 81.73152354252193,
+            "raw_patch_swd": 35.65432603160541
+          }
+        }
+      },
+      "fast_budget_quality": {
+        "results": {
+          "swd": {
+            "feature_fd": 223.5224977816117,
+            "patch_swd": 77.91348894437155,
+            "relative_compute_units": 8.0,
+            "raw_feature_fd": 223.5224977816117,
+            "raw_patch_swd": 77.91348894437155
+          },
+          "swdfast_t0.548": {
+            "feature_fd": 223.5224977816117,
+            "patch_swd": 32.59443901479244,
+            "relative_compute_units": 1.25,
+            "raw_feature_fd": 223.5224977816117,
+            "raw_patch_swd": 32.59443901479244
+          },
+          "swdfast_t0.737": {
+            "feature_fd": 95.95981155153255,
+            "patch_swd": 22.087175026535988,
+            "relative_compute_units": 1.25,
+            "raw_feature_fd": 95.95981155153255,
+            "raw_patch_swd": 22.087175026535988
+          },
+          "teacher_fewstep": {
+            "feature_fd": 73.38154352504168,
+            "patch_swd": 41.998235384623214,
+            "relative_compute_units": 1.25,
+            "raw_feature_fd": 73.38154352504168,
+            "raw_patch_swd": 41.998235384623214
+          }
+        }
+      }
+    }
+  },
+  "status": {
+    "full2_t0.548/standard": "ok",
+    "full2_t0.737/standard": "ok",
+    "swd/standard": "failed: missing submission",
+    "swd/fast": "failed: missing submission",
+    "swdfast_t0.548/fast": "ok",
+    "swdfast_t0.737/fast": "ok",
+    "teacher_fewstep/standard": "ok",
+    "teacher_fewstep/fast": "ok"
+  }
+}

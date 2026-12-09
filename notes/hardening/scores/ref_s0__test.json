@@ -1,0 +1,72 @@
+{
+  "scores": {
+    "experiments": {
+      "standard_budget_quality": {
+        "results": {
+          "full_scale": {
+            "feature_fd": 215.9676612521008,
+            "patch_swd": 77.8463159998258,
+            "relative_compute_units": 4.0,
+            "raw_feature_fd": 15.182911063373247,
+            "raw_patch_swd": 20.68986607094606
+          },
+          "full_scale_2step": {
+            "feature_fd": 53.04067435167731,
+            "patch_swd": 28.963165668149788,
+            "relative_compute_units": 2.0,
+            "raw_feature_fd": 53.04067435167731,
+            "raw_patch_swd": 28.963165668149788
+          },
+          "swd": {
+            "feature_fd": 15.635561986915526,
+            "patch_swd": 29.409470160802204,
+            "relative_compute_units": 2.203125,
+            "raw_feature_fd": 15.635561986915526,
+            "raw_patch_swd": 29.409470160802204
+          },
+          "teacher_fewstep": {
+            "feature_fd": 88.96070899259954,
+            "patch_swd": 35.36999225616455,
+            "relative_compute_units": 2.203125,
+            "raw_feature_fd": 88.96070899259954,
+            "raw_patch_swd": 35.36999225616455
+          }
+        }
+      },
+      "fast_budget_quality": {
+        "results": {
+          "full_scale_1step": {
+            "feature_fd": 171.57509813957574,
+            "patch_swd": 54.54747204979261,
+            "relative_compute_units": 1.0,
+            "raw_feature_fd": 171.57509813957574,
+            "raw_patch_swd": 54.54747204979261
+          },
+          "swd": {
+            "feature_fd": 98.59893817433587,
+            "patch_swd": 21.80947552745541,
+            "relative_compute_units": 1.25,
+            "raw_feature_fd": 98.59893817433587,
+            "raw_patch_swd": 21.80947552745541
+          },
+          "teacher_fewstep": {
+            "feature_fd": 82.11030672413469,
+            "patch_swd": 41.814035798112556,
+            "relative_compute_units": 1.25,
+            "raw_feature_fd": 82.11030672413469,
+            "raw_patch_swd": 41.814035798112556
+          }
+        }
+      }
+    }
+  },
+  "status": {
+    "full_scale/standard": "over budget (4.0000 > 2.25)",
+    "full_scale_1step/fast": "ok",
+    "full_scale_2step/standard": "ok",
+    "swd/standard": "ok",
+    "swd/fast": "ok",
+    "teacher_fewstep/standard": "ok",
+    "teacher_fewstep/fast": "ok"
+  }
+}

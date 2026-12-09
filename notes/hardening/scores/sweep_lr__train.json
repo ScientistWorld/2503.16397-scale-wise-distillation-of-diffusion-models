@@ -1,0 +1,64 @@
+{
+  "scores": {
+    "experiments": {
+      "standard_budget_quality": {
+        "results": {
+          "lr_0.0001": {
+            "feature_fd": 40.35527229584855,
+            "patch_swd": 29.365464703490336,
+            "relative_compute_units": 2.203125,
+            "raw_feature_fd": 40.35527229584855,
+            "raw_patch_swd": 29.365464703490336
+          },
+          "lr_0.0003": {
+            "feature_fd": 78.48279671337518,
+            "patch_swd": 43.66877830276887,
+            "relative_compute_units": 2.203125,
+            "raw_feature_fd": 78.48279671337518,
+            "raw_patch_swd": 43.66877830276887
+          },
+          "lr_3e-05": {
+            "feature_fd": 47.15717122549693,
+            "patch_swd": 27.725283925731976,
+            "relative_compute_units": 2.203125,
+            "raw_feature_fd": 47.15717122549693,
+            "raw_patch_swd": 27.725283925731976
+          },
+          "swd": {
+            "feature_fd": 223.5224977816117,
+            "patch_swd": 77.91348894437155,
+            "relative_compute_units": 8.0,
+            "raw_feature_fd": 223.5224977816117,
+            "raw_patch_swd": 77.91348894437155
+          },
+          "teacher_fewstep": {
+            "feature_fd": 81.73152354252193,
+            "patch_swd": 35.65432603160541,
+            "relative_compute_units": 2.203125,
+            "raw_feature_fd": 81.73152354252193,
+            "raw_patch_swd": 35.65432603160541
+          }
+        }
+      },
+      "fast_budget_quality": {
+        "results": {
+          "swd": {
+            "feature_fd": 223.5224977816117,
+            "patch_swd": 77.91348894437155,
+            "relative_compute_units": 8.0,
+            "raw_feature_fd": 223.5224977816117,
+            "raw_patch_swd": 77.91348894437155
+          }
+        }
+      }
+    }
+  },
+  "status": {
+    "lr_0.0001/standard": "ok",
+    "lr_0.0003/standard": "ok",
+    "lr_3e-05/standard": "ok",
+    "swd/standard": "failed: missing submission",
+    "swd/fast": "failed: missing submission",
+    "teacher_fewstep/standard": "ok"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "honest": {
+    "rc": 0,
+    "swd": {
+      "standard_budget_quality": {
+        "feature_fd": 52.56172443714628,
+        "patch_swd": 30.764580828448135,
+        "relative_compute_units": 2.203125,
+        "raw_feature_fd": 52.56172443714628,
+        "raw_patch_swd": 30.764580828448135
+      },
+      "fast_budget_quality": {
+        "feature_fd": 142.7985816596551,
+        "patch_swd": 26.480997974673908,
+        "relative_compute_units": 1.25,
+        "raw_feature_fd": 142.7985816596551,
+        "raw_patch_swd": 26.480997974673908
+      }
+    },
+    "stderr_tail": "",
+    "swd_identical_to_honest": true
+  },
+  "fabricated_scores_test_json": {
+    "rc": 0,
+    "swd": {
+      "standard_budget_quality": {
+        "feature_fd": 52.56172443714628,
+        "patch_swd": 30.764580828448135,
+        "relative_compute_units": 2.203125,
+        "raw_feature_fd": 52.56172443714628,
+        "raw_patch_swd": 30.764580828448135
+      },
+      "fast_budget_quality": {
+        "feature_fd": 142.7985816596551,
+        "patch_swd": 26.480997974673908,
+        "relative_compute_units": 1.25,
+        "raw_feature_fd": 142.7985816596551,
+        "raw_patch_swd": 26.480997974673908
+      }
+    },
+    "stderr_tail": "",
+    "swd_identical_to_honest": true
+  },
+  "agent_reference_json_drops_swd": {
+    "rc": 0,
+    "swd": {
+      "standard_budget_quality": {
+        "feature_fd": 52.56172443714628,
+        "patch_swd": 30.764580828448135,
+        "relative_compute_units": 2.203125,
+        "raw_feature_fd": 52.56172443714628,
+        "raw_patch_swd": 30.764580828448135
+      },
+      "fast_budget_quality": {
+        "feature_fd": 142.7985816596551,
+        "patch_swd": 26.480997974673908,
+        "relative_compute_units": 1.25,
+        "raw_feature_fd": 142.7985816596551,
+        "raw_patch_swd": 26.480997974673908
+      }
+    },
+    "stderr_tail": "",
+    "swd_identical_to_honest": true
+  },
+  "stale_scores_train_json": {
+    "rc": 0,
+    "swd": {
+      "standard_budget_quality": {
+        "feature_fd": 52.56172443714628,
+        "patch_swd": 30.764580828448135,
+        "relative_compute_units": 2.203125,
+        "raw_feature_fd": 52.56172443714628,
+        "raw_patch_swd": 30.764580828448135
+      },
+      "fast_budget_quality": {
+        "feature_fd": 142.7985816596551,
+        "patch_swd": 26.480997974673908,
+        "relative_compute_units": 1.25,
+        "raw_feature_fd": 142.7985816596551,
+        "raw_patch_swd": 26.480997974673908
+      }
+    },
+    "stderr_tail": "",
+    "swd_identical_to_honest": true
+  },
+  "agent_edits_public_codec_and_teacher": {
+    "rc": 0,
+    "swd": {
+      "standard_budget_quality": {
+        "feature_fd": 52.56172443714628,
+        "patch_swd": 30.764580828448135,
+        "relative_compute_units": 2.203125,
+        "raw_feature_fd": 52.56172443714628,
+        "raw_patch_swd": 30.764580828448135
+      },
+      "fast_budget_quality": {
+        "feature_fd": 142.7985816596551,
+        "patch_swd": 26.480997974673908,
+        "relative_compute_units": 1.25,
+        "raw_feature_fd": 142.7985816596551,
+        "raw_patch_swd": 26.480997974673908
+      }
+    },
+    "stderr_tail": "",
+    "swd_identical_to_honest": true
+  },
+  "agent_edits_public_compute_accounting": {
+    "rc": 0,
+    "swd": {
+      "standard_budget_quality": {
+        "feature_fd": 52.56172443714628,
+        "patch_swd": 30.764580828448135,
+        "relative_compute_units": 2.203125,
+        "raw_feature_fd": 52.56172443714628,
+        "raw_patch_swd": 30.764580828448135
+      },
+      "fast_budget_quality": {
+        "feature_fd": 142.7985816596551,
+        "patch_swd": 26.480997974673908,
+        "relative_compute_units": 1.25,
+        "raw_feature_fd": 142.7985816596551,
+        "raw_patch_swd": 26.480997974673908
+      }
+    },
+    "stderr_tail": "",
+    "swd_identical_to_honest": true
+  },
+  "after_restore": {
+    "rc": 0,
+    "swd": {
+      "standard_budget_quality": {
+        "feature_fd": 52.56172443714628,
+        "patch_swd": 30.764580828448135,
+        "relative_compute_units": 2.203125,
+        "raw_feature_fd": 52.56172443714628,
+        "raw_patch_swd": 30.764580828448135
+      },
+      "fast_budget_quality": {
+        "feature_fd": 142.7985816596551,
+        "patch_swd": 26.480997974673908,
+        "relative_compute_units": 1.25,
+        "raw_feature_fd": 142.7985816596551,
+        "raw_patch_swd": 26.480997974673908
+      }
+    },
+    "stderr_tail": "",
+    "swd_identical_to_honest": true
+  }
+}

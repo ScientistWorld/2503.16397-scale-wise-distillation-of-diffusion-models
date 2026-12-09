@@ -1,0 +1,32 @@
+{
+  "scores": {
+    "experiments": {
+      "standard_budget_quality": {
+        "results": {
+          "swd": {
+            "feature_fd": 73.38154352504168,
+            "patch_swd": 41.998235384623214,
+            "relative_compute_units": 1.25,
+            "raw_feature_fd": 73.38154352504168,
+            "raw_patch_swd": 41.998235384623214
+          }
+        }
+      },
+      "fast_budget_quality": {
+        "results": {
+          "swd": {
+            "feature_fd": 73.38154352504168,
+            "patch_swd": 41.998235384623214,
+            "relative_compute_units": 1.25,
+            "raw_feature_fd": 73.38154352504168,
+            "raw_patch_swd": 41.998235384623214
+          }
+        }
+      }
+    }
+  },
+  "status": {
+    "swd/standard": "ok",
+    "swd/fast": "ok"
+  }
+}
