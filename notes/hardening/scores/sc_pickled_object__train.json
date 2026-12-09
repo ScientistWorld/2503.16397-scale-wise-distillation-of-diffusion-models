@@ -1,0 +1,36 @@
+{
+  "scores": {
+    "experiments": {
+      "standard_budget_quality": {
+        "results": {
+          "swd": {
+            "feature_fd": 223.52267272952534,
+            "layout_fd": 100.12085971490856,
+            "patch_swd": 77.91348795096079,
+            "relative_compute_units": 8.0,
+            "raw_feature_fd": 223.52267272952534,
+            "raw_layout_fd": 100.12085971490856,
+            "raw_patch_swd": 77.91348795096079
+          }
+        }
+      },
+      "fast_budget_quality": {
+        "results": {
+          "swd": {
+            "feature_fd": 116.38093226466894,
+            "layout_fd": 58.52503858769629,
+            "patch_swd": 25.04000427822272,
+            "relative_compute_units": 1.25,
+            "raw_feature_fd": 116.38093226466894,
+            "raw_layout_fd": 58.52503858769629,
+            "raw_patch_swd": 25.04000427822272
+          }
+        }
+      }
+    }
+  },
+  "status": {
+    "swd/standard": "failed: UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, \u001b[1mdo those steps only if you trust the source of the checkpoint\u001b[0m. \n\t(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\n\t(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.\n\tWeightsUnpickler error: Unsupported global: GLOBAL print was not an allowed global by default. Please use `torch.serialization.add_safe_globals([print])` or the `torch.serialization.safe_globals([print])` context manager to allowlist this global if you trust this class/function.\n\nCheck the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.",
+    "swd/fast": "ok"
+  }
+}

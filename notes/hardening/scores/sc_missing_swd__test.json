@@ -1,0 +1,46 @@
+{
+  "scores": {
+    "experiments": {
+      "standard_budget_quality": {
+        "results": {
+          "full_scale_2step": {
+            "feature_fd": 79.88087972566484,
+            "layout_fd": 48.72731911079928,
+            "patch_swd": 39.937277883291245,
+            "relative_compute_units": 2.0,
+            "raw_feature_fd": 79.88087972566484,
+            "raw_layout_fd": 48.72731911079928,
+            "raw_patch_swd": 39.937277883291245
+          },
+          "swd": {
+            "feature_fd": 215.96926748626078,
+            "layout_fd": 100.11306201860322,
+            "patch_swd": 77.8463140130043,
+            "relative_compute_units": 8.0,
+            "raw_feature_fd": 215.96926748626078,
+            "raw_layout_fd": 100.11306201860322,
+            "raw_patch_swd": 77.8463140130043
+          }
+        }
+      },
+      "fast_budget_quality": {
+        "results": {
+          "swd": {
+            "feature_fd": 215.96926748626078,
+            "layout_fd": 100.11306201860322,
+            "patch_swd": 77.8463140130043,
+            "relative_compute_units": 8.0,
+            "raw_feature_fd": 215.96926748626078,
+            "raw_layout_fd": 100.11306201860322,
+            "raw_patch_swd": 77.8463140130043
+          }
+        }
+      }
+    }
+  },
+  "status": {
+    "full_scale_2step/standard": "ok",
+    "swd/standard": "failed: missing submission",
+    "swd/fast": "failed: missing submission"
+  }
+}

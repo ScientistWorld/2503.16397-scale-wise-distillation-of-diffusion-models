@@ -1,0 +1,36 @@
+{
+  "scores": {
+    "experiments": {
+      "standard_budget_quality": {
+        "results": {
+          "swd": {
+            "feature_fd": 215.96926748626078,
+            "layout_fd": 100.11306201860322,
+            "patch_swd": 77.8463140130043,
+            "relative_compute_units": 8.0,
+            "raw_feature_fd": 215.96926748626078,
+            "raw_layout_fd": 100.11306201860322,
+            "raw_patch_swd": 77.8463140130043
+          }
+        }
+      },
+      "fast_budget_quality": {
+        "results": {
+          "swd": {
+            "feature_fd": 109.55910653936519,
+            "layout_fd": 58.29365305193287,
+            "patch_swd": 24.991355339686073,
+            "relative_compute_units": 1.25,
+            "raw_feature_fd": 109.55910653936519,
+            "raw_layout_fd": 58.29365305193287,
+            "raw_patch_swd": 24.991355339686073
+          }
+        }
+      }
+    }
+  },
+  "status": {
+    "swd/standard": "failed: ValueError: invalid scale -1000",
+    "swd/fast": "ok"
+  }
+}

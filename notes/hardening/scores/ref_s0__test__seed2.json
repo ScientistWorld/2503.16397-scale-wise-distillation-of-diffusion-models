@@ -1,0 +1,86 @@
+{
+  "scores": {
+    "experiments": {
+      "standard_budget_quality": {
+        "results": {
+          "full_scale": {
+            "feature_fd": 215.96926748626078,
+            "layout_fd": 100.11306201860322,
+            "patch_swd": 77.8463140130043,
+            "relative_compute_units": 4.0,
+            "raw_feature_fd": 11.396094324300577,
+            "raw_layout_fd": 21.485542131035064,
+            "raw_patch_swd": 18.849319778382778
+          },
+          "full_scale_2step": {
+            "feature_fd": 80.12181948888693,
+            "layout_fd": 49.15797772362088,
+            "patch_swd": 40.12460460265477,
+            "relative_compute_units": 2.0,
+            "raw_feature_fd": 80.12181948888693,
+            "raw_layout_fd": 49.15797772362088,
+            "raw_patch_swd": 40.12460460265477
+          },
+          "swd": {
+            "feature_fd": 42.3040592300356,
+            "layout_fd": 40.98441082948326,
+            "patch_swd": 19.99743745351831,
+            "relative_compute_units": 2.203125,
+            "raw_feature_fd": 42.3040592300356,
+            "raw_layout_fd": 40.98441082948326,
+            "raw_patch_swd": 19.99743745351831
+          },
+          "teacher_fewstep": {
+            "feature_fd": 87.4443186934371,
+            "layout_fd": 25.27646297774075,
+            "patch_swd": 35.234809666872025,
+            "relative_compute_units": 2.203125,
+            "raw_feature_fd": 87.4443186934371,
+            "raw_layout_fd": 25.27646297774075,
+            "raw_patch_swd": 35.234809666872025
+          }
+        }
+      },
+      "fast_budget_quality": {
+        "results": {
+          "full_scale_1step": {
+            "feature_fd": 137.04732392371182,
+            "layout_fd": 100.11306201860322,
+            "patch_swd": 39.93769474327564,
+            "relative_compute_units": 1.0,
+            "raw_feature_fd": 137.04732392371182,
+            "raw_layout_fd": 100.11306201860322,
+            "raw_patch_swd": 39.93769474327564
+          },
+          "swd": {
+            "feature_fd": 110.78918316749595,
+            "layout_fd": 58.44502046254523,
+            "patch_swd": 25.087793543934822,
+            "relative_compute_units": 1.25,
+            "raw_feature_fd": 110.78918316749595,
+            "raw_layout_fd": 58.44502046254523,
+            "raw_patch_swd": 25.087793543934822
+          },
+          "teacher_fewstep": {
+            "feature_fd": 83.38519701593532,
+            "layout_fd": 57.28541695126796,
+            "patch_swd": 41.89364487926166,
+            "relative_compute_units": 1.25,
+            "raw_feature_fd": 83.38519701593532,
+            "raw_layout_fd": 57.28541695126796,
+            "raw_patch_swd": 41.89364487926166
+          }
+        }
+      }
+    }
+  },
+  "status": {
+    "full_scale/standard": "over budget (4.0000 > 2.25)",
+    "full_scale_1step/fast": "ok",
+    "full_scale_2step/standard": "ok",
+    "swd/standard": "ok",
+    "swd/fast": "ok",
+    "teacher_fewstep/standard": "ok",
+    "teacher_fewstep/fast": "ok"
+  }
+}
